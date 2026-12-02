@@ -1,0 +1,50 @@
+{
+  "id": "./",
+  "name": "GC-SC 2026 Annual Summit Schedule",
+  "short_name": "GC-SC 2026",
+  "description": "Offline-ready schedule and My Day planner for the GC-SC 2026 Annual Summit (Dec 7–8, Playa Vista).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#034C6F",
+  "theme_color": "#034C6F",
+  "categories": ["business", "productivity", "events"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Day 1: Workshop Day (Dec 7)",
+      "short_name": "Dec 7",
+      "url": "./?day=1"
+    },
+    {
+      "name": "Day 2: Strategy Day (Dec 8)",
+      "short_name": "Dec 8",
+      "url": "./?day=2"
+    },
+    {
+      "name": "My Day Schedule",
+      "short_name": "My Day",
+      "url": "./?view=myday"
+    }
+  ]
+}

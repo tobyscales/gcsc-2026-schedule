@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GC-SC 2026 Annual Summit — Schedule</title>
+  <meta name="description" content="Mobile-friendly, offline-ready schedule and My Day planner for the GC-SC 2026 Annual Summit (Dec 7–8, Playa Vista).">
+  <meta name="theme-color" content="#034C6F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GC-SC 2026">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Masthead -->
+    <header class="masthead" id="masthead">
+      <div class="masthead-inner">
+        <div class="brand-row">
+          <div class="brand-left">
+            <img src="./icons/gcsc-logo-white.png" alt="GC-SC" class="brand-mark" width="44" height="35">
+            <div class="brand-text">
+              <div class="brand-kicker">CREATE &bull; SECURE &bull; GLOBAL</div>
+              <h1 class="brand-title">GC-SC 2026 Summit</h1>
+            </div>
+          </div>
+          <div class="brand-actions">
+            <button type="button" class="icon-btn install-pill" id="installBtn" aria-label="Install app" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+              <span>Install</span>
+            </button>
+            <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+              <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 1 1-1.41 1.41L4.22 5.64Zm12.73 12.72a1 1 0 0 1 1.41-1.41l1.42 1.41a1 1 0 1 1-1.42 1.42l-1.41-1.42ZM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm17 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1ZM5.64 19.78a1 1 0 0 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.41 1.42Zm12.72-12.73a1 1 0 0 1-1.41-1.41l1.41-1.42a1 1 0 0 1 1.42 1.42l-1.42 1.41Z"/></svg>
+              <svg id="themeIconMoon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" hidden><path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="meta-bar">
+          <span>Playa Vista, CA &middot; Dec 7&ndash;8, 2026</span>
+        </div>
+
+        <!-- Day Segmented Switcher -->
+        <div class="day-switcher" id="daySwitcher" role="tablist" aria-label="Summit day">
+          <button type="button" class="day-btn" role="tab" data-day="1" id="dayBtn1" aria-selected="false">
+            <span class="day-btn-main">Mon, Dec 7</span>
+            <span class="day-btn-sub">Workshops <span class="day-saved-pill" id="daySaved1" hidden>0</span></span>
+          </button>
+          <button type="button" class="day-btn" role="tab" data-day="2" id="dayBtn2" aria-selected="false">
+            <span class="day-btn-main">Tue, Dec 8</span>
+            <span class="day-btn-sub">Strategy Day <span class="day-saved-pill" id="daySaved2" hidden>0</span></span>
+          </button>
+        </div>
+
+        <!-- Desktop inline nav (mirrors bottom bar on wide screens) -->
+        <nav class="desktop-nav" aria-label="Primary">
+          <button type="button" class="dnav-btn active" data-view="schedule">Full Schedule</button>
+          <button type="button" class="dnav-btn" data-view="myday">My Day <span class="nav-count" id="dnavMyCount" hidden>0</span></button>
+          <button type="button" class="dnav-btn" data-view="venue">Parking &amp; Rooms</button>
+        </nav>
+
+        <img src="./icons/gcsc-mascot.png" alt="" aria-hidden="true" class="masthead-mascot" width="128" height="165">
+      </div>
+    </header>
+
+    <!-- Shared Import Banner (shown when opening #my=... link) -->
+    <div class="shared-banner" id="sharedBanner" hidden>
+      <div class="shared-banner-inner">
+        <div class="shared-banner-text" id="sharedBannerText"></div>
+        <div class="shared-banner-actions">
+          <button type="button" class="btn-sm btn-primary" id="sharedMergeBtn">Merge</button>
+          <button type="button" class="btn-sm btn-outline" id="sharedReplaceBtn">Replace</button>
+          <button type="button" class="btn-sm btn-ghost" id="sharedDismissBtn">Dismiss</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- SCHEDULE VIEW -->
+      <section class="view-pane" id="viewSchedule" aria-label="Full schedule">
+        <!-- Mobile-only hero banner (scrolls away cleanly while browsing) -->
+        <div class="mobile-hero-banner">
+          <div class="mobile-hero-copy">
+            <div class="mobile-hero-kicker">ANNUAL SUMMIT &middot; LOS ANGELES</div>
+            <div class="mobile-hero-title">Securing the Next Content Revolution</div>
+            <button type="button" class="hero-link-btn" data-view="venue">Parking &amp; arrival info &rarr;</button>
+          </div>
+          <img src="./icons/gcsc-mascot.png" alt="GC-SC flag bearer" class="mobile-hero-mascot" width="96" height="124">
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.24 4.24a1 1 0 0 1-1.41 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Search sessions, speakers, or companies..." autocomplete="off" spellcheck="false">
+            <button type="button" id="searchClear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <div class="chip-row" id="roomChips" role="group" aria-label="Filter by room"></div>
+        </div>
+
+        <div id="scheduleList" class="schedule-list"></div>
+      </section>
+
+      <!-- MY DAY VIEW -->
+      <section class="view-pane" id="viewMyDay" aria-label="My customized day" hidden>
+        <div class="myday-toolbar">
+          <div class="myday-summary">
+            <h2 class="myday-heading" id="myDayHeading">My Day</h2>
+            <p class="myday-sub" id="myDaySub"></p>
+          </div>
+          <div class="myday-actions">
+            <button type="button" class="btn-sm btn-primary" id="exportIcsBtn" title="Download calendar file (.ics)">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1Zm12 8H5v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9Z"/></svg>
+              <span>Export .ics</span>
+            </button>
+            <button type="button" class="btn-sm btn-ghost danger-text" id="clearDayBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="myday-options">
+          <label class="toggle-label">
+            <input type="checkbox" id="showBreaksToggle" checked>
+            <span>Show meals &amp; breaks</span>
+          </label>
+          <button type="button" class="text-link-btn" id="addPlenaryBtn" hidden>+ Add Morning Plenary &amp; Closing</button>
+        </div>
+
+        <div class="conflict-banner" id="conflictBanner" hidden></div>
+        <div id="myDayList" class="schedule-list"></div>
+      </section>
+
+      <!-- VENUE & INFO VIEW -->
+      <section class="view-pane" id="viewVenue" aria-label="Parking, rooms, and maps" hidden>
+        <div class="venue-hero">
+          <div class="venue-hero-copy">
+            <div class="mobile-hero-kicker">DEC 7&ndash;8, 2026 &middot; PLAYA VISTA, LOS ANGELES</div>
+            <h2 class="venue-hero-title">Securing the Next Content Revolution</h2>
+            <p class="venue-hero-body">Exact venue address and arrival details are sent in your confirmed RSVP email.</p>
+            <div class="info-btn-row" style="margin-top: 12px;">
+              <a class="btn-sm hero-btn-gold" href="https://www.gc-sc.org/events/dec-7th-8th-la" target="_blank" rel="noopener noreferrer">Summit Website &nearr;</a>
+            </div>
+          </div>
+          <img src="./icons/gcsc-mascot.png" alt="GC-SC flag bearer" class="venue-hero-mascot" width="146" height="188">
+        </div>
+
+        <div class="id-callout" role="note">
+          <svg class="id-callout-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H4Zm4.5 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm-3 7c0-1.33 2-2 3-2s3 .67 3 2H5.5Zm8.5-6h4.5v1.5H14V10Zm0 3h4.5v1.5H14V13Z"/></svg>
+          <div>
+            <div class="id-callout-title">Note &middot; Check-In Requirement</div>
+            <p class="id-callout-body"><strong>Government-issued photo ID and confirmed RSVP are required at check-in.</strong></p>
+          </div>
+        </div>
+
+        <div class="info-grid info-grid-single">
+          <div class="info-card">
+            <div class="info-kicker">PARKING &amp; ARRIVAL</div>
+            <h2 class="info-title">Paid Visitor Parking &amp; Rideshare</h2>
+            <p class="info-body"><strong>No on-site parking is available</strong> &mdash; ridesharing (Uber/Lyft) is strongly encouraged.</p>
+            <div class="parking-rates">
+              <span class="rate-pill"><strong>$8</strong> / hour</span>
+              <span class="rate-pill"><strong>$20</strong> / day</span>
+              <span class="rate-pill rate-pill-subtle">Visitor garage across the street</span>
+            </div>
+            <div class="parking-details">
+              <div class="parking-row">
+                <span class="parking-label">Paid Garage</span>
+                <span><strong>12181 Bluff Creek Dr, Playa Vista, CA 90094</strong><br><span class="muted-inline">Enter via Waterfront Dr. or S. Campus Center Dr.</span></span>
+              </div>
+              <div class="parking-row">
+                <span class="parking-label">From I-405</span>
+                <span>Exit Jefferson Blvd West, then turn left on Campus Center Dr.</span>
+              </div>
+              <div class="parking-row">
+                <span class="parking-label">From Hwy 1</span>
+                <span>Head East on Jefferson Blvd, then turn right on Campus Center Dr.</span>
+              </div>
+              <div class="parking-row">
+                <span class="parking-label">Bus / Rideshare</span>
+                <span>Pick-up and drop-off along <strong>Shared Dr.</strong></span>
+              </div>
+              <div class="parking-row">
+                <span class="parking-label">Check-In</span>
+                <span>Walk across S. Campus Center Dr. onto <strong>Shared Dr.</strong> to the dedicated <strong>GC-SC Attendee Check-In</strong> area (do not use Main Reception).</span>
+              </div>
+            </div>
+            <div class="info-btn-row">
+              <a class="btn-sm btn-primary" href="https://maps.google.com/?q=12181+Bluff+Creek+Dr,+Playa+Vista,+CA+90094" target="_blank" rel="noopener noreferrer">Directions to Parking Garage &nearr;</a>
+            </div>
+            <p class="info-meta">Questions about directions or parking? Reach out to your event organizer.</p>
+          </div>
+        </div>
+
+        <div class="section-head-row">
+          <h2 class="section-heading" style="margin: 0;">Rooms &amp; Wayfinding</h2>
+          <span class="section-hint">Tap any map to enlarge</span>
+        </div>
+        <div class="map-gallery" id="venueMapsGrid">
+          <button type="button" class="map-card" data-map-src="./maps/map-parking.jpg" data-map-title="Parking &amp; Rideshare Overview" data-map-caption="Paid visitor garage at 12181 Bluff Creek Dr. (enter via Waterfront Dr. or S. Campus Center Dr.) and Shared Dr. rideshare drop-off.">
+            <div class="map-thumb-wrap"><img src="./maps/map-parking.jpg" alt="Aerial parking and rideshare map" loading="lazy"></div>
+            <div class="map-caption">
+              <div class="map-title">Parking &amp; Rideshare Overview</div>
+              <div class="map-sub">Visitor garage entrances &amp; Shared Dr. drop-off</div>
+            </div>
+          </button>
+          <button type="button" class="map-card" data-map-src="./maps/map-checkin.jpg" data-map-title="Attendee Check-In &amp; Entrance" data-map-caption="Use the dedicated GC-SC Attendee Check-In tent and Attendee Entrance off Shared Dr. Do not use Main Reception.">
+            <div class="map-thumb-wrap"><img src="./maps/map-checkin.jpg" alt="Attendee check-in and entrance map" loading="lazy"></div>
+            <div class="map-caption">
+              <div class="map-title">Attendee Check-In &amp; Entrance</div>
+              <div class="map-sub">Check-in tent off Shared Dr. (not Main Reception)</div>
+            </div>
+          </button>
+          <button type="button" class="map-card" data-map-src="./maps/map-prefunction.png" data-map-title="Floor 1 &middot; Pre-Function &amp; Restrooms" data-map-caption="Shows Attendee Entrance, both Airship entrances, catering &amp; networking area, restrooms, and the A-Room breakout entrance.">
+            <div class="map-thumb-wrap map-thumb-light"><img src="./maps/map-prefunction.png" alt="Floor 1 pre-function and restrooms floor plan" loading="lazy"></div>
+            <div class="map-caption">
+              <div class="map-title">Floor 1 &middot; Pre-Function &amp; Restrooms</div>
+              <div class="map-sub">Attendee entrance, networking hub &amp; A-rooms</div>
+            </div>
+          </button>
+          <button type="button" class="map-card" data-map-src="./maps/map-airship-to-pitch.png" data-map-title="Walking Path: Airship &rarr; A-Rooms &rarr; The Pitch" data-map-caption="From Airship, exit NE (1) into Pre-Function past Restrooms, enter the A-Room hub (2) passing Apollo (1B111), Andromeda (1B110) &amp; Aspiration (1B115) (3), exit south (4), and turn right to Elevators 1B1E1/1B1E2 up to Floor 3 (The Pitch).">
+            <div class="map-thumb-wrap map-thumb-light"><img src="./maps/map-airship-to-pitch.png" alt="Walking path from Airship through the A-rooms to the closest elevators for The Pitch" loading="lazy"></div>
+            <div class="map-caption">
+              <div class="map-title">Airship &rarr; A-Rooms &rarr; Elevators to The Pitch</div>
+              <div class="map-sub">Floor 1 walking path (Apollo, Andromeda, Aspiration &amp; Elevators 1B1E1/1B1E2 to Fl 3)</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="info-card" style="margin-top: 16px;">
+          <div class="info-kicker">BACKUP &amp; DATA</div>
+          <h2 class="info-title">My Summit Calendar</h2>
+          <p class="info-body">Export all saved sessions (including your private session notes) to a single <code>.ics</code> calendar file, or clear saved selections on this device.</p>
+          <div class="info-btn-row">
+            <button type="button" class="btn-sm btn-outline" id="exportAllMyBtn">Export Both My Days (.ics)</button>
+            <button type="button" class="btn-sm btn-ghost danger-text" id="resetAllBtn">Reset All Local Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="bnav-btn active" data-view="schedule" id="bnavSchedule">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm2 2v2h12V8H6Zm0 4v2h7v-2H6Zm0 4v2h10v-2H6Z"/></svg>
+        <span>Schedule</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="myday" id="bnavMyDay">
+        <span class="bnav-icon-wrap">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2.75l2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.23l-5.68 2.99 1.09-6.32-4.6-4.48 6.35-.92L12 2.75Z"/></svg>
+          <span class="bnav-badge" id="bnavMyBadge" hidden>0</span>
+        </span>
+        <span>My Day</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="venue" id="bnavVenue">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 4.65 5.65 11.4 6.29 12.15a.93.93 0 0 0 1.42 0C13.35 20.4 19 13.65 19 9a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+        <span>Info</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Session Detail Sheet / Modal -->
+  <div class="sheet-backdrop" id="detailBackdrop" hidden>
+    <div class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="sheet-handle-wrap"><div class="sheet-handle"></div></div>
+      <div class="detail-header">
+        <div class="detail-badges" id="detailBadges"></div>
+        <button type="button" class="close-btn" id="detailClose" aria-label="Close details">&times;</button>
+      </div>
+      <div class="detail-scroll" id="detailBody">
+        <h2 class="detail-title" id="detailTitle"></h2>
+        <div class="detail-meta" id="detailMeta"></div>
+        <div class="detail-conflict" id="detailConflict" hidden></div>
+        <div class="detail-section" id="detailDescWrap">
+          <div class="detail-label">Overview</div>
+          <div class="detail-desc" id="detailDesc"></div>
+        </div>
+        <div class="detail-section" id="detailSpeakersWrap">
+          <div class="detail-label">Speakers</div>
+          <div class="detail-speakers" id="detailSpeakers"></div>
+        </div>
+        <div class="detail-section" id="detailRoomWrap">
+          <div class="detail-label">Location</div>
+          <div class="detail-room-box" id="detailRoomBox"></div>
+        </div>
+        <div class="detail-section" id="detailVoteWrap">
+          <div class="detail-label">Session Feedback <span class="muted-inline">(anonymous &mdash; no login or PII)</span></div>
+          <div class="detail-vote-row">
+            <button type="button" class="vote-btn vote-btn-lg" id="detailVoteUp" data-detail-vote="up" aria-pressed="false" aria-label="Thumbs up this session">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M2 21h4V9H2v12Zm20-11a2 2 0 0 0-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 6.59 7.59C6.22 7.95 6 8.45 6 9v10a2 2 0 0 0 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2Z"/></svg>
+              <span>Helpful</span>
+            </button>
+            <button type="button" class="vote-btn vote-btn-lg" id="detailVoteDown" data-detail-vote="down" aria-pressed="false" aria-label="Thumbs down this session">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M22 3h-4v12h4V3ZM2 14a2 2 0 0 0 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L10.83 23l6.58-6.59c.37-.36.59-.86.59-1.41V5a2 2 0 0 0-2-2H7c-.83 0-1.54.5-1.84 1.22L2.14 11.27c-.09.23-.14.47-.14.73v2Z"/></svg>
+              <span>Not for me</span>
+            </button>
+            <span class="vote-status" id="detailVoteStatus"></span>
+          </div>
+        </div>
+        <div class="detail-section" id="detailNoteWrap">
+          <label class="detail-label" for="detailNote">My Private Note <span class="muted-inline">(saved on this device only)</span></label>
+          <textarea id="detailNote" class="detail-note" rows="3" placeholder="Jot down questions, takeaways, or people to meet..."></textarea>
+        </div>
+      </div>
+      <div class="detail-footer" id="detailFooter">
+        <button type="button" class="btn-lg btn-primary" id="detailSaveBtn">Add to My Day</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen Map Lightbox -->
+  <div class="map-lightbox" id="mapLightbox" hidden role="dialog" aria-modal="true" aria-labelledby="mapLightboxTitle">
+    <div class="map-lightbox-panel">
+      <div class="map-lightbox-head">
+        <div class="map-lightbox-title" id="mapLightboxTitle"></div>
+        <button type="button" class="close-btn" id="mapLightboxClose" aria-label="Close map">&times;</button>
+      </div>
+      <div class="map-lightbox-body">
+        <img id="mapLightboxImg" src="" alt="">
+      </div>
+      <div class="map-lightbox-caption" id="mapLightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- iOS Install Sheet -->
+  <div class="sheet-backdrop" id="iosBackdrop" hidden>
+    <div class="detail-sheet ios-sheet" role="dialog" aria-modal="true" aria-labelledby="iosTitle">
+      <div class="sheet-handle-wrap"><div class="sheet-handle"></div></div>
+      <div class="detail-header">
+        <div class="detail-badges"><span class="pill pill-navy">INSTALL APP</span></div>
+        <button type="button" class="close-btn" id="iosClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="detail-scroll">
+        <h2 class="detail-title" id="iosTitle">Add GC-SC 2026 to Your Home Screen</h2>
+        <p class="info-body" style="margin-top:8px;">Install this schedule as a standalone app for fast offline access throughout the summit:</p>
+        <ol class="ios-steps">
+          <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon in Safari&rsquo;s toolbar, scroll down, and tap <strong>Add to Home Screen</strong>.</li>
+          <li><strong>Android (Chrome):</strong> Open Chrome&rsquo;s <strong>&vellip;</strong> menu and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+          <li><strong>Desktop (Chrome / Edge):</strong> Click the install icon in the right side of the address bar.</li>
+        </ol>
+      </div>
+      <div class="detail-footer">
+        <button type="button" class="btn-lg btn-primary" id="iosDoneBtn">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button type="button" class="toast-action" id="toastAction" hidden></button>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./data/schedule.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
