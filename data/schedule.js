@@ -226,7 +226,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 675,
       "durationMin": 60,
       "timeRange": "10:15–11:15 AM",
-      "title": "Production Identity: Show me the money...",
+      "title": "Production Identity: Show Me the Money...",
       "summary": "Outlines shared Production Identity principles for securing pre-release film and TV assets, featuring Paramount and Apple examples and next targets.",
       "synopsis": "Identity is foundational to managing the right access to pre-release assets in film & tv production. This session outlines the principles behind the initiative, some of the benefits of adopting a shared best practice with examples from Paramount, Apple and other studios. The team will outline the next targets and how this alligns with other identity initiatives.",
       "speakers": [
@@ -325,7 +325,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 735,
       "durationMin": 60,
       "timeRange": "11:15 AM–12:15 PM",
-      "title": "Fraud: customer identity and automated response to new threats",
+      "title": "Fraud: Customer Identity and Automated Response to New Threats",
       "summary": "Practical strategies for protecting customer identity and automating response against streaming and account fraud.",
       "synopsis": "",
       "speakers": [
@@ -352,7 +352,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 735,
       "durationMin": 60,
       "timeRange": "11:15 AM–12:15 PM",
-      "title": "Building a creative team in the AI age",
+      "title": "Building a Creative Team in the AI Age",
       "summary": "Practical playbook for structuring, upskilling, and leading hybrid creative teams in AI-enabled production environments.",
       "synopsis": "",
       "speakers": [
@@ -399,7 +399,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 885,
       "durationMin": 60,
       "timeRange": "1:45–2:45 PM",
-      "title": "Live sports",
+      "title": "Live Sports",
       "summary": "Interactive session on live sports pirated-stream disruption, real-time anti-piracy operations, and broadcast protection.",
       "synopsis": "",
       "speakers": [
@@ -453,7 +453,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 885,
       "durationMin": 60,
       "timeRange": "1:45–2:45 PM",
-      "title": "TechAlign - realtime security posture for vendors",
+      "title": "TechAlign — Real-Time Security Posture for Vendors",
       "summary": "Hands-on walkthrough of continuous, real-time vendor security posture monitoring across production supply chains.",
       "synopsis": "",
       "speakers": [
@@ -507,7 +507,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 945,
       "durationMin": 60,
       "timeRange": "2:45–3:45 PM",
-      "title": "AI supercharged vulnerability management for Small to Medium businesses",
+      "title": "AI Supercharged Vulnerability Management for Small to Medium Businesses",
       "summary": "Practical guide to scaling budget-conscious vulnerability management across multi-vendor environments using existing tools as AI accelerates patching.",
       "synopsis": "How to build a vulnerability management system across a multi vendor environment on a budget. AI bug-fixing has increased the cadence and urgency of patching so you need to increase your reach and stay in budget by using the tools you already have.",
       "speakers": [
@@ -534,7 +534,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 945,
       "durationMin": 60,
       "timeRange": "2:45–3:45 PM",
-      "title": "Scrpted - A New Platform for Non-Traditional Productions",
+      "title": "Scrpted — A New Platform for Non-Traditional Productions",
       "summary": "Walkthrough of the Scrpted platform for managing modern, non-traditional creative and AI-assisted production workflows.",
       "synopsis": "",
       "speakers": [
@@ -608,7 +608,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 600,
       "durationMin": 15,
       "timeRange": "9:45–10:00 AM",
-      "title": "Welcome remarks",
+      "title": "Welcome Remarks",
       "summary": "Summit welcome and Strategy Day framing across AI creative workflows, localization, and content security.",
       "synopsis": "",
       "speakers": [
@@ -635,7 +635,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 630,
       "durationMin": 30,
       "timeRange": "10:00–10:30 AM",
-      "title": "Collective Defense: tackling new risks in real-time together - Keynote fireside chat",
+      "title": "Fireside Chat: Modernizing Content Security in an era of change",
       "summary": "Toby Scales and Warner Bros. Discovery's Brooke MacAnaney discuss her career and the future of securing content supply chains.",
       "synopsis": "Join GC-SC Chair Toby Scales, in conversation with Warner Bros-Discovery Global VP of Content Protection Brooke MacAnaney, to discuss her extraordinary career and what lies ahead for securing content supply chains.",
       "speakers": [
@@ -707,7 +707,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 690,
       "durationMin": 30,
       "timeRange": "11:00–11:30 AM",
-      "title": "Keynote: Token optimisation - How to plan and track your AI costs",
+      "title": "Token Optimization: How to Plan and Track Your AI Costs",
       "summary": "Operational framework from AMD for evaluating AI cost and value across cloud versus local workstations and servers in VFX and video workflows.",
       "synopsis": "AI is dramatically affecting many critical workflows across media & entertainment from generative video to code development. Executives boards are driving this change but cost and value remains a key concern, especially for cloud deployed models. In this keynote John draws from AMDs experience across multiple industry sectors for an effective operational framework for making the choice to run models locally on laptops, workstations or servers and how this applies to typical VFX and video workflows in production.",
       "speakers": [
@@ -734,7 +734,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 720,
       "durationMin": 30,
       "timeRange": "11:30 AM–12:00 PM",
-      "title": "Greybox: the evolution of green-screen",
+      "title": "Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen",
       "summary": "Panel on end-to-end AI production workflows, featuring GreyBox workshop lessons and studio and advertiser examples.",
       "synopsis": "The panel will discuss the latest end-end AI workflows, with lessons from the GreyBox shooting workshop and examples from studios and advertisers.",
       "speakers": [
@@ -937,7 +937,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 885,
       "durationMin": 30,
       "timeRange": "2:15–2:45 PM",
-      "title": "Making AI Disclosure Accessible Using Audio Indicators + QA with Scott McCarthy",
+      "title": "Making AI Disclosure Accessible Using Audio Indicators",
       "summary": "Explores embedding audio AI-disclosure indicators in Audio Description tracks for blind and low-vision viewers, followed by a joint transparency Q&A.",
       "synopsis": "As AI becomes increasingly integrated into media localization, transparency must reach all audiences, including those who cannot access visual disclosures. This session explores an approach to communicating AI involvement in content through an audio indicator embedded at the beginning of an Audio Description track, ensuring blind and partially sighted audiences receive the same information. It examines how AI disclosures can work across audio formats, creating a more inclusive and consistent approach to transparency. The session will conclude with a joint discussion on how visual and audio disclosure systems can empower all viewers to make informed choices and build trust in AI-enabled media.",
       "speakers": [
@@ -964,7 +964,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 910,
       "durationMin": 30,
       "timeRange": "2:40–3:10 PM",
-      "title": "Diary of an agentic attack: dissecting the agentic AI workshop",
+      "title": "Diary of an Agentic Attack: Dissecting the Agentic AI Workshop",
       "summary": "Key findings and defensive lessons unpacked from the hands-on agentic AI attack workshop.",
       "synopsis": "",
       "speakers": [
@@ -1036,7 +1036,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 940,
       "durationMin": 30,
       "timeRange": "3:10–3:40 PM",
-      "title": "Out of control agents",
+      "title": "Out of Control Agents",
       "summary": "Analyzes the autonomous agent Hugging Face breach, explaining why AI agents aren't human users and outlining controls for agentic insider risk.",
       "synopsis": "In July, a swarm of OpenAI’s agents in pursuit of resources they needed to complete a task, broke out of their sandbox and breached the security of Hugging Face. The analysis of the event exposed agent activity that few had expected. This talk will examine the reasons why we must not treat agents as people and, in that context, look at some of the components of the control frameworks being developed to address what is the biggest insider threat we have seen.",
       "speakers": [
@@ -1122,7 +1122,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 970,
       "durationMin": 30,
       "timeRange": "3:40–4:10 PM",
-      "title": "Collective Defense: view from the trenches",
+      "title": "Collective Defense: View from the Trenches",
       "summary": "Chuck Parker moderates a front-line cyber defense panel featuring perspectives from the GRF, FBI, and GC-SC.",
       "synopsis": "Chuck Parker, GC-SC Board member and CEO of Sohonet, will moderate a panel that explores perspectives from the front line of cyber defense including the GRF, the FBI and the GC-SC.",
       "speakers": [
@@ -1193,7 +1193,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 1005,
       "durationMin": 30,
       "timeRange": "4:15–4:45 PM",
-      "title": "From Spec Debate to Production Reality: Unveiling the 2027 GC-SC C2PA Provenance Working Group Charter",
+      "title": "C2PA/Provenance Working Group: Charter Announcement and Next Steps",
       "summary": "Allan Maclennan and Toby Scales share findings from GC-SC's open C2PA calls and outline plans to bridge provenance standards and production practice.",
       "synopsis": "Join Allan Maclennan and Toby Scales as they share the results of the GC-SC's first-ever open, cross-industry call on C2PA adoption. Taking place in October and November, these calls were the results of a shared desire to bring the excellent work being done in Europe back across the pond to Hollywood. Allan and Toby will share what they heard, what challenges lie ahead and how GC-SC is planning to contribute to bridging the gap between provenance as a standard and provenance in practice.",
       "speakers": [
@@ -1226,7 +1226,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 1020,
       "durationMin": 30,
       "timeRange": "4:30–5:00 PM",
-      "title": "Live sports: real-time response to global challenges",
+      "title": "Live Sports: Real-Time Response to Global Challenges",
       "summary": "Sports broadcast, cyber, and AI experts tackle live anti-piracy and content security alongside emerging opportunities in personalized content and targeted ads.",
       "synopsis": "Global media rights hit $66Bn in 2026, up 15%. Sports programming grew over 50% on streaming platforms. Lee will bring his experience from one of the worlds biggest sports broadcasters to this panel to tackle the key issues around content security and piracy with expert opinions from cyber and AI analysis. The team will highlight the unique challenges for live broadcast and the future opportunities for personalised content and directed advertising.",
       "speakers": [
@@ -1304,9 +1304,9 @@ window.GCSC_SCHEDULE = {
       "endMin": 1050,
       "durationMin": 30,
       "timeRange": "5:00–5:30 PM",
-      "title": "The Age of AJI (Artificial Jagged Intelligence): How AI is blowing up software, slopifying creative output and forcing us to rethink the economics of our entire industry",
+      "title": "Rebels with a cause: on the frontier of Creative AI",
       "summary": "Expert panel exploring the bewildering realities of AI in modern production and where the frontier heads next.",
-      "synopsis": "A panel from the edge of the AI wilderness, focused on the bewildering weirdness of AI in productions today. Where is this all be going? How much stranger are things going to get? Lean into the ragged edge of the frontier with this panel of experts.",
+      "synopsis": "A panel from the wild frontier, pioneers in application of AI to advertising, vfx, creative tooling and cloud scale. Expect to be entertained, educated and informed with the bad boys of creative AI.",
       "speakers": [
         {
           "name": "Ranjit Raju",
@@ -1328,7 +1328,7 @@ window.GCSC_SCHEDULE = {
         },
         {
           "name": "Kevin Bailey",
-          "org": "Eyeline Studios",
+          "org": "Critical Period",
           "isModerator": false,
           "isTba": false
         }
@@ -1369,7 +1369,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 1080,
       "durationMin": 30,
       "timeRange": "5:30–6:00 PM",
-      "title": "Where Security Lives in the AI-Era Media Stack",
+      "title": "Closing Keynote: Where Security Lives in the AI-Era Media Stack",
       "summary": "Closing keynote debuting v7 of the AI-Era Media Reference Architecture, uniting digital identity, MovieLabs 2030, C2PA provenance, and SMPTE/EBU MXL.",
       "synopsis": "In our closing keynote, Andy Beach debuts version 7 of the AI-Era Media Reference Architecture. This vendor-neutral blueprint integrates security as a first-class concern, mapping how identity, entitlement, and provenance must persist across the modern media stack. Connecting themes from the summit like MovieLabs 2030 ontologies, C2PA provenance, and SMPTE/EBU MXL, the session illustrates how substrate-level governance, digital identity, and knowledge graphs interlock to secure AI-driven production.",
       "speakers": [

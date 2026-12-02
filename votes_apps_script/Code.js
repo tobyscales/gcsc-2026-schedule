@@ -57,7 +57,7 @@ const SEED_SESSIONS = [
     "id": "d1-wks028",
     "day": 1,
     "room": "Aspiration",
-    "title": "Production Identity: Show me the money...",
+    "title": "Production Identity: Show Me the Money...",
     "cap": 14
   },
   {
@@ -78,21 +78,21 @@ const SEED_SESSIONS = [
     "id": "d1-wks020",
     "day": 1,
     "room": "Aspiration",
-    "title": "Fraud: customer identity and automated response to new threats",
+    "title": "Fraud: Customer Identity and Automated Response to New Threats",
     "cap": 14
   },
   {
     "id": "d1-wks024",
     "day": 1,
     "room": "Apollo",
-    "title": "Building a creative team in the AI age",
+    "title": "Building a Creative Team in the AI Age",
     "cap": 15
   },
   {
     "id": "d1-wks002",
     "day": 1,
     "room": "Andromeda",
-    "title": "Live sports",
+    "title": "Live Sports",
     "cap": 15
   },
   {
@@ -106,7 +106,7 @@ const SEED_SESSIONS = [
     "id": "d1-wks016",
     "day": 1,
     "room": "Apollo",
-    "title": "TechAlign - realtime security posture for vendors",
+    "title": "TechAlign — Real-Time Security Posture for Vendors",
     "cap": 15
   },
   {
@@ -120,14 +120,14 @@ const SEED_SESSIONS = [
     "id": "d1-wks027",
     "day": 1,
     "room": "Aspiration",
-    "title": "AI supercharged vulnerability management for Small to Medium businesses",
+    "title": "AI Supercharged Vulnerability Management for Small to Medium Businesses",
     "cap": 14
   },
   {
     "id": "d1-wks026",
     "day": 1,
     "room": "Apollo",
-    "title": "Scrpted - A New Platform for Non-Traditional Productions",
+    "title": "Scrpted — A New Platform for Non-Traditional Productions",
     "cap": 15
   },
   {
@@ -141,14 +141,14 @@ const SEED_SESSIONS = [
     "id": "d2-wel100",
     "day": 2,
     "room": "Airship",
-    "title": "Welcome remarks",
+    "title": "Welcome Remarks",
     "cap": null
   },
   {
     "id": "d2-key001",
     "day": 2,
     "room": "Airship",
-    "title": "Collective Defense: tackling new risks in real-time together - Keynote fireside chat",
+    "title": "Fireside Chat: Modernizing Content Security in an era of change",
     "cap": null
   },
   {
@@ -162,14 +162,14 @@ const SEED_SESSIONS = [
     "id": "d2-key002",
     "day": 2,
     "room": "Airship",
-    "title": "Keynote: Token optimisation - How to plan and track your AI costs",
+    "title": "Token Optimization: How to Plan and Track Your AI Costs",
     "cap": null
   },
   {
     "id": "d2-cre002",
     "day": 2,
     "room": "Airship",
-    "title": "Greybox: the evolution of green-screen",
+    "title": "Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen",
     "cap": null
   },
   {
@@ -204,14 +204,14 @@ const SEED_SESSIONS = [
     "id": "d2-glo016",
     "day": 2,
     "room": "The Pitch",
-    "title": "Making AI Disclosure Accessible Using Audio Indicators + QA with Scott McCarthy",
+    "title": "Making AI Disclosure Accessible Using Audio Indicators",
     "cap": null
   },
   {
     "id": "d2-sec010",
     "day": 2,
     "room": "Airship",
-    "title": "Diary of an agentic attack: dissecting the agentic AI workshop",
+    "title": "Diary of an Agentic Attack: Dissecting the Agentic AI Workshop",
     "cap": null
   },
   {
@@ -225,7 +225,7 @@ const SEED_SESSIONS = [
     "id": "d2-sec015",
     "day": 2,
     "room": "Airship",
-    "title": "Out of control agents",
+    "title": "Out of Control Agents",
     "cap": null
   },
   {
@@ -239,21 +239,21 @@ const SEED_SESSIONS = [
     "id": "d2-sec008",
     "day": 2,
     "room": "Airship",
-    "title": "Collective Defense: view from the trenches",
+    "title": "Collective Defense: View from the Trenches",
     "cap": null
   },
   {
     "id": "d2-glo003",
     "day": 2,
     "room": "The Pitch",
-    "title": "From Spec Debate to Production Reality: Unveiling the 2027 GC-SC C2PA Provenance Working Group Charter",
+    "title": "C2PA/Provenance Working Group: Charter Announcement and Next Steps",
     "cap": null
   },
   {
     "id": "d2-sec002",
     "day": 2,
     "room": "Airship",
-    "title": "Live sports: real-time response to global challenges",
+    "title": "Live Sports: Real-Time Response to Global Challenges",
     "cap": null
   },
   {
@@ -267,14 +267,14 @@ const SEED_SESSIONS = [
     "id": "d2-cre003",
     "day": 2,
     "room": "Airship",
-    "title": "The Age of AJI (Artificial Jagged Intelligence): How AI is blowing up software, slopifying creative output and forcing us to rethink the economics of our entire industry",
+    "title": "Rebels with a cause: on the frontier of Creative AI",
     "cap": null
   },
   {
     "id": "d2-key004",
     "day": 2,
     "room": "Airship",
-    "title": "Where Security Lives in the AI-Era Media Stack",
+    "title": "Closing Keynote: Where Security Lives in the AI-Era Media Stack",
     "cap": null
   }
 ];
