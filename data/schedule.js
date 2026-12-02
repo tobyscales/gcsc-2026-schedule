@@ -2,7 +2,7 @@
 window.GCSC_SCHEDULE = {
   "event": {
     "name": "GC-SC 2026 Annual Summit",
-    "tagline": "Securing the Next Content Revolution",
+    "tagline": "Securing the Content Revolution",
     "pillars": "CREATE  •  SECURE  •  GLOBAL",
     "venue": "Playa Vista, Los Angeles, CA",
     "address": "Exact venue address provided in your confirmed RSVP email",
