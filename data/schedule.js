@@ -1274,6 +1274,12 @@ window.GCSC_SCHEDULE = {
           "org": "RedFlagAI",
           "isModerator": false,
           "isTba": false
+        },
+        {
+          "name": "Carlos Martins",
+          "org": "RandyLabs",
+          "isModerator": false,
+          "isTba": false
         }
       ],
       "track": "Secure",
