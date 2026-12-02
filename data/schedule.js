@@ -1309,7 +1309,7 @@ window.GCSC_SCHEDULE = {
           "isTba": false
         },
         {
-          "name": "Ilay Stametau",
+          "name": "Ilya Stametau",
           "org": "Netflix",
           "isModerator": false,
           "isTba": false
