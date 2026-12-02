@@ -117,6 +117,33 @@ window.GCSC_SCHEDULE = {
       "isFullDay": false
     },
     {
+      "id": "d1-wel100",
+      "day": 1,
+      "date": "2026-12-07",
+      "code": "WEL100",
+      "room": "airship",
+      "section": "Shared",
+      "startMin": 600,
+      "endMin": 615,
+      "durationMin": 15,
+      "timeRange": "10:00–10:15 AM",
+      "title": "Welcome Remarks",
+      "summary": "Summit welcome and Workshop Day framing before full-day labs and breakout workshops begin.",
+      "synopsis": "",
+      "speakers": [
+        {
+          "name": "Toby Scales",
+          "org": "Google Cloud",
+          "isModerator": false,
+          "isTba": false
+        }
+      ],
+      "track": "All",
+      "isBreak": false,
+      "isShared": true,
+      "isFullDay": false
+    },
+    {
       "id": "d1-wks003",
       "day": 1,
       "date": "2026-12-07",
@@ -129,7 +156,7 @@ window.GCSC_SCHEDULE = {
       "timeRange": "10:15 AM–4:15 PM",
       "title": "Greybox Lab",
       "summary": "Full-day Machine Cinema GreyBox workshop combining live-action shoots with generative AI environments into composited sequences.",
-      "synopsis": "Get hands on with end-end AI workflows, our friends from Machine Cinema have brought the latest thinking for a full day workshop for GreyBox shooting. Teams will shoot live action and generated environments to create a composited sequences.",
+      "synopsis": "Get hands on with end-end AI workflows, our friends from Machine Cinema have brought the latest thinking for a full day workshop for GreyBox shooting. Teams will shoot live action and generated environments to create composited sequences.",
       "speakers": [
         {
           "name": "Aaron Bhugobaun",
@@ -152,6 +179,12 @@ window.GCSC_SCHEDULE = {
         {
           "name": "Carlos Montaner",
           "org": "Snowglobe Films",
+          "isModerator": false,
+          "isTba": false
+        },
+        {
+          "name": "Conrad Curtis",
+          "org": "Beeble",
           "isModerator": false,
           "isTba": false
         }
@@ -228,11 +261,11 @@ window.GCSC_SCHEDULE = {
       "timeRange": "10:15–11:15 AM",
       "title": "Production Identity: Show Me the Money...",
       "summary": "Outlines shared Production Identity principles for securing pre-release film and TV assets, featuring Paramount and Apple examples and next targets.",
-      "synopsis": "Identity is foundational to managing the right access to pre-release assets in film & tv production. This session outlines the principles behind the initiative, some of the benefits of adopting a shared best practice with examples from Paramount, Apple and other studios. The team will outline the next targets and how this alligns with other identity initiatives.",
+      "synopsis": "Identity is foundational to managing the right access to pre-release assets in film & tv production. This session outlines the principles behind the initiative, some of the benefits of adopting a shared best practice with examples from Paramount, Apple and other studios. The team will outline the next targets and how this aligns with other identity initiatives.",
       "speakers": [
         {
           "name": "Cody Lassiter",
-          "org": "Paramount",
+          "org": "Skydance",
           "isModerator": false,
           "isTba": false
         },
@@ -267,7 +300,7 @@ window.GCSC_SCHEDULE = {
       "timeRange": "10:15–11:15 AM",
       "title": "Beyond the Tabletop: Turning Incident Response Lessons into Action",
       "summary": "Interactive cyber incident response tabletop exercise using real-time evolving attack scenarios on the Sanctum platform.",
-      "synopsis": "",
+      "synopsis": "Interactive cyber incident response tabletop exercise using real-time evolving attack scenarios on the Sanctum platform.",
       "speakers": [
         {
           "name": "J-T Gaietto",
@@ -399,9 +432,9 @@ window.GCSC_SCHEDULE = {
       "endMin": 885,
       "durationMin": 60,
       "timeRange": "1:45–2:45 PM",
-      "title": "Live Sports",
+      "title": "Live Sports WG Best Practice",
       "summary": "Interactive session on live sports pirated-stream disruption, real-time anti-piracy operations, and broadcast protection.",
-      "synopsis": "",
+      "synopsis": "An update on the latest WG session from London with beIN, F1, Bundesliega, Laliga",
       "speakers": [
         {
           "name": "Lee Kent",
@@ -423,9 +456,9 @@ window.GCSC_SCHEDULE = {
       "room": "aspiration",
       "section": "Breakout Workshop",
       "startMin": 825,
-      "endMin": 885,
-      "durationMin": 60,
-      "timeRange": "1:45–2:45 PM",
+      "endMin": 870,
+      "durationMin": 45,
+      "timeRange": "1:45–2:30 PM",
       "title": "Animatix Hands-On Demo: Securing and Governing AI Production in the Studio",
       "summary": "Hands-on Animatix demo covering AI governance, RBAC, asset management, and creative controls for studio AI production.",
       "synopsis": "A hands-on demonstration of the Animatix platform, covering AI governance, RBAC, asset management, and creative controls on a collaborative platform where humans direct with taste and agents execute with context.",
@@ -480,9 +513,9 @@ window.GCSC_SCHEDULE = {
       "endMin": 945,
       "durationMin": 60,
       "timeRange": "2:45–3:45 PM",
-      "title": "Google Flow Enterprise, Hands-On",
-      "summary": "Hands-on practitioner session exploring generative video and creative production workflows in Google Flow Enterprise.",
-      "synopsis": "",
+      "title": "Google Flow, Hands-On",
+      "summary": "Hands-on practitioner session exploring generative video and creative production workflows in Google Flow.",
+      "synopsis": "Hands-on practitioner session exploring generative video and creative production workflows in Google Flow.",
       "speakers": [
         {
           "name": "Matt Stuart",
@@ -503,10 +536,10 @@ window.GCSC_SCHEDULE = {
       "code": "WKS027",
       "room": "aspiration",
       "section": "Breakout Workshop",
-      "startMin": 885,
-      "endMin": 945,
+      "startMin": 870,
+      "endMin": 930,
       "durationMin": 60,
-      "timeRange": "2:45–3:45 PM",
+      "timeRange": "2:30–3:30 PM",
       "title": "AI Supercharged Vulnerability Management for Small to Medium Businesses",
       "summary": "Practical guide to scaling budget-conscious vulnerability management across multi-vendor environments using existing tools as AI accelerates patching.",
       "synopsis": "How to build a vulnerability management system across a multi vendor environment on a budget. AI bug-fixing has increased the cadence and urgency of patching so you need to increase your reach and stay in budget by using the tools you already have.",
@@ -614,7 +647,7 @@ window.GCSC_SCHEDULE = {
       "speakers": [
         {
           "name": "Toby Scales",
-          "org": "Google",
+          "org": "Google Cloud",
           "isModerator": false,
           "isTba": false
         }
@@ -636,18 +669,18 @@ window.GCSC_SCHEDULE = {
       "durationMin": 30,
       "timeRange": "10:00–10:30 AM",
       "title": "Fireside Chat: Modernizing Content Security in an era of change",
-      "summary": "Toby Scales and Warner Bros. Discovery's Brooke MacAnaney discuss her career and the future of securing content supply chains.",
-      "synopsis": "Join GC-SC Chair Toby Scales, in conversation with Warner Bros-Discovery Global VP of Content Protection Brooke MacAnaney, to discuss her extraordinary career and what lies ahead for securing content supply chains.",
+      "summary": "Toby Scales and Skydance's Brooke McAnaney discuss her career and the future of securing content supply chains.",
+      "synopsis": "Join GC-SC Chair Toby Scales, in conversation with Skydance Group VP of Content Security Technology & Operations Brooke McAnaney, to discuss her extraordinary career and what lies ahead for securing content supply chains.",
       "speakers": [
         {
           "name": "Toby Scales",
-          "org": "Google",
+          "org": "Google Cloud",
           "isModerator": false,
           "isTba": false
         },
         {
           "name": "Brooke McAnaney",
-          "org": "Warner Bros. Discovery",
+          "org": "Skydance",
           "isModerator": false,
           "isTba": false
         }
@@ -761,6 +794,12 @@ window.GCSC_SCHEDULE = {
           "org": "Snowglobe Films",
           "isModerator": false,
           "isTba": false
+        },
+        {
+          "name": "Conrad Curtis",
+          "org": "Beeble",
+          "isModerator": false,
+          "isTba": false
         }
       ],
       "track": "Create",
@@ -799,7 +838,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 850,
       "durationMin": 40,
       "timeRange": "1:30–2:10 PM",
-      "title": "Women in Technology Hollywood: The Human Side of Disruption",
+      "title": "Women in Technology Hollywood: The Human Side of AI Disruption",
       "summary": "Women leaders across media and tech explore equitable AI access, mentorship, belonging, and building an inclusive, resilient workforce.",
       "synopsis": "As artificial intelligence reshapes media and entertainment, the conversation can no longer focus solely on technology. We must also consider the people navigating unprecedented change. Who gets access to emerging opportunities? How do we prevent existing inequalities from becoming embedded in new technologies? And what responsibility do leaders and professional communities have to ensure that transformation creates opportunity rather than exclusion? Bringing together women leaders from across media, entertainment, and technology, this panel explores the human realities of industry disruption, the importance of mentorship and belonging, and what it will take to build a more inclusive, resilient workforce.",
       "speakers": [
@@ -823,7 +862,7 @@ window.GCSC_SCHEDULE = {
         },
         {
           "name": "Dayna Del Val",
-          "org": "Keynote Speaker",
+          "org": "Coach, Speaker, Podcaster, Writer, Spark guide",
           "isModerator": false,
           "isTba": false
         },
@@ -1098,12 +1137,6 @@ window.GCSC_SCHEDULE = {
           "org": "VSI",
           "isModerator": false,
           "isTba": false
-        },
-        {
-          "name": "Studio Guest",
-          "org": "To Be Announced",
-          "isModerator": false,
-          "isTba": true
         }
       ],
       "track": "Global",
@@ -1194,12 +1227,12 @@ window.GCSC_SCHEDULE = {
       "durationMin": 30,
       "timeRange": "4:15–4:45 PM",
       "title": "C2PA/Provenance Working Group: Charter Announcement and Next Steps",
-      "summary": "Allan Maclennan and Toby Scales share findings from GC-SC's open C2PA calls and outline plans to bridge provenance standards and production practice.",
-      "synopsis": "Join Allan Maclennan and Toby Scales as they share the results of the GC-SC's first-ever open, cross-industry call on C2PA adoption. Taking place in October and November, these calls were the results of a shared desire to bring the excellent work being done in Europe back across the pond to Hollywood. Allan and Toby will share what they heard, what challenges lie ahead and how GC-SC is planning to contribute to bridging the gap between provenance as a standard and provenance in practice.",
+      "summary": "Allan McLennan and Toby Scales share findings from GC-SC's open C2PA calls and outline plans to bridge provenance standards and production practice.",
+      "synopsis": "Join Allan McLennan and Toby Scales as they share the results of the GC-SC's first-ever open, cross-industry call on C2PA adoption. Taking place in October and November, these calls were the results of a shared desire to bring the excellent work being done in Europe back across the pond to Hollywood. Allan and Toby will share what they heard, what challenges lie ahead and how GC-SC is planning to contribute to bridging the gap between provenance as a standard and provenance in practice.",
       "speakers": [
         {
           "name": "Toby Scales",
-          "org": "Google",
+          "org": "Google Cloud",
           "isModerator": false,
           "isTba": false
         },
@@ -1228,7 +1261,7 @@ window.GCSC_SCHEDULE = {
       "timeRange": "4:30–5:00 PM",
       "title": "Live Sports: Real-Time Response to Global Challenges",
       "summary": "Sports broadcast, cyber, and AI experts tackle live anti-piracy and content security alongside emerging opportunities in personalized content and targeted ads.",
-      "synopsis": "Global media rights hit $66Bn in 2026, up 15%. Sports programming grew over 50% on streaming platforms. Lee will bring his experience from one of the worlds biggest sports broadcasters to this panel to tackle the key issues around content security and piracy with expert opinions from cyber and AI analysis. The team will highlight the unique challenges for live broadcast and the future opportunities for personalised content and directed advertising.",
+      "synopsis": "Global media rights hit $66Bn in 2026, up 15%. Sports programming grew over 50% on streaming platforms. Lee will bring his experience from one of the world's biggest sports broadcasters to this panel to tackle the key issues around content security and piracy with expert opinions from cyber and AI analysis. The team will highlight the unique challenges for live broadcast and the future opportunities for personalised content and directed advertising.",
       "speakers": [
         {
           "name": "Lee Kent",
@@ -1237,20 +1270,8 @@ window.GCSC_SCHEDULE = {
           "isTba": false
         },
         {
-          "name": "Michael Nouguier",
-          "org": "RM Cyber",
-          "isModerator": false,
-          "isTba": false
-        },
-        {
           "name": "Max Eisendrath",
           "org": "RedFlagAI",
-          "isModerator": false,
-          "isTba": false
-        },
-        {
-          "name": "Frank Hapney",
-          "org": "RandyLabs",
           "isModerator": false,
           "isTba": false
         }
@@ -1282,7 +1303,7 @@ window.GCSC_SCHEDULE = {
           "isTba": false
         },
         {
-          "name": "Ilya Stametau",
+          "name": "Ilay Stametau",
           "org": "Netflix",
           "isModerator": false,
           "isTba": false
@@ -1327,7 +1348,7 @@ window.GCSC_SCHEDULE = {
           "isTba": false
         },
         {
-          "name": "Kevin Bailey",
+          "name": "Kevin Baillie",
           "org": "Critical Period",
           "isModerator": false,
           "isTba": false
@@ -1386,16 +1407,43 @@ window.GCSC_SCHEDULE = {
       "isFullDay": false
     },
     {
+      "id": "d2-wel101",
+      "day": 2,
+      "date": "2026-12-08",
+      "code": "WEL101",
+      "room": "airship",
+      "section": "Closing Plenary",
+      "startMin": 1080,
+      "endMin": 1085,
+      "durationMin": 5,
+      "timeRange": "6:00–6:05 PM",
+      "title": "Closing remarks",
+      "summary": "Strategy Day wrap-up and closing takeaways.",
+      "synopsis": "",
+      "speakers": [
+        {
+          "name": "Toby Scales",
+          "org": "GC-SC",
+          "isModerator": false,
+          "isTba": false
+        }
+      ],
+      "track": "All",
+      "isBreak": false,
+      "isShared": true,
+      "isFullDay": false
+    },
+    {
       "id": "d2-reception",
       "day": 2,
       "date": "2026-12-08",
       "code": "WEL102",
       "room": "airship",
       "section": "Closing Plenary",
-      "startMin": 1080,
+      "startMin": 1085,
       "endMin": 1170,
-      "durationMin": 90,
-      "timeRange": "6:00–7:30 PM",
+      "durationMin": 85,
+      "timeRange": "6:05–7:30 PM",
       "title": "Networking Reception",
       "summary": "Evening drinks, reception, and community networking.",
       "synopsis": "",

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gcsc-2026-schedule-v12';
+const CACHE_NAME = 'gcsc-2026-schedule-v13';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

@@ -92,7 +92,7 @@ const SEED_SESSIONS = [
     "id": "d1-wks002",
     "day": 1,
     "room": "Andromeda",
-    "title": "Live Sports",
+    "title": "Live Sports WG Best Practice",
     "cap": 15
   },
   {
@@ -113,7 +113,7 @@ const SEED_SESSIONS = [
     "id": "d1-wks008",
     "day": 1,
     "room": "Andromeda",
-    "title": "Google Flow Enterprise, Hands-On",
+    "title": "Google Flow, Hands-On",
     "cap": 15
   },
   {
@@ -176,7 +176,7 @@ const SEED_SESSIONS = [
     "id": "d2-glo009",
     "day": 2,
     "room": "Airship",
-    "title": "Women in Technology Hollywood: The Human Side of Disruption",
+    "title": "Women in Technology Hollywood: The Human Side of AI Disruption",
     "cap": null
   },
   {
