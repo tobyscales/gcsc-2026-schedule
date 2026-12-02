@@ -8,14 +8,17 @@
   }
 
   const CONFIG = window.GCSC_CONFIG || {};
-  const VOTE_ENDPOINT = String(CONFIG.voteEndpointUrl || '').trim();
+  const ENDPOINT = String(CONFIG.endpointUrl || '').trim();
 
   const STORAGE_KEYS = {
     saved: 'gcsc2026_myday_ids_v1',
     notes: 'gcsc2026_notes_v1',
     votes: 'gcsc2026_votes_v1',
-    voteQueue: 'gcsc2026_vote_queue_v1',
-    voterToken: 'gcsc2026_voter_token_v1',
+    voteQueue: 'gcsc2026_vote_queue_v2',
+    clientToken: 'gcsc2026_client_token_v1',
+    planDirty: 'gcsc2026_plan_dirty_v1',
+    planSyncedIds: 'gcsc2026_plan_synced_ids_v1',
+    planCountsCache: 'gcsc2026_plan_counts_v1',
     theme: 'gcsc2026_theme_v1',
     showBreaks: 'gcsc2026_show_breaks_v1',
     day: 'gcsc2026_active_day_v1',
@@ -24,6 +27,7 @@
   const sessionById = new Map(DATA.sessions.map((s) => [s.id, s]));
 
   // -------------------- State --------------------
+  const cachedCounts = loadJson(STORAGE_KEYS.planCountsCache, null);
   const state = {
     day: loadInitialDay(),
     view: loadInitialView(),
@@ -33,6 +37,17 @@
     notes: loadJson(STORAGE_KEYS.notes, {}),
     votes: loadJson(STORAGE_KEYS.votes, {}),
     voteQueue: loadJson(STORAGE_KEYS.voteQueue, {}),
+    planDirty: Boolean(loadJson(STORAGE_KEYS.planDirty, false)),
+    lastSyncedIds: new Set(
+      Array.isArray(loadJson(STORAGE_KEYS.planSyncedIds, []))
+        ? loadJson(STORAGE_KEYS.planSyncedIds, []).filter((id) => sessionById.has(id))
+        : []
+    ),
+    countsLoaded: Boolean(cachedCounts && cachedCounts.counts && typeof cachedCounts.counts === 'object'),
+    planCounts: (cachedCounts && cachedCounts.counts && typeof cachedCounts.counts === 'object') ? cachedCounts.counts : {},
+    planCaps: (cachedCounts && cachedCounts.caps && typeof cachedCounts.caps === 'object') ? cachedCounts.caps : {},
+    uniquePlanners: (cachedCounts && typeof cachedCounts.uniquePlanners === 'number') ? cachedCounts.uniquePlanners : 0,
+    countsUpdatedAt: (cachedCounts && cachedCounts.updatedAt) ? String(cachedCounts.updatedAt) : '',
     showBreaks: loadJson(STORAGE_KEYS.showBreaks, true),
     openSessionId: null,
     deferredInstallPrompt: null,
@@ -53,12 +68,49 @@
     return new Set(Array.isArray(arr) ? arr.filter((id) => sessionById.has(id)) : []);
   }
 
+  function getSavedSessionIds() {
+    const ids = [];
+    for (const id of state.savedIds) {
+      const s = sessionById.get(id);
+      if (s && !s.isBreak) ids.push(id);
+    }
+    ids.sort();
+    return ids;
+  }
+
+  function persistPlanSyncState() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.planDirty, JSON.stringify(Boolean(state.planDirty)));
+      localStorage.setItem(STORAGE_KEYS.planSyncedIds, JSON.stringify([...state.lastSyncedIds]));
+    } catch {}
+  }
+
+  function persistCountsCache() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.planCountsCache, JSON.stringify({
+        counts: state.planCounts,
+        caps: state.planCaps,
+        uniquePlanners: state.uniquePlanners,
+        updatedAt: state.countsUpdatedAt,
+      }));
+    } catch {}
+  }
+
+  let planSyncTimer = null;
+  let planSyncSeq = 0;
+  let flushingPlan = false;
+  let lastCountsFetchMs = 0;
+
   function persistSaved() {
     try {
       localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify([...state.savedIds]));
     } catch {
       // Ignore quota errors in restricted private browsing modes.
     }
+    state.planDirty = true;
+    planSyncSeq += 1;
+    persistPlanSyncState();
+    schedulePlanSync();
   }
 
   function persistNotes() {
@@ -74,19 +126,19 @@
     } catch {}
   }
 
-  function getVoterToken() {
+  function getClientToken() {
     try {
-      let tok = localStorage.getItem(STORAGE_KEYS.voterToken);
+      let tok = localStorage.getItem(STORAGE_KEYS.clientToken);
       if (tok && /^[a-z0-9-]{8,64}$/i.test(tok)) return tok;
       if (window.crypto && typeof window.crypto.randomUUID === 'function') {
         tok = window.crypto.randomUUID();
       } else {
-        tok = 'v-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        tok = 'c-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
       }
-      localStorage.setItem(STORAGE_KEYS.voterToken, tok);
+      localStorage.setItem(STORAGE_KEYS.clientToken, tok);
       return tok;
     } catch {
-      return 'v-anon-' + Date.now().toString(36);
+      return 'c-anon-' + Date.now().toString(36);
     }
   }
 
@@ -97,9 +149,185 @@
     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path fill="currentColor" d="M22 3h-4v12h4V3ZM2 14a2 2 0 0 0 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L10.83 23l6.58-6.59c.37-.36.59-.86.59-1.41V5a2 2 0 0 0-2-2H7c-.83 0-1.54.5-1.84 1.22L2.14 11.27c-.09.23-.14.47-.14.73v2Z"/></svg>`;
   }
 
+  function applyCountsSnapshot(data) {
+    if (!data || !data.counts || typeof data.counts !== 'object') return false;
+    const prev = JSON.stringify({ c: state.planCounts, k: state.planCaps, l: state.countsLoaded });
+    state.planCounts = data.counts;
+    if (data.caps && typeof data.caps === 'object') {
+      state.planCaps = data.caps;
+    }
+    if (typeof data.uniquePlanners === 'number') {
+      state.uniquePlanners = data.uniquePlanners;
+    }
+    if (data.updatedAt) {
+      state.countsUpdatedAt = String(data.updatedAt);
+    }
+    state.countsLoaded = true;
+    persistCountsCache();
+    const next = JSON.stringify({ c: state.planCounts, k: state.planCaps, l: state.countsLoaded });
+    return prev !== next;
+  }
+
+  function getSessionCapacity(session) {
+    if (!session || session.isBreak) return null;
+    if (state.countsLoaded) {
+      const serverCap = Number(state.planCaps[session.id]);
+      return Number.isFinite(serverCap) && serverCap > 0 ? Math.round(serverCap) : null;
+    }
+    const room = DATA.rooms[session.room];
+    return room && typeof room.capacity === 'number' && room.capacity > 0 ? room.capacity : null;
+  }
+
+  function getEffectivePlanCount(sessionId) {
+    if (!state.countsLoaded) return null;
+    const base = Number(state.planCounts[sessionId] || 0);
+    const isNow = state.savedIds.has(sessionId) ? 1 : 0;
+    const wasSynced = state.lastSyncedIds.has(sessionId) ? 1 : 0;
+    return Math.max(0, base + (isNow - wasSynced));
+  }
+
+  function renderCapacityPill(session) {
+    if (!session || session.isBreak) return '';
+    const count = getEffectivePlanCount(session.id);
+    if (count === null || count <= 0) return '';
+    const cap = getSessionCapacity(session);
+    const tip = 'Soft estimate from anonymous My Day saves. Seating is first-come, first-served.';
+    if (cap) {
+      if (count >= cap) {
+        return `<span class="pill pill-cap pill-cap-full" title="${tip}">${count}/${cap} &middot; At capacity</span>`;
+      }
+      if (count / cap >= 0.8) {
+        return `<span class="pill pill-cap pill-cap-warn" title="${tip}">${count}/${cap} &middot; Filling fast</span>`;
+      }
+      return `<span class="pill pill-cap" title="${tip}">${count}/${cap} planned</span>`;
+    }
+    return `<span class="pill pill-cap" title="${tip}">${count} planned</span>`;
+  }
+
+  function renderDetailCapacityHtml(session) {
+    if (!session || session.isBreak) return '';
+    const count = getEffectivePlanCount(session.id);
+    const cap = getSessionCapacity(session);
+    if (count === null) {
+      return '<div class="detail-cap-line"><span class="detail-cap-note">Adding to My Day shares an anonymous headcount to help plan room sizes (no login or personal data). Seating is first-come, first-served.</span></div>';
+    }
+    let badgeHtml = '';
+    if (cap) {
+      if (count >= cap) {
+        badgeHtml = `<span class="pill pill-cap pill-cap-full">${count}/${cap} &middot; At capacity</span>`;
+      } else if (count / cap >= 0.8) {
+        badgeHtml = `<span class="pill pill-cap pill-cap-warn">${count}/${cap} &middot; Filling fast</span>`;
+      } else {
+        badgeHtml = `<span class="pill pill-cap">${count}/${cap} seats planned</span>`;
+      }
+    } else {
+      badgeHtml = `<span class="pill pill-cap">${count} ${count === 1 ? 'person' : 'people'} planned</span>`;
+    }
+    return `<div class="detail-cap-line">${badgeHtml}<span class="detail-cap-note">Anonymous My Day estimate &middot; seating is first-come, first-served.</span></div>`;
+  }
+
+  function schedulePlanSync(delayMs = 1500) {
+    if (planSyncTimer) {
+      clearTimeout(planSyncTimer);
+      planSyncTimer = null;
+    }
+    if (!ENDPOINT || !navigator.onLine || !state.planDirty) return;
+    planSyncTimer = setTimeout(() => {
+      planSyncTimer = null;
+      flushPlanSync();
+    }, delayMs);
+  }
+
+  async function flushPlanSync({ keepalive = false } = {}) {
+    if (planSyncTimer) {
+      clearTimeout(planSyncTimer);
+      planSyncTimer = null;
+    }
+    if (!ENDPOINT || !navigator.onLine || !state.planDirty) return;
+    if (flushingPlan && !keepalive) return;
+
+    const seq = planSyncSeq;
+    const sessionIds = getSavedSessionIds();
+    const payload = {
+      type: 'plan',
+      clientToken: getClientToken(),
+      sessionIds,
+    };
+
+    flushingPlan = true;
+    try {
+      // text/plain avoids CORS preflight OPTIONS; Apps Script redirects return Access-Control-Allow-Origin: *.
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        mode: 'cors',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || data.ok !== true) return;
+
+      state.lastSyncedIds = new Set(sessionIds);
+      if (planSyncSeq === seq) {
+        state.planDirty = false;
+      }
+      persistPlanSyncState();
+      lastCountsFetchMs = Date.now();
+      applyCountsSnapshot(data);
+      renderAll();
+      if (state.openSessionId) {
+        updateDetailCapacityUi(state.openSessionId);
+      }
+    } catch {
+      // Keep planDirty = true in localStorage and retry on next edit / reconnect / load.
+    } finally {
+      flushingPlan = false;
+      if (state.planDirty && planSyncSeq !== seq && !keepalive && navigator.onLine) {
+        schedulePlanSync(800);
+      }
+    }
+  }
+
+  async function fetchLiveCounts({ force = false } = {}) {
+    if (!ENDPOINT || !navigator.onLine) return;
+    const now = Date.now();
+    if (!force && now - lastCountsFetchMs < 30000) return;
+    lastCountsFetchMs = now;
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'GET',
+        mode: 'cors',
+        redirect: 'follow',
+        cache: 'no-store',
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || data.ok !== true || !data.counts || typeof data.counts !== 'object') return;
+      const changed = applyCountsSnapshot(data);
+      if (changed) {
+        renderAll();
+        if (state.openSessionId) {
+          updateDetailCapacityUi(state.openSessionId);
+        }
+      }
+    } catch {
+      // Keep last cached counts silently when offline or unreachable.
+    }
+  }
+
+  function updateDetailCapacityUi(sessionId) {
+    if (!els.detailRoomBox) return;
+    const s = sessionById.get(sessionId);
+    if (!s) return;
+    const room = DATA.rooms[s.room] || DATA.rooms.campus;
+    els.detailRoomBox.innerHTML = `<strong>${escapeHtml(room.name)}</strong> &mdash; ${escapeHtml(room.detail)}<br><span style="color:var(--text-muted);font-size:12.5px;">${escapeHtml(room.wayfinding)}</span>${renderDetailCapacityHtml(s)}`;
+  }
+
   let flushingVotes = false;
   async function flushVoteQueue() {
-    if (!VOTE_ENDPOINT || !navigator.onLine || flushingVotes) return;
+    if (!ENDPOINT || !navigator.onLine || flushingVotes) return;
     const keys = Object.keys(state.voteQueue);
     if (keys.length === 0) return;
     flushingVotes = true;
@@ -107,14 +335,23 @@
       for (const sid of keys) {
         const item = state.voteQueue[sid];
         if (!item) continue;
-        // text/plain avoids CORS preflight OPTIONS, which Google Apps Script Web Apps do not serve.
-        await fetch(VOTE_ENDPOINT, {
+        // text/plain avoids CORS preflight OPTIONS; verify JSON {ok:true} before removing from queue.
+        const res = await fetch(ENDPOINT, {
           method: 'POST',
-          mode: 'no-cors',
+          mode: 'cors',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(item),
+          body: JSON.stringify({
+            type: 'vote',
+            clientToken: item.clientToken,
+            sessionId: item.sessionId,
+            vote: item.vote,
+          }),
           keepalive: true,
         });
+        if (!res.ok) break;
+        const data = await res.json();
+        if (!data || data.ok !== true) break;
         // Only clear if the user hasn't overwritten this session's queued vote mid-flight.
         if (state.voteQueue[sid] && state.voteQueue[sid].ts === item.ts) {
           delete state.voteQueue[sid];
@@ -140,7 +377,7 @@
     const queued = Boolean(state.voteQueue[sessionId]);
     if (!cur && !queued) {
       els.detailVoteStatus.textContent = '';
-    } else if (!VOTE_ENDPOINT) {
+    } else if (!ENDPOINT) {
       els.detailVoteStatus.textContent = cur ? 'Saved on this device' : '';
     } else if (queued && !navigator.onLine) {
       els.detailVoteStatus.textContent = 'Saved · syncs when online';
@@ -159,13 +396,10 @@
     if (next === 'clear') delete state.votes[sessionId];
     else state.votes[sessionId] = next;
 
-    const room = DATA.rooms[s.room] || DATA.rooms.campus;
     state.voteQueue[sessionId] = {
+      type: 'vote',
       sessionId: s.id,
-      voterToken: getVoterToken(),
-      day: s.day,
-      room: room.name,
-      title: s.title,
+      clientToken: getClientToken(),
       vote: next,
       ts: Date.now(),
     };
@@ -177,10 +411,10 @@
     if (state.openSessionId === sessionId) {
       updateDetailVoteUi(sessionId);
     }
-    if (VOTE_ENDPOINT && navigator.onLine) {
+    if (ENDPOINT && navigator.onLine) {
       flushVoteQueue();
     } else if (next !== 'clear') {
-      showToast(!VOTE_ENDPOINT ? 'Feedback saved on this device' : 'Saved · will sync when online');
+      showToast(!ENDPOINT ? 'Feedback saved on this device' : 'Saved · will sync when online');
     }
   }
 
@@ -455,6 +689,9 @@
     } else if (!session.isBreak && session.track && session.track !== 'All') {
       pills.push(`<span class="pill pill-track">${escapeHtml(session.track)}</span>`);
     }
+
+    const capPill = renderCapacityPill(session);
+    if (capPill) pills.push(capPill);
 
     const starHtml = session.isBreak ? '' : `
       <button type="button" class="star-btn" data-toggle-id="${escapeHtml(session.id)}"
@@ -845,7 +1082,7 @@
       els.detailSpeakersWrap.hidden = true;
     }
 
-    els.detailRoomBox.innerHTML = `<strong>${escapeHtml(room.name)}</strong> &mdash; ${escapeHtml(room.detail)}<br><span style="color:var(--text-muted);font-size:12.5px;">${escapeHtml(room.wayfinding)}</span>`;
+    updateDetailCapacityUi(s.id);
 
     if (els.detailVoteWrap) {
       els.detailVoteWrap.hidden = Boolean(s.isBreak);
@@ -1079,6 +1316,18 @@
     window.addEventListener('online', () => {
       updateOnlineBadge();
       flushVoteQueue();
+      flushPlanSync();
+      fetchLiveCounts({ force: true });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        if (state.planDirty) flushPlanSync({ keepalive: true });
+      } else if (document.visibilityState === 'visible') {
+        fetchLiveCounts();
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      if (state.planDirty) flushPlanSync({ keepalive: true });
     });
     window.addEventListener('offline', () => {
       updateOnlineBadge();
@@ -1377,6 +1626,11 @@
     setInterval(() => {
       if (state.view === 'schedule' || state.view === 'myday') renderAll();
     }, 60000);
+
+    // Refresh anonymous planner counts every 2 minutes while tab is active
+    setInterval(() => {
+      if (document.visibilityState === 'visible') fetchLiveCounts({ force: true });
+    }, 120000);
   }
 
   // -------------------- Boot --------------------
@@ -1386,4 +1640,6 @@
   checkSharedHash();
   renderAll();
   flushVoteQueue();
+  if (state.planDirty) flushPlanSync();
+  fetchLiveCounts({ force: true });
 })();

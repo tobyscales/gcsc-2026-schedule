@@ -2182,3 +2182,60 @@ button, input, textarea, a {
   color: var(--text-muted);
   font-weight: 500;
 }
+
+/* ==================== SOFT CAPACITY BADGES ==================== */
+.pill-cap {
+  background: rgba(3, 76, 111, 0.09);
+  color: var(--navy);
+  border: 1px solid rgba(3, 76, 111, 0.22);
+  font-weight: 600;
+}
+
+:root[data-theme="dark"] .pill-cap {
+  background: rgba(125, 211, 252, 0.12);
+  color: #BAE6FD;
+  border-color: rgba(125, 211, 252, 0.28);
+}
+
+.pill-cap-warn {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #F59E0B;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .pill-cap-warn {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FDE68A;
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.pill-cap-full {
+  background: #FEE2E2;
+  color: #991B1B;
+  border-color: #EF4444;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .pill-cap-full {
+  background: rgba(239, 68, 68, 0.2);
+  color: #FECACA;
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.detail-cap-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.detail-cap-note {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}

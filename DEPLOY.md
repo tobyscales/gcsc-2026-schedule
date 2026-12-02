@@ -20,20 +20,23 @@
    ```
    Expected response:
    ```json
-   {"ok":true,"service":"gcsc-2026-votes"}
+   {"ok":true,"service":"gcsc-2026-planner","version":2,"counts":{},"caps":{...},"uniquePlanners":0,"updatedAt":"..."}
    ```
    *(If you get an HTML Google Sign-In page instead of JSON, **Who has access** is restricted by the domain — redeploy using a personal `@gmail.com` account.)*
 7. Open `config.js` in this folder and paste the URL:
    ```js
    window.GCSC_CONFIG = {
-     voteEndpointUrl: 'https://script.google.com/macros/s/<YOUR_DEPLOYMENT_ID>/exec',
+     endpointUrl: 'https://script.google.com/macros/s/<YOUR_DEPLOYMENT_ID>/exec',
    };
    ```
-8. Bump `CACHE_NAME` in `sw.js` (e.g. `gcsc-2026-schedule-v7` -> `gcsc-2026-schedule-v8`) so returning browsers pick up the new `config.js`.
+8. Bump `CACHE_NAME` in `sw.js` (e.g. `gcsc-2026-schedule-v9` -> `gcsc-2026-schedule-v10`) so returning browsers pick up the new `config.js`.
 
-**What gets stored in the Sheet (zero PII):**
-* `Summary` tab (first tab): live `COUNTIFS` rollup (`Session ID`, `Day`, `Room`, `Title`, `Thumbs Up`, `Thumbs Down`, `Total`, `% Positive`).
-* `RawVotes` tab: one row per `(sessionId|randomDeviceUuid)` so switching thumbs-up <-> thumbs-down updates the vote in place instead of double-counting. Column A (`VoteKey`) is hidden. No name, email, login, or IP address is collected.
+**What gets stored in the Sheet (zero PII, sessions only — breaks excluded):**
+* `Summary` tab (first tab): all 35 non-break sessions pre-seeded with `Planned` (`COUNTIF`), editable `Room Cap` (Andromeda `15`, Apollo `15`, Aspiration `14`; Airship/The Pitch blank and editable live), `% Full` (conditional formatting: amber at 80%, red at 100%), `Thumbs Up`, `Thumbs Down`, `Vote Total`, `% Positive`, plus a `Unique Planners` KPI in `M2`.
+* `RawPlans` tab: one row per anonymous device (`clientToken`) storing its full starred session list (`,id1,id2,`). Column A is hidden.
+* `RawVotes` tab: one row per `(sessionId|clientToken)` so switching thumbs-up <-> thumbs-down updates in place. Column A is hidden. No name, email, login, or IP address is collected.
+
+*Upgrading an existing deployment:* Delete old test `Summary` / `RawVotes` tabs (pre-launch clean start), paste the new `Code.js`, run `initializeSheets()` once, then click **Deploy -> Manage deployments -> Edit (pencil) -> Version: New version -> Deploy** (keeps the exact same `/exec` URL).
 
 ---
 
