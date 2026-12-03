@@ -46,42 +46,6 @@ code {
   font-size: 0.88em;
 }
 
-/* Hero Banner */
-.site-hero {
-  position: relative;
-  background-color: #023650;
-  background-image:
-    linear-gradient(105deg, rgba(2, 44, 66, 0.82) 0%, rgba(3, 76, 111, 0.58) 55%, rgba(2, 54, 80, 0.72) 100%),
-    url('./assets/summit-banner-bg.png');
-  background-size: cover;
-  background-position: center;
-  color: #FFFFFF;
-  padding: 3.6rem 24px 3.1rem;
-}
-.hero-inner {
-  max-width: 1140px;
-  margin: 0 auto;
-}
-.hero-title {
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.01em;
-  margin-bottom: 0.45rem;
-}
-.hero-sub {
-  font-size: clamp(1.15rem, 2.5vw, 1.7rem);
-  font-weight: 400;
-  line-height: 1.28;
-  color: rgba(255, 255, 255, 0.96);
-  margin-bottom: 0.85rem;
-}
-.hero-date {
-  font-size: clamp(0.95rem, 1.8vw, 1.12rem);
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.9);
-}
-
 /* Main Content */
 .page-wrap {
   max-width: 1140px;
@@ -556,7 +520,6 @@ code {
   .track-col + .track-col { margin-top: 0.65rem; }
 }
 @media (max-width: 640px) {
-  .site-hero { padding: 2rem 16px 1.75rem; }
   .page-wrap { padding: 16px 12px 28px; }
   .poster-wrap { margin-bottom: 1.15rem; border-radius: 6px; }
   .overview-card { padding: 1.15rem 1rem; border-radius: 8px; }
@@ -575,14 +538,6 @@ code {
 </style>
 </head>
 <body>
-<header class="site-hero">
-  <div class="hero-inner">
-    <h1 class="hero-title">Securing the Content Revolution</h1>
-    <p class="hero-sub">GC-SC Summit LA</p>
-    <p class="hero-date">Monday 7th &amp; Tuesday 8th, December</p>
-  </div>
-</header>
-
 <main class="page-wrap">
   <div class="poster-wrap">
     <img class="poster-img" src="./assets/summit-poster.png" alt="Securing the Content Revolution — Create. Secure. Global. Los Angeles Summit, 7th–8th December 2026, Hosted by Google Cloud" />
@@ -590,7 +545,7 @@ code {
 
   <section class="overview-card" aria-label="Summit overview">
     <span class="eyebrow-tag">GC-SC 2026 Annual Summit &bull; <span style="white-space:nowrap">December 7&ndash;8, 2026</span> &bull; Playa Vista, Los Angeles</span>
-    <h2 class="sec-title">Securing the Content Revolution</h2>
+    <h1 class="sec-title">Securing the Content Revolution</h1>
     <p class="lead-copy">
       Join studio CISOs, content protection executives, creative technologists, AI pipeline architects, and global localization leaders in <strong>Playa Vista, Los Angeles</strong> on <strong>Monday, December 7 &amp; Tuesday, December 8, 2026</strong> for the flagship annual summit of the <strong>Global Creative &amp; Security Community (GC-SC)</strong>, hosted in partnership with Google Cloud.
     </p>
