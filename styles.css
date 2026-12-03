@@ -167,11 +167,12 @@ button, input, textarea, a {
 
 .brand-kicker {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.04em;
   color: var(--gold);
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .brand-title {
