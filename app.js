@@ -1614,6 +1614,23 @@
     });
     els.sharedDismissBtn.addEventListener('click', clearSharedHash);
 
+    // Desktop-only mobile tip banner
+    const mobileTipBanner = document.getElementById('mobileTipBanner');
+    const mobileTipDismiss = document.getElementById('mobileTipDismiss');
+    if (mobileTipBanner) {
+      try {
+        if (localStorage.getItem('gcsc2026_mobile_tip_dismissed') === '1') {
+          mobileTipBanner.hidden = true;
+        }
+      } catch {}
+      if (mobileTipDismiss) {
+        mobileTipDismiss.addEventListener('click', () => {
+          mobileTipBanner.hidden = true;
+          try { localStorage.setItem('gcsc2026_mobile_tip_dismissed', '1'); } catch {}
+        });
+      }
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (els.mapLightbox && !els.mapLightbox.hidden) closeMapLightbox();
