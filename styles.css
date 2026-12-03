@@ -167,14 +167,15 @@ button, input, textarea, a {
 
 .brand-kicker {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   color: var(--gold);
   line-height: 1.2;
 }
 
 .brand-title {
+  display: none;
   margin: 1px 0 0;
   font-size: 18px;
   font-weight: 800;
@@ -231,7 +232,7 @@ button, input, textarea, a {
 }
 
 .meta-bar {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -1481,8 +1482,18 @@ button, input, textarea, a {
     padding: 14px 24px 0;
   }
 
+  .brand-kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
   .brand-title {
+    display: block;
     font-size: 21px;
+  }
+
+  .meta-bar {
+    display: flex;
   }
 
   .day-switcher {
