@@ -244,6 +244,23 @@ code {
   gap: 0.75rem;
 }
 .planner-hint { font-size: 0.79rem; color: rgba(255, 255, 255, 0.8); }
+.planner-mobile-note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  padding: 0.52rem 0.78rem;
+  background: rgba(2, 26, 40, 0.42);
+  border: 1px solid rgba(252, 211, 125, 0.42);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 64ch;
+}
+.planner-mobile-note svg { flex-shrink: 0; margin-top: 2px; color: var(--gcsc-gold); }
+.planner-mobile-note strong { color: var(--gcsc-gold); }
+.note-mobile { display: none; }
 .qr-box {
   flex-shrink: 0;
   background: #FFFFFF;
@@ -530,6 +547,8 @@ code {
   .sched-foot .btn-navy { width: 100%; }
   .planner-band { padding: 1.2rem 1rem; border-radius: 8px; margin-bottom: 1.65rem; }
   .qr-box { display: none; }
+  .note-desktop { display: none; }
+  .note-mobile { display: inline; }
   .tab-bar { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .tab-btn { padding: 0.56rem 0.5rem; font-size: 0.8rem; }
   .sch-row { padding: 0.62rem 0.78rem 0.62rem 0.92rem; }
@@ -584,6 +603,11 @@ code {
         <a class="btn-gold" href="https://planner.gc-sc.org/" target="_blank" rel="noopener noreferrer">Open Interactive Day Planner &#8599;</a>
         <span class="planner-hint">No login or account required &bull; Add to Home Screen on iOS &amp; Android</span>
       </div>
+      <p class="planner-mobile-note">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <span class="note-desktop"><strong>Open on your phone, not a desktop or laptop:</strong> Saved sessions and notes stay on the device you use &mdash; scan the QR code or open <code>planner.gc-sc.org</code> on mobile so you have it on the day.</span>
+        <span class="note-mobile"><strong>Saved on this device:</strong> Your starred sessions and notes stay right on your phone &mdash; add the planner to your Home Screen so it&rsquo;s ready on the day.</span>
+      </p>
     </div>
     <div class="qr-box">
       <svg class="qr-svg" role="img" aria-label="QR code to open the GC-SC 2026 Interactive Schedule and Day Planner at planner.gc-sc.org" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 25 25">
