@@ -1,4 +1,5 @@
-window.__GCSC_SCHEDULE__ = {
+// Auto-generated sanitized static snapshot — zero PII or internal notes.
+window.GCSC_SCHEDULE = {
   "event": {
     "name": "GC-SC 2026 Annual Summit",
     "tagline": "Securing the Content Revolution",
@@ -455,9 +456,9 @@ window.__GCSC_SCHEDULE__ = {
       "room": "aspiration",
       "section": "Breakout Workshop",
       "startMin": 825,
-      "endMin": 870,
-      "durationMin": 45,
-      "timeRange": "1:45–2:30 PM",
+      "endMin": 885,
+      "durationMin": 60,
+      "timeRange": "1:45–2:45 PM",
       "title": "Animatix Hands-On Demo: Securing and Governing AI Production in the Studio",
       "summary": "Hands-on Animatix demo covering AI governance, RBAC, asset management, and creative controls for studio AI production.",
       "synopsis": "A hands-on demonstration of the Animatix platform, covering AI governance, RBAC, asset management, and creative controls on a collaborative platform where humans direct with taste and agents execute with context.",
@@ -535,10 +536,10 @@ window.__GCSC_SCHEDULE__ = {
       "code": "WKS027",
       "room": "aspiration",
       "section": "Breakout Workshop",
-      "startMin": 870,
-      "endMin": 930,
+      "startMin": 885,
+      "endMin": 945,
       "durationMin": 60,
-      "timeRange": "2:30–3:30 PM",
+      "timeRange": "2:45–3:45 PM",
       "title": "AI Supercharged Vulnerability Management for Small to Medium Businesses",
       "summary": "Practical guide to scaling budget-conscious vulnerability management across multi-vendor environments using existing tools as AI accelerates patching.",
       "synopsis": "How to build a vulnerability management system across a multi vendor environment on a budget. AI bug-fixing has increased the cadence and urgency of patching so you need to increase your reach and stay in budget by using the tools you already have.",
@@ -1395,7 +1396,7 @@ window.__GCSC_SCHEDULE__ = {
       "endMin": 1085,
       "durationMin": 5,
       "timeRange": "6:00–6:05 PM",
-      "title": "Closing remarks",
+      "title": "Closing Remarks",
       "summary": "Strategy Day wrap-up and closing takeaways.",
       "synopsis": "",
       "speakers": [
