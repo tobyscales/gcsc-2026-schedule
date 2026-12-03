@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Securing the Content Revolution — GC-SC Summit LA (Dec 7–8, 2026)</title>
+<meta name="description" content="Global Creative &amp; Security Community (GC-SC) 2026 Annual Summit in Playa Vista, Los Angeles — December 7–8, 2026." />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --gcsc-navy: #034C6F;
+  --gcsc-navy-deep: #023650;
+  --gcsc-teal: #18789B;
+  --gcsc-cyan: #00A4BD;
+  --gcsc-cyan-light: #7DD3FC;
+  --gcsc-gold: #FCD37D;
+  --gcsc-surface: #FFFFFF;
+  --gcsc-surface-tint: #F2F7FA;
+  --gcsc-text-primary: #1C1C1C;
+  --gcsc-text-secondary: #3C4043;
+  --gcsc-text-muted: #5F6368;
+  --gcsc-border: #DCE4E8;
+  --gcsc-border-strong: #B8C7D0;
+  --gcsc-shadow-sm: 0 2px 8px rgba(3, 76, 111, 0.06);
+  --gcsc-shadow-md: 0 8px 24px rgba(3, 76, 111, 0.11);
+  --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Source Code Pro', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body {
+  background: var(--gcsc-surface);
+  font-family: var(--font-sans);
+  color: var(--gcsc-text-primary);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--gcsc-teal); text-decoration: none; }
+a:hover { color: var(--gcsc-navy); text-decoration: underline; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+/* Hero Banner */
+.site-hero {
+  position: relative;
+  background-color: #023650;
+  background-image:
+    linear-gradient(105deg, rgba(2, 44, 66, 0.82) 0%, rgba(3, 76, 111, 0.58) 55%, rgba(2, 54, 80, 0.72) 100%),
+    url('./assets/summit-banner-bg.png');
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+  padding: 3.6rem 24px 3.1rem;
+}
+.hero-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.hero-title {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.45rem;
+}
+.hero-sub {
+  font-size: clamp(1.15rem, 2.5vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.28;
+  color: rgba(255, 255, 255, 0.96);
+  margin-bottom: 0.85rem;
+}
+.hero-date {
+  font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Main Content */
+.page-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 20px 36px;
+}
+
+.poster-wrap {
+  margin-bottom: 1.65rem;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--gcsc-shadow-sm);
+  background: #022C42;
+}
+.poster-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Overview Card */
+.overview-card {
+  background: var(--gcsc-surface);
+  border: 1px solid var(--gcsc-border);
+  border-radius: 10px;
+  padding: 2rem 2.2rem;
+  box-shadow: var(--gcsc-shadow-sm);
+  margin-bottom: 1.35rem;
+}
+.eyebrow-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gcsc-navy);
+  background: var(--gcsc-surface-tint);
+  border: 1px solid var(--gcsc-border-strong);
+  padding: 0.26rem 0.65rem;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+  max-width: 100%;
+}
+.sec-title {
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 700;
+  color: var(--gcsc-navy);
+  line-height: 1.24;
+  margin-bottom: 0.75rem;
+}
+.lead-copy {
+  font-size: 1.02rem;
+  color: var(--gcsc-text-primary);
+  line-height: 1.62;
+  margin-bottom: 0.75rem;
+}
+.body-copy {
+  font-size: 0.94rem;
+  color: var(--gcsc-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.1rem;
+}
+.rsvp-strip {
+  background: var(--gcsc-surface-tint);
+  border: 1px solid var(--gcsc-border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+.rsvp-note {
+  font-size: 0.89rem;
+  color: var(--gcsc-text-secondary);
+  max-width: 52ch;
+}
+.rsvp-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.logistics-strip {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+.logi-box {
+  background: #FFFBEB;
+  border: 1px solid #F59E0B;
+  border-left: 4px solid #D97706;
+  border-radius: 7px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.84rem;
+  color: var(--gcsc-text-primary);
+  line-height: 1.48;
+}
+.logi-box.parking {
+  background: var(--gcsc-surface-tint);
+  border-color: var(--gcsc-border-strong);
+  border-left-color: var(--gcsc-teal);
+}
+.logi-lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #92400E;
+  margin-bottom: 0.18rem;
+}
+.logi-box.parking .logi-lbl { color: var(--gcsc-navy); }
+
+/* Buttons */
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: var(--gcsc-navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.6rem 1.02rem;
+  border-radius: 5px;
+  border: 1px solid var(--gcsc-navy);
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.3;
+}
+.btn-navy:hover { background: var(--gcsc-teal); border-color: var(--gcsc-teal); color: #FFFFFF; text-decoration: none; }
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--gcsc-gold);
+  color: var(--gcsc-navy-deep);
+  font-weight: 900;
+  font-size: 0.9rem;
+  padding: 0.68rem 1.2rem;
+  border-radius: 6px;
+  border: 1px solid var(--gcsc-gold);
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.3;
+}
+.btn-gold:hover { background: #FDE3A7; color: var(--gcsc-navy-deep); text-decoration: none; }
+
+/* Planner Callout */
+.planner-band {
+  background: linear-gradient(125deg, #022C42 0%, #034C6F 60%, #126E90 100%);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 1.5rem 1.85rem;
+  margin-bottom: 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: var(--gcsc-shadow-md);
+}
+.planner-copy { flex: 1; min-width: 0; }
+.planner-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gcsc-gold);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+.planner-title {
+  font-size: clamp(1.22rem, 2.6vw, 1.38rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.24;
+  margin-bottom: 0.45rem;
+}
+.planner-desc {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.55;
+  max-width: 64ch;
+  margin-bottom: 0.95rem;
+}
+.planner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.planner-hint { font-size: 0.79rem; color: rgba(255, 255, 255, 0.8); }
+.qr-box {
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  width: 152px;
+}
+.qr-svg { width: 132px; height: 132px; display: block; margin: 0 auto; }
+.qr-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gcsc-navy);
+  margin-top: 5px;
+  line-height: 1.2;
+}
+
+/* Schedule Section */
+.sched-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+.prog-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gcsc-teal);
+  margin-bottom: 0.25rem;
+}
+.prog-title {
+  font-size: clamp(1.3rem, 2.8vw, 1.55rem);
+  font-weight: 700;
+  color: var(--gcsc-navy);
+  line-height: 1.24;
+}
+.tab-bar {
+  display: inline-flex;
+  background: var(--gcsc-surface-tint);
+  border: 1px solid var(--gcsc-border-strong);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 4px;
+}
+.tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--gcsc-navy);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.52rem 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.25;
+}
+.tab-btn.active { background: var(--gcsc-navy); color: #FFFFFF; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+.band-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--gcsc-teal);
+  margin: 1.25rem 0 0.55rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--gcsc-border);
+}
+.band-lbl:first-child { margin-top: 0.2rem; }
+.sch-row {
+  position: relative;
+  overflow: hidden;
+  background: var(--gcsc-surface);
+  border: 1px solid var(--gcsc-border);
+  border-radius: 7px;
+  padding: 0.65rem 0.9rem 0.65rem 1.05rem;
+  margin-bottom: 0.48rem;
+  display: grid;
+  grid-template-columns: 146px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.sch-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--rc, var(--gcsc-navy));
+}
+.sch-row.is-break { background: var(--gcsc-surface-tint); }
+.sch-row.is-lab {
+  background: linear-gradient(180deg, #F2F7FA 0%, #FFFFFF 100%);
+  border-color: var(--gcsc-border-strong);
+}
+.sch-body { min-width: 0; }
+.sch-time {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gcsc-navy);
+  white-space: nowrap;
+}
+.sch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.22rem;
+}
+.rm-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  padding: 0.13rem 0.48rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.tag-lab {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: #78350F;
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+.sch-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--gcsc-navy);
+  line-height: 1.32;
+  overflow-wrap: break-word;
+}
+.sch-sum {
+  font-size: 0.82rem;
+  color: var(--gcsc-text-secondary);
+  line-height: 1.44;
+  margin-top: 0.16rem;
+  overflow-wrap: break-word;
+}
+.sch-spk {
+  font-size: 0.8rem;
+  color: var(--gcsc-text-primary);
+  line-height: 1.4;
+  margin-top: 0.22rem;
+  overflow-wrap: break-word;
+}
+.spk-org { color: var(--gcsc-text-muted); font-weight: 400; }
+.mod-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #E0F2FE;
+  color: var(--gcsc-navy);
+  padding: 0.06rem 0.34rem;
+  border-radius: 3px;
+  margin-left: 2px;
+  vertical-align: middle;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+.lab-grid .sch-row { grid-template-columns: 1fr; gap: 0.25rem; margin-bottom: 0; }
+.tracks-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+.track-head {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+  padding: 0.45rem 0.78rem;
+  border-radius: 6px;
+  margin-bottom: 0.52rem;
+}
+.track-col .sch-row { grid-template-columns: 1fr; gap: 0.22rem; }
+.sched-status {
+  background: var(--gcsc-surface-tint);
+  border: 1px solid var(--gcsc-border);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  font-size: 0.88rem;
+  color: var(--gcsc-text-secondary);
+}
+.sched-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--gcsc-surface-tint);
+  border: 1px solid var(--gcsc-border);
+  border-radius: 8px;
+  padding: 0.85rem 1.15rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--gcsc-text-secondary);
+}
+
+/* Contact & Footer */
+.contact-band {
+  border-top: 1px solid var(--gcsc-border);
+  background: var(--gcsc-surface);
+  padding: 1.5rem 20px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--gcsc-text-secondary);
+}
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gcsc-navy);
+  color: #FFFFFF;
+}
+.social-link:hover { background: var(--gcsc-teal); color: #FFFFFF; text-decoration: none; }
+.site-footer {
+  background: var(--gcsc-surface-tint);
+  border-top: 1px solid var(--gcsc-border);
+  padding: 1.35rem 20px 1.8rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--gcsc-text-muted);
+  line-height: 1.55;
+}
+.site-footer a { color: var(--gcsc-teal); }
+
+/* Tablet & Mobile */
+@media (max-width: 860px) {
+  .logistics-strip,
+  .lab-grid,
+  .tracks-2col { grid-template-columns: 1fr; }
+  .sch-row { grid-template-columns: 1fr; gap: 0.22rem; }
+  .overview-card { padding: 1.35rem 1.25rem; }
+  .planner-band { flex-direction: column; align-items: flex-start; padding: 1.35rem 1.25rem; }
+  .qr-box { align-self: flex-start; }
+  .track-col + .track-col { margin-top: 0.65rem; }
+}
+@media (max-width: 640px) {
+  .site-hero { padding: 2rem 16px 1.75rem; }
+  .page-wrap { padding: 16px 12px 28px; }
+  .poster-wrap { margin-bottom: 1.15rem; border-radius: 6px; }
+  .overview-card { padding: 1.15rem 1rem; border-radius: 8px; }
+  .rsvp-strip { padding: 0.9rem 0.9rem; }
+  .rsvp-btns,
+  .rsvp-btns .btn-navy,
+  .planner-actions .btn-gold,
+  .sched-foot .btn-navy { width: 100%; }
+  .planner-band { padding: 1.2rem 1rem; border-radius: 8px; margin-bottom: 1.65rem; }
+  .qr-box { display: none; }
+  .tab-bar { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .tab-btn { padding: 0.56rem 0.5rem; font-size: 0.8rem; }
+  .sch-row { padding: 0.62rem 0.78rem 0.62rem 0.92rem; }
+  .sched-foot { padding: 0.85rem 0.9rem; }
+}
+</style>
+</head>
+<body>
+<header class="site-hero">
+  <div class="hero-inner">
+    <h1 class="hero-title">Securing the Content Revolution</h1>
+    <p class="hero-sub">GC-SC Summit LA</p>
+    <p class="hero-date">Monday 7th &amp; Tuesday 8th, December</p>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <div class="poster-wrap">
+    <img class="poster-img" src="./assets/summit-poster.png" alt="Securing the Content Revolution — Create. Secure. Global. Los Angeles Summit, 7th–8th December 2026, Hosted by Google Cloud" />
+  </div>
+
+  <section class="overview-card" aria-label="Summit overview">
+    <span class="eyebrow-tag">GC-SC 2026 Annual Summit &bull; <span style="white-space:nowrap">December 7&ndash;8, 2026</span> &bull; Playa Vista, Los Angeles</span>
+    <h2 class="sec-title">Securing the Content Revolution</h2>
+    <p class="lead-copy">
+      Join studio CISOs, content protection executives, creative technologists, AI pipeline architects, and global localization leaders in <strong>Playa Vista, Los Angeles</strong> on <strong>Monday, December 7 &amp; Tuesday, December 8, 2026</strong> for the flagship annual summit of the <strong>Global Creative &amp; Security Community (GC-SC)</strong>, hosted in partnership with Google Cloud.
+    </p>
+    <p class="body-copy">
+      Spanning two distinct days &mdash; an interactive <strong>Workshop &amp; Labs Day</strong> on Monday followed by an executive <strong>Strategy &amp; Leadership Day</strong> on Tuesday &mdash; the program brings together the practitioners building and defending modern creative workflows across generative AI production, collective cyber defense, C2PA provenance, production identity, live sports security, and AI dubbing governance.
+    </p>
+    <div class="rsvp-strip">
+      <div class="rsvp-note">
+        <strong>Separate Daily Registration:</strong> Attendance capacity is limited. Register individually for Day 1 Workshops, Day 2 Strategy Sessions, or both days below.
+      </div>
+      <div class="rsvp-btns">
+        <a class="btn-navy" href="https://rsvp.withgoogle.com/events/gc-sc-la-summit-2026-workshops" target="_blank" rel="noopener noreferrer">Register: Day 1 Workshops (Dec 7) &#8599;</a>
+        <a class="btn-navy" href="https://rsvp.withgoogle.com/events/gc-sc-la-summit-2026" target="_blank" rel="noopener noreferrer">Register: Day 2 Strategy Summit (Dec 8) &#8599;</a>
+      </div>
+    </div>
+    <div class="logistics-strip" aria-label="Check-In and Parking">
+      <div class="logi-box">
+        <span class="logi-lbl">Check-In Requirement</span>
+        <strong>Government-issued photo ID and confirmed RSVP required.</strong> Doors open 9:00 AM PT daily. Exact venue address is shared with confirmed registrants.
+      </div>
+      <div class="logi-box parking">
+        <span class="logi-lbl">Parking &amp; Arrival</span>
+        No on-site parking; rideshare encouraged. Paid visitor parking is available nearby &mdash; see the <a href="https://planner.gc-sc.org/?view=venue" target="_blank" rel="noopener noreferrer"><strong>Parking &amp; Rooms tab</strong> &#8599;</a> in the Day Planner for rates and walking maps.
+      </div>
+    </div>
+  </section>
+
+  <section class="planner-band" aria-label="Interactive Schedule and Day Planner">
+    <div class="planner-copy">
+      <span class="planner-kicker">Mobile-Friendly &bull; Installable App &bull; Works Offline</span>
+      <h2 class="planner-title">Interactive Schedule &amp; Day Planner</h2>
+      <p class="planner-desc">
+        Browse the full 2-day agenda, filter by room, star sessions to build your personalized <strong>My Day</strong> schedule with conflict alerts, jot private device-only notes, export directly to your calendar (<code>.ics</code>), view parking and walking maps, and rate sessions anonymously.
+      </p>
+      <div class="planner-actions">
+        <a class="btn-gold" href="https://planner.gc-sc.org/" target="_blank" rel="noopener noreferrer">Open Interactive Day Planner &#8599;</a>
+        <span class="planner-hint">No login or account required &bull; Add to Home Screen on iOS &amp; Android</span>
+      </div>
+    </div>
+    <div class="qr-box">
+      <svg class="qr-svg" role="img" aria-label="QR code to open the GC-SC 2026 Interactive Schedule and Day Planner at planner.gc-sc.org" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 25 25">
+        <title>QR Code</title>
+        <desc>https://planner.gc-sc.org/</desc>
+        <rect style="fill:rgb(255, 255, 255);fill-opacity:1" x="0" y="0" width="25" height="25" />
+        <g id="elements">
+          <path style="fill:rgb(3, 76, 111)" d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 10,0 l 1,0 0,1 -1,0 z M 11,0 l 1,0 0,1 -1,0 z M 16,0 l 1,0 0,1 -1,0 z M 18,0 l 1,0 0,1 -1,0 z M 19,0 l 1,0 0,1 -1,0 z M 20,0 l 1,0 0,1 -1,0 z M 21,0 l 1,0 0,1 -1,0 z M 22,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 24,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 10,1 l 1,0 0,1 -1,0 z M 11,1 l 1,0 0,1 -1,0 z M 12,1 l 1,0 0,1 -1,0 z M 13,1 l 1,0 0,1 -1,0 z M 15,1 l 1,0 0,1 -1,0 z M 16,1 l 1,0 0,1 -1,0 z M 18,1 l 1,0 0,1 -1,0 z M 24,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 8,2 l 1,0 0,1 -1,0 z M 9,2 l 1,0 0,1 -1,0 z M 11,2 l 1,0 0,1 -1,0 z M 14,2 l 1,0 0,1 -1,0 z M 16,2 l 1,0 0,1 -1,0 z M 18,2 l 1,0 0,1 -1,0 z M 20,2 l 1,0 0,1 -1,0 z M 21,2 l 1,0 0,1 -1,0 z M 22,2 l 1,0 0,1 -1,0 z M 24,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 8,3 l 1,0 0,1 -1,0 z M 10,3 l 1,0 0,1 -1,0 z M 11,3 l 1,0 0,1 -1,0 z M 13,3 l 1,0 0,1 -1,0 z M 15,3 l 1,0 0,1 -1,0 z M 18,3 l 1,0 0,1 -1,0 z M 20,3 l 1,0 0,1 -1,0 z M 21,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 24,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 8,4 l 1,0 0,1 -1,0 z M 10,4 l 1,0 0,1 -1,0 z M 12,4 l 1,0 0,1 -1,0 z M 13,4 l 1,0 0,1 -1,0 z M 16,4 l 1,0 0,1 -1,0 z M 18,4 l 1,0 0,1 -1,0 z M 20,4 l 1,0 0,1 -1,0 z M 21,4 l 1,0 0,1 -1,0 z M 22,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 9,5 l 1,0 0,1 -1,0 z M 10,5 l 1,0 0,1 -1,0 z M 11,5 l 1,0 0,1 -1,0 z M 14,5 l 1,0 0,1 -1,0 z M 15,5 l 1,0 0,1 -1,0 z M 18,5 l 1,0 0,1 -1,0 z M 24,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 19,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 21,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 23,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 8,7 l 1,0 0,1 -1,0 z M 9,7 l 1,0 0,1 -1,0 z M 11,7 l 1,0 0,1 -1,0 z M 12,7 l 1,0 0,1 -1,0 z M 14,7 l 1,0 0,1 -1,0 z M 16,7 l 1,0 0,1 -1,0 z M 0,8 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 5,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 9,8 l 1,0 0,1 -1,0 z M 12,8 l 1,0 0,1 -1,0 z M 13,8 l 1,0 0,1 -1,0 z M 14,8 l 1,0 0,1 -1,0 z M 18,8 l 1,0 0,1 -1,0 z M 19,8 l 1,0 0,1 -1,0 z M 20,8 l 1,0 0,1 -1,0 z M 21,8 l 1,0 0,1 -1,0 z M 22,8 l 1,0 0,1 -1,0 z M 4,9 l 1,0 0,1 -1,0 z M 9,9 l 1,0 0,1 -1,0 z M 10,9 l 1,0 0,1 -1,0 z M 12,9 l 1,0 0,1 -1,0 z M 14,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 23,9 l 1,0 0,1 -1,0 z M 4,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 9,10 l 1,0 0,1 -1,0 z M 10,10 l 1,0 0,1 -1,0 z M 13,10 l 1,0 0,1 -1,0 z M 15,10 l 1,0 0,1 -1,0 z M 17,10 l 1,0 0,1 -1,0 z M 21,10 l 1,0 0,1 -1,0 z M 23,10 l 1,0 0,1 -1,0 z M 24,10 l 1,0 0,1 -1,0 z M 0,11 l 1,0 0,1 -1,0 z M 4,11 l 1,0 0,1 -1,0 z M 5,11 l 1,0 0,1 -1,0 z M 8,11 l 1,0 0,1 -1,0 z M 9,11 l 1,0 0,1 -1,0 z M 10,11 l 1,0 0,1 -1,0 z M 14,11 l 1,0 0,1 -1,0 z M 18,11 l 1,0 0,1 -1,0 z M 24,11 l 1,0 0,1 -1,0 z M 0,12 l 1,0 0,1 -1,0 z M 1,12 l 1,0 0,1 -1,0 z M 4,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 9,12 l 1,0 0,1 -1,0 z M 11,12 l 1,0 0,1 -1,0 z M 12,12 l 1,0 0,1 -1,0 z M 13,12 l 1,0 0,1 -1,0 z M 14,12 l 1,0 0,1 -1,0 z M 15,12 l 1,0 0,1 -1,0 z M 16,12 l 1,0 0,1 -1,0 z M 17,12 l 1,0 0,1 -1,0 z M 18,12 l 1,0 0,1 -1,0 z M 19,12 l 1,0 0,1 -1,0 z M 20,12 l 1,0 0,1 -1,0 z M 22,12 l 1,0 0,1 -1,0 z M 23,12 l 1,0 0,1 -1,0 z M 24,12 l 1,0 0,1 -1,0 z M 0,13 l 1,0 0,1 -1,0 z M 2,13 l 1,0 0,1 -1,0 z M 5,13 l 1,0 0,1 -1,0 z M 7,13 l 1,0 0,1 -1,0 z M 9,13 l 1,0 0,1 -1,0 z M 12,13 l 1,0 0,1 -1,0 z M 16,13 l 1,0 0,1 -1,0 z M 19,13 l 1,0 0,1 -1,0 z M 21,13 l 1,0 0,1 -1,0 z M 23,13 l 1,0 0,1 -1,0 z M 0,14 l 1,0 0,1 -1,0 z M 2,14 l 1,0 0,1 -1,0 z M 3,14 l 1,0 0,1 -1,0 z M 5,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 7,14 l 1,0 0,1 -1,0 z M 8,14 l 1,0 0,1 -1,0 z M 13,14 l 1,0 0,1 -1,0 z M 15,14 l 1,0 0,1 -1,0 z M 16,14 l 1,0 0,1 -1,0 z M 18,14 l 1,0 0,1 -1,0 z M 19,14 l 1,0 0,1 -1,0 z M 20,14 l 1,0 0,1 -1,0 z M 21,14 l 1,0 0,1 -1,0 z M 23,14 l 1,0 0,1 -1,0 z M 24,14 l 1,0 0,1 -1,0 z M 0,15 l 1,0 0,1 -1,0 z M 2,15 l 1,0 0,1 -1,0 z M 4,15 l 1,0 0,1 -1,0 z M 5,15 l 1,0 0,1 -1,0 z M 10,15 l 1,0 0,1 -1,0 z M 11,15 l 1,0 0,1 -1,0 z M 14,15 l 1,0 0,1 -1,0 z M 15,15 l 1,0 0,1 -1,0 z M 16,15 l 1,0 0,1 -1,0 z M 17,15 l 1,0 0,1 -1,0 z M 18,15 l 1,0 0,1 -1,0 z M 19,15 l 1,0 0,1 -1,0 z M 20,15 l 1,0 0,1 -1,0 z M 24,15 l 1,0 0,1 -1,0 z M 0,16 l 1,0 0,1 -1,0 z M 2,16 l 1,0 0,1 -1,0 z M 3,16 l 1,0 0,1 -1,0 z M 5,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 7,16 l 1,0 0,1 -1,0 z M 11,16 l 1,0 0,1 -1,0 z M 12,16 l 1,0 0,1 -1,0 z M 13,16 l 1,0 0,1 -1,0 z M 15,16 l 1,0 0,1 -1,0 z M 16,16 l 1,0 0,1 -1,0 z M 17,16 l 1,0 0,1 -1,0 z M 18,16 l 1,0 0,1 -1,0 z M 19,16 l 1,0 0,1 -1,0 z M 20,16 l 1,0 0,1 -1,0 z M 22,16 l 1,0 0,1 -1,0 z M 8,17 l 1,0 0,1 -1,0 z M 9,17 l 1,0 0,1 -1,0 z M 11,17 l 1,0 0,1 -1,0 z M 12,17 l 1,0 0,1 -1,0 z M 13,17 l 1,0 0,1 -1,0 z M 15,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 21,17 l 1,0 0,1 -1,0 z M 0,18 l 1,0 0,1 -1,0 z M 1,18 l 1,0 0,1 -1,0 z M 2,18 l 1,0 0,1 -1,0 z M 3,18 l 1,0 0,1 -1,0 z M 4,18 l 1,0 0,1 -1,0 z M 5,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 10,18 l 1,0 0,1 -1,0 z M 13,18 l 1,0 0,1 -1,0 z M 14,18 l 1,0 0,1 -1,0 z M 16,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 20,18 l 1,0 0,1 -1,0 z M 22,18 l 1,0 0,1 -1,0 z M 23,18 l 1,0 0,1 -1,0 z M 24,18 l 1,0 0,1 -1,0 z M 0,19 l 1,0 0,1 -1,0 z M 6,19 l 1,0 0,1 -1,0 z M 8,19 l 1,0 0,1 -1,0 z M 9,19 l 1,0 0,1 -1,0 z M 10,19 l 1,0 0,1 -1,0 z M 11,19 l 1,0 0,1 -1,0 z M 16,19 l 1,0 0,1 -1,0 z M 20,19 l 1,0 0,1 -1,0 z M 21,19 l 1,0 0,1 -1,0 z M 0,20 l 1,0 0,1 -1,0 z M 2,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 4,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 8,20 l 1,0 0,1 -1,0 z M 10,20 l 1,0 0,1 -1,0 z M 12,20 l 1,0 0,1 -1,0 z M 13,20 l 1,0 0,1 -1,0 z M 14,20 l 1,0 0,1 -1,0 z M 15,20 l 1,0 0,1 -1,0 z M 16,20 l 1,0 0,1 -1,0 z M 17,20 l 1,0 0,1 -1,0 z M 18,20 l 1,0 0,1 -1,0 z M 19,20 l 1,0 0,1 -1,0 z M 20,20 l 1,0 0,1 -1,0 z M 22,20 l 1,0 0,1 -1,0 z M 0,21 l 1,0 0,1 -1,0 z M 2,21 l 1,0 0,1 -1,0 z M 3,21 l 1,0 0,1 -1,0 z M 4,21 l 1,0 0,1 -1,0 z M 6,21 l 1,0 0,1 -1,0 z M 8,21 l 1,0 0,1 -1,0 z M 11,21 l 1,0 0,1 -1,0 z M 13,21 l 1,0 0,1 -1,0 z M 15,21 l 1,0 0,1 -1,0 z M 16,21 l 1,0 0,1 -1,0 z M 17,21 l 1,0 0,1 -1,0 z M 18,21 l 1,0 0,1 -1,0 z M 20,21 l 1,0 0,1 -1,0 z M 21,21 l 1,0 0,1 -1,0 z M 22,21 l 1,0 0,1 -1,0 z M 23,21 l 1,0 0,1 -1,0 z M 24,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 2,22 l 1,0 0,1 -1,0 z M 3,22 l 1,0 0,1 -1,0 z M 4,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 8,22 l 1,0 0,1 -1,0 z M 9,22 l 1,0 0,1 -1,0 z M 12,22 l 1,0 0,1 -1,0 z M 13,22 l 1,0 0,1 -1,0 z M 14,22 l 1,0 0,1 -1,0 z M 16,22 l 1,0 0,1 -1,0 z M 21,22 l 1,0 0,1 -1,0 z M 22,22 l 1,0 0,1 -1,0 z M 24,22 l 1,0 0,1 -1,0 z M 0,23 l 1,0 0,1 -1,0 z M 6,23 l 1,0 0,1 -1,0 z M 11,23 l 1,0 0,1 -1,0 z M 12,23 l 1,0 0,1 -1,0 z M 14,23 l 1,0 0,1 -1,0 z M 15,23 l 1,0 0,1 -1,0 z M 16,23 l 1,0 0,1 -1,0 z M 17,23 l 1,0 0,1 -1,0 z M 19,23 l 1,0 0,1 -1,0 z M 20,23 l 1,0 0,1 -1,0 z M 21,23 l 1,0 0,1 -1,0 z M 24,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 1,24 l 1,0 0,1 -1,0 z M 2,24 l 1,0 0,1 -1,0 z M 3,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 5,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 13,24 l 1,0 0,1 -1,0 z M 14,24 l 1,0 0,1 -1,0 z M 19,24 l 1,0 0,1 -1,0 z M 20,24 l 1,0 0,1 -1,0 z M 21,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 23,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z " />
+        </g>
+      </svg>
+      <div class="qr-lbl">Scan for Mobile App</div>
+    </div>
+  </section>
+
+  <section class="sched-section" aria-label="Full Summit Program">
+    <div class="sched-header">
+      <div>
+        <span class="prog-eyebrow">Full Summit Program &bull; December 7&ndash;8, 2026</span>
+        <h2 class="prog-title">Current Schedule at a Glance</h2>
+      </div>
+      <div class="tab-bar" role="tablist" aria-label="Schedule day">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="pane-d1" data-day-tab="d1">Day 1 &bull; Mon, Dec 7</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-d2" data-day-tab="d2">Day 2 &bull; Tue, Dec 8</button>
+      </div>
+    </div>
+
+    <div id="schedule-root">
+      <div class="sched-status">Loading live schedule&hellip;</div>
+    </div>
+    <noscript>
+      <div class="sched-status">
+        JavaScript is required to display the live schedule here. View the full agenda in the <a href="https://planner.gc-sc.org/" target="_blank" rel="noopener noreferrer">Interactive Day Planner</a>.
+      </div>
+    </noscript>
+
+    <div class="sched-foot">
+      <span>Want search, room filters, full session synopses, conflict detection, private notes, or <code>.ics</code> calendar export?</span>
+      <a class="btn-navy" href="https://planner.gc-sc.org/" target="_blank" rel="noopener noreferrer">Customize Your Day in the Planner &#8599;</a>
+    </div>
+  </section>
+</main>
+
+<section class="contact-band" aria-label="Contact and social">
+  <p>Not a member or event sponsor? Contact us: <a href="mailto:info@gc-sc.org">info@gc-sc.org</a></p>
+  <div class="social-row">
+    <a class="social-link" href="https://www.facebook.com/profile.php?id=61582653361050" target="_blank" rel="noopener noreferrer" aria-label="GC-SC on Facebook">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.7V5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.3v3H10v8h3.5z"/></svg>
+    </a>
+    <a class="social-link" href="https://www.linkedin.com/company/globalcreativeandsecuritycommunity" target="_blank" rel="noopener noreferrer" aria-label="GC-SC on LinkedIn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.5v10.1H3.5V8.5h3.4zM5.2 3.4c1.1 0 1.9.8 1.9 1.8 0 1-.8 1.8-1.9 1.8-1.1 0-1.9-.8-1.9-1.8 0-1 .8-1.8 1.9-1.8zM20.6 12.8v5.8h-3.4v-5.4c0-1.4-.5-2.3-1.7-2.3-.9 0-1.5.6-1.7 1.2-.1.2-.1.5-.1.8v5.7h-3.4s.1-9.2 0-10.1h3.4v1.4c.5-.7 1.3-1.7 3.1-1.7 2.2 0 3.8 1.4 3.8 4.6z"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div>The Global Creative &amp; Security Community</div>
+  <div>23295 Summit Road, Los Gatos, CA. 95033</div>
+  <div><a href="https://www.gc-sc.org/" target="_blank" rel="noopener noreferrer">www.gc-sc.org</a> &middot; <a href="mailto:info@gc-sc.org">info@gc-sc.org</a></div>
+</footer>
+
+<script src="./data/schedule.js"></script>
+<script>
+(function() {
+  var ROOM_ORDER = { airship: 0, pitch: 1, andromeda: 2, aspiration: 3, apollo: 4, campus: 5 };
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#x27;');
+  }
+
+  function fmtMin(m) {
+    var h24 = Math.floor(m / 60);
+    var mins = m % 60;
+    var suffix = h24 >= 12 ? 'PM' : 'AM';
+    var h12 = h24 % 12 || 12;
+    return { text: h12 + ':' + (mins < 10 ? '0' : '') + mins, suffix: suffix };
+  }
+
+  function fmtBandRange(items) {
+    if (!items.length) return '';
+    var lo = Math.min.apply(null, items.map(function(s) { return s.startMin; }));
+    var hi = Math.max.apply(null, items.map(function(s) { return s.endMin; }));
+    var a = fmtMin(lo);
+    var b = fmtMin(hi);
+    if (a.suffix === b.suffix) return a.text + ' \u2013 ' + b.text + ' ' + b.suffix + ' PT';
+    return a.text + ' ' + a.suffix + ' \u2013 ' + b.text + ' ' + b.suffix + ' PT';
+  }
+
+  function roomLabel(rooms, roomId) {
+    var r = rooms && rooms[roomId];
+    if (!r) return roomId || '';
+    if (roomId === 'campus') return r.shortName || 'All Rooms';
+    var match = String(r.detail || '').match(/Room\s+[A-Z0-9]+/i);
+    if (match) return (r.shortName || r.name) + ' \u00b7 ' + match[0];
+    return r.shortName || r.name;
+  }
+
+  function roomColor(rooms, roomId) {
+    var r = rooms && rooms[roomId];
+    return (r && r.color) ? r.color : '#034C6F';
+  }
+
+  function renderSpeakers(speakers) {
+    if (!speakers || !speakers.length) return '';
+    var solo = speakers.length === 1;
+    var parts = speakers.map(function(sp) {
+      var nameHtml = solo ? ('<strong>' + esc(sp.name) + '</strong>') : esc(sp.name);
+      var orgHtml = sp.org ? (' <span class="spk-org">(' + esc(sp.org) + ')</span>') : '';
+      var modHtml = sp.isModerator ? ' <span class="mod-pill">Mod</span>' : '';
+      return nameHtml + orgHtml + modHtml;
+    });
+    var joined;
+    if (parts.length === 1) joined = parts[0];
+    else if (parts.length === 2) joined = parts[0] + ' &amp; ' + parts[1];
+    else joined = parts.slice(0, -1).join(', ') + ', &amp; ' + parts[parts.length - 1];
+    return '<div class="sch-spk">' + joined + '</div>';
+  }
+
+  function renderRow(s, rooms) {
+    var rc = roomColor(rooms, s.room);
+    var cls = 'sch-row' + (s.isBreak ? ' is-break' : '') + (s.isFullDay ? ' is-lab' : '');
+    var labTag = '';
+    if (s.isFullDay) {
+      var hrs = Math.round((s.durationMin || (s.endMin - s.startMin)) / 60);
+      labTag = '<span class="tag-lab">Full-Day Lab (' + hrs + 'h)</span>';
+    }
+    var sum = s.summary || '';
+    return (
+      '<div class="' + cls + '" style="--rc:' + esc(rc) + '">' +
+        '<div class="sch-time">' + esc(s.timeRange || '') + '</div>' +
+        '<div class="sch-body">' +
+          '<div class="sch-head">' +
+            '<span class="rm-pill" style="background:' + esc(rc) + '">' + esc(roomLabel(rooms, s.room)) + '</span>' +
+            labTag +
+          '</div>' +
+          '<div class="sch-title">' + esc(s.title) + '</div>' +
+          (sum ? '<div class="sch-sum">' + esc(sum) + '</div>' : '') +
+          renderSpeakers(s.speakers) +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function byTimeAndRoom(a, b) {
+    if (a.startMin !== b.startMin) return a.startMin - b.startMin;
+    var ra = Object.prototype.hasOwnProperty.call(ROOM_ORDER, a.room) ? ROOM_ORDER[a.room] : 99;
+    var rb = Object.prototype.hasOwnProperty.call(ROOM_ORDER, b.room) ? ROOM_ORDER[b.room] : 99;
+    return ra - rb;
+  }
+
+  function renderDay1(sessions, rooms) {
+    var morning = [];
+    var labs = [];
+    var breakouts = [];
+    sessions.slice().sort(byTimeAndRoom).forEach(function(s) {
+      if (s.isFullDay) labs.push(s);
+      else if (s.section === 'Shared' && s.startMin < 700) morning.push(s);
+      else breakouts.push(s);
+    });
+    var html = '';
+    if (morning.length) {
+      html += '<div class="band-lbl">Morning Check-In &amp; Breakfast</div>';
+      html += morning.map(function(s) { return renderRow(s, rooms); }).join('');
+    }
+    if (labs.length) {
+      html += '<div class="band-lbl">Full-Day Hands-On Labs (' + esc(fmtBandRange(labs)) + ')</div>';
+      html += '<div class="lab-grid">' + labs.map(function(s) { return renderRow(s, rooms); }).join('') + '</div>';
+    }
+    if (breakouts.length) {
+      html += '<div class="band-lbl">Boardroom Breakout Workshops (Choose by Hour)</div>';
+      html += breakouts.map(function(s) { return renderRow(s, rooms); }).join('');
+    }
+    return html;
+  }
+
+  function renderDay2(sessions, rooms) {
+    var morning = [];
+    var trackA = [];
+    var trackB = [];
+    var closing = [];
+    var other = [];
+    sessions.slice().sort(byTimeAndRoom).forEach(function(s) {
+      if (s.section === 'Morning Plenary') morning.push(s);
+      else if (s.section === 'Afternoon Track A') trackA.push(s);
+      else if (s.section === 'Afternoon Track B') trackB.push(s);
+      else if (s.section === 'Closing Plenary') closing.push(s);
+      else other.push(s);
+    });
+    var html = '';
+    if (morning.length) {
+      html += '<div class="band-lbl">Morning Plenary &amp; Lunch &middot; Airship (' + esc(fmtBandRange(morning)) + ')</div>';
+      html += morning.map(function(s) { return renderRow(s, rooms); }).join('');
+    }
+    if (trackA.length || trackB.length) {
+      var both = trackA.concat(trackB);
+      html += '<div class="band-lbl">Afternoon Parallel Tracks (' + esc(fmtBandRange(both)) + ')</div>';
+      html += '<div class="tracks-2col">';
+      html += '<div class="track-col"><div class="track-head" style="background:' + esc(roomColor(rooms, 'airship')) + '">Track A &middot; Airship (Main Stage)</div>' +
+        trackA.map(function(s) { return renderRow(s, rooms); }).join('') + '</div>';
+      html += '<div class="track-col"><div class="track-head" style="background:' + esc(roomColor(rooms, 'pitch')) + '">Track B &middot; The Pitch (Upstairs)</div>' +
+        trackB.map(function(s) { return renderRow(s, rooms); }).join('') + '</div>';
+      html += '</div>';
+    }
+    if (other.length) {
+      html += '<div class="band-lbl">Additional Sessions</div>';
+      html += other.map(function(s) { return renderRow(s, rooms); }).join('');
+    }
+    if (closing.length) {
+      html += '<div class="band-lbl">Closing Keynote &amp; Networking Reception &middot; Airship (' + esc(fmtBandRange(closing)) + ')</div>';
+      html += closing.map(function(s) { return renderRow(s, rooms); }).join('');
+    }
+    return html;
+  }
+
+  function activeDayFromUrl() {
+    try {
+      var p = new URLSearchParams(window.location.search);
+      var d = p.get('day');
+      if (d === '2' || d === 'd2') return 'd2';
+    } catch (e) {}
+    return 'd1';
+  }
+
+  var currentDay = activeDayFromUrl();
+
+  function setDay(dayId) {
+    currentDay = dayId;
+    document.querySelectorAll('[data-day-tab]').forEach(function(b) {
+      var on = b.getAttribute('data-day-tab') === dayId;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    document.querySelectorAll('.tab-pane').forEach(function(p) {
+      p.classList.toggle('active', p.id === 'pane-' + dayId);
+    });
+  }
+
+  document.querySelectorAll('[data-day-tab]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      setDay(btn.getAttribute('data-day-tab'));
+    });
+  });
+
+  function renderSchedule(data) {
+    var root = document.getElementById('schedule-root');
+    if (!data || !Array.isArray(data.sessions)) {
+      root.innerHTML = '<div class="sched-status">Schedule is temporarily unavailable. Open the <a href="https://planner.gc-sc.org/" target="_blank" rel="noopener noreferrer">Interactive Day Planner</a>.</div>';
+      return;
+    }
+    var rooms = data.rooms || {};
+    var d1 = data.sessions.filter(function(s) { return s.day === 1; });
+    var d2 = data.sessions.filter(function(s) { return s.day === 2; });
+    root.innerHTML =
+      '<div class="tab-pane' + (currentDay === 'd1' ? ' active' : '') + '" id="pane-d1" role="tabpanel">' + renderDay1(d1, rooms) + '</div>' +
+      '<div class="tab-pane' + (currentDay === 'd2' ? ' active' : '') + '" id="pane-d2" role="tabpanel">' + renderDay2(d2, rooms) + '</div>';
+    setDay(currentDay);
+  }
+
+  fetch('./data/schedule.json', { cache: 'no-cache' })
+    .then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(renderSchedule)
+    .catch(function() {
+      renderSchedule(window.GCSC_SCHEDULE || null);
+    });
+})();
+</script>
+</body>
+</html>

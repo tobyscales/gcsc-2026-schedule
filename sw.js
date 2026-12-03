@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gcsc-2026-schedule-v17';
+const CACHE_NAME = 'gcsc-2026-schedule-v18';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -45,6 +45,28 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname === '/event.html' || url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      fetch(req).catch(() => caches.match(req, { ignoreSearch: true }))
+    );
+    return;
+  }
+
+  if (url.pathname.endsWith('/data/schedule.json') || url.pathname.endsWith('/data/schedule.js')) {
+    event.respondWith(
+      fetch(req)
+        .then((resp) => {
+          if (resp && resp.status === 200 && resp.type === 'basic') {
+            const clone = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
+          return resp;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }))
+    );
+    return;
+  }
 
   if (req.mode === 'navigate') {
     event.respondWith(
