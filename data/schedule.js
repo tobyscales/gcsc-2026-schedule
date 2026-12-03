@@ -1,5 +1,4 @@
-// Auto-generated sanitized static snapshot — zero PII or internal notes.
-window.GCSC_SCHEDULE = {
+window.__GCSC_SCHEDULE__ = {
   "event": {
     "name": "GC-SC 2026 Annual Summit",
     "tagline": "Securing the Content Revolution",
@@ -160,7 +159,7 @@ window.GCSC_SCHEDULE = {
       "speakers": [
         {
           "name": "Aaron Bhugobaun",
-          "org": "GC-SC",
+          "org": "GC-SC / Chapter Forge",
           "isModerator": false,
           "isTba": false
         },
@@ -391,7 +390,7 @@ window.GCSC_SCHEDULE = {
       "speakers": [
         {
           "name": "Gabe Michael",
-          "org": "UCLA",
+          "org": "ElevenLabs / UCLA",
           "isModerator": false,
           "isTba": false
         }
@@ -492,7 +491,7 @@ window.GCSC_SCHEDULE = {
       "speakers": [
         {
           "name": "Juan Reyes",
-          "org": "Tech Align",
+          "org": "Tech Align Group",
           "isModerator": false,
           "isTba": false
         }
@@ -584,33 +583,6 @@ window.GCSC_SCHEDULE = {
       "isFullDay": false
     },
     {
-      "id": "d1-wks033",
-      "day": 1,
-      "date": "2026-12-07",
-      "code": "WKS033",
-      "room": "aspiration",
-      "section": "Breakout Workshop",
-      "startMin": 945,
-      "endMin": 1005,
-      "durationMin": 60,
-      "timeRange": "3:45–4:45 PM",
-      "title": "Through the Eyes of a Hacker: Finding and Exploiting Weaknesses",
-      "summary": "Interactive workshop stepping into an attacker's shoes in a controlled environment using open-source tools to discover exposed servers, exploit weak credentials, and show why regular scanning and pentesting matter.",
-      "synopsis": "How easy is it for a hacker to find and break into a vulnerable system? Join us for an interactive cybersecurity workshop where we'll step into a threat actor's shoes and demonstrate how publicly available tools can be used to discover exposed systems, identify weaknesses, and gain unauthorized access. Using a live, controlled environment, we'll use open source tools to discover an Internet-facing server, and demonstrate how weak credentials can lead to a system compromise. We'll also see how a compromised server can be used as a launching point for further attacks. You'll gain a better understanding of how real-world attacks unfold, why security through obscurity isn't enough, and how regular vulnerability scanning and penetration testing help organizations identify and address weaknesses before attackers can exploit them.",
-      "speakers": [
-        {
-          "name": "Ken Spickler",
-          "org": "Tech Align Group",
-          "isModerator": false,
-          "isTba": false
-        }
-      ],
-      "track": "All",
-      "isBreak": false,
-      "isShared": false,
-      "isFullDay": false
-    },
-    {
       "id": "d2-breakfast",
       "day": 2,
       "date": "2026-12-08",
@@ -669,8 +641,8 @@ window.GCSC_SCHEDULE = {
       "durationMin": 30,
       "timeRange": "10:00–10:30 AM",
       "title": "Fireside Chat: Modernizing Content Security in an era of change",
-      "summary": "Toby Scales and Skydance's Brooke McAnaney discuss her career and the future of securing content supply chains.",
-      "synopsis": "Join GC-SC Chair Toby Scales, in conversation with Skydance Group VP of Content Security Technology & Operations Brooke McAnaney, to discuss her extraordinary career and what lies ahead for securing content supply chains.",
+      "summary": "Toby Scales and Warner Bros. Discovery's Brooke McAnaney discuss her career and the future of securing content supply chains.",
+      "synopsis": "Join GC-SC Chair Toby Scales, in conversation with Warner Bros. Discovery Group VP of Content Security Technology & Operations Brooke McAnaney, to discuss her extraordinary career and what lies ahead for securing content supply chains.",
       "speakers": [
         {
           "name": "Toby Scales",
@@ -680,7 +652,7 @@ window.GCSC_SCHEDULE = {
         },
         {
           "name": "Brooke McAnaney",
-          "org": "Skydance",
+          "org": "Warner Bros. Discovery",
           "isModerator": false,
           "isTba": false
         }
@@ -773,7 +745,7 @@ window.GCSC_SCHEDULE = {
       "speakers": [
         {
           "name": "Aaron Bhugobaun",
-          "org": "GC-SC",
+          "org": "GC-SC / Chapter Forge",
           "isModerator": true,
           "isTba": false
         },
@@ -1075,7 +1047,7 @@ window.GCSC_SCHEDULE = {
       "endMin": 940,
       "durationMin": 30,
       "timeRange": "3:10–3:40 PM",
-      "title": "Out of Control Agents",
+      "title": "Agents Unbound: Why agent swarms can’t be governed like people",
       "summary": "Analyzes the autonomous agent Hugging Face breach, explaining why AI agents aren't human users and outlining controls for agentic insider risk.",
       "synopsis": "In July, a swarm of OpenAI’s agents in pursuit of resources they needed to complete a task, broke out of their sandbox and breached the security of Hugging Face. The analysis of the event exposed agent activity that few had expected. This talk will examine the reasons why we must not treat agents as people and, in that context, look at some of the components of the control frameworks being developed to address what is the biggest insider threat we have seen.",
       "speakers": [
@@ -1167,7 +1139,7 @@ window.GCSC_SCHEDULE = {
         },
         {
           "name": "Brooke McAnaney",
-          "org": "Skydance",
+          "org": "Warner Bros. Discovery",
           "isModerator": false,
           "isTba": false
         },
@@ -1343,7 +1315,7 @@ window.GCSC_SCHEDULE = {
         },
         {
           "name": "Gabe Michael",
-          "org": "UCLA",
+          "org": "ElevenLabs / UCLA",
           "isModerator": false,
           "isTba": false
         },

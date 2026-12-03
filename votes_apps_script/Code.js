@@ -131,13 +131,6 @@ const SEED_SESSIONS = [
     "cap": 15
   },
   {
-    "id": "d1-wks033",
-    "day": 1,
-    "room": "Aspiration",
-    "title": "Through the Eyes of a Hacker: Finding and Exploiting Weaknesses",
-    "cap": 14
-  },
-  {
     "id": "d2-wel100",
     "day": 2,
     "room": "Airship",
@@ -225,7 +218,7 @@ const SEED_SESSIONS = [
     "id": "d2-sec015",
     "day": 2,
     "room": "Airship",
-    "title": "Out of Control Agents",
+    "title": "Agents Unbound: Why agent swarms can’t be governed like people",
     "cap": null
   },
   {
