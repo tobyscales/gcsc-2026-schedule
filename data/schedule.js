@@ -567,9 +567,9 @@ window.GCSC_SCHEDULE = {
       "endMin": 945,
       "durationMin": 60,
       "timeRange": "2:45–3:45 PM",
-      "title": "Scrpted — A New Platform for Non-Traditional Productions",
-      "summary": "Walkthrough of the Scrpted platform for managing modern, non-traditional creative and AI-assisted production workflows.",
-      "synopsis": "",
+      "title": "Scrpted — Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem",
+      "summary": "As the entertainment industry expands beyond traditional studio structures explore the challenges ahead for creators, independent production companies and brands as they take creative concepts through production.",
+      "synopsis": "As the entertainment industry expands beyond traditional studio structures explore the challenges ahead for creators, independent production companies and brands as they take creative concepts through production.",
       "speakers": [
         {
           "name": "Josh Limor",

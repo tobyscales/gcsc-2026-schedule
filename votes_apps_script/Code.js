@@ -127,7 +127,7 @@ const SEED_SESSIONS = [
     "id": "d1-wks026",
     "day": 1,
     "room": "Apollo",
-    "title": "Scrpted — A New Platform for Non-Traditional Productions",
+    "title": "Scrpted — Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem",
     "cap": 15
   },
   {
