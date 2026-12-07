@@ -583,6 +583,33 @@
       "isFullDay": false
     },
     {
+      "id": "d1-wks033",
+      "day": 1,
+      "date": "2026-12-07",
+      "code": "WKS033",
+      "room": "aspiration",
+      "section": "Breakout Workshop",
+      "startMin": 945,
+      "endMin": 1005,
+      "durationMin": 60,
+      "timeRange": "3:45–4:45 PM",
+      "title": "Through the Eyes of a Hacker: Finding and Exploiting Weaknesses",
+      "summary": "Interactive workshop stepping into an attacker's shoes in a controlled environment using open-source tools to discover exposed servers, exploit weak credentials, and show why regular scanning and pentesting matter.",
+      "synopsis": "How easy is it for a hacker to find and break into a vulnerable system? Join us for an interactive cybersecurity workshop where we'll step into a threat actor's shoes and demonstrate how publicly available tools can be used to discover exposed systems, identify weaknesses, and gain unauthorized access. Using a live, controlled environment, we'll use open source tools to discover an Internet-facing server, and demonstrate how weak credentials can lead to a system compromise. We'll also see how a compromised server can be used as a launching point for further attacks. You'll gain a better understanding of how real-world attacks unfold, why security through obscurity isn't enough, and how regular vulnerability scanning and penetration testing help organizations identify and address weaknesses before attackers can exploit them.",
+      "speakers": [
+        {
+          "name": "Ken Spickler",
+          "org": "Tech Align Group",
+          "isModerator": false,
+          "isTba": false
+        }
+      ],
+      "track": "Secure",
+      "isBreak": false,
+      "isShared": false,
+      "isFullDay": false
+    },
+    {
       "id": "d2-breakfast",
       "day": 2,
       "date": "2026-12-08",
@@ -827,12 +854,6 @@
           "isTba": false
         },
         {
-          "name": "Nadya Ichinomiya",
-          "org": "WiTH",
-          "isModerator": false,
-          "isTba": false
-        },
-        {
           "name": "Dayna Del Val",
           "org": "Coach, Speaker, Podcaster, Writer, Spark guide",
           "isModerator": false,
@@ -841,6 +862,12 @@
         {
           "name": "Jessica Fernandez",
           "org": "Parlee Inc",
+          "isModerator": false,
+          "isTba": false
+        },
+        {
+          "name": "Dr. Daisy Camacho-Thompson",
+          "org": "Behavioral Scientist and AI Strategist",
           "isModerator": false,
           "isTba": false
         }
@@ -1107,6 +1134,12 @@
         {
           "name": "Scott Rose",
           "org": "VSI",
+          "isModerator": false,
+          "isTba": false
+        },
+        {
+          "name": "Rosanna Marino",
+          "org": "2G Digital",
           "isModerator": false,
           "isTba": false
         }
