@@ -993,26 +993,20 @@ window.GCSC_SCHEDULE = {
       "isFullDay": false
     },
     {
-      "id": "d2-sec010",
+      "id": "d2-sec015",
       "day": 2,
       "date": "2026-12-08",
-      "code": "SEC010",
+      "code": "SEC015",
       "room": "airship",
       "section": "Afternoon Track A",
       "startMin": 880,
       "endMin": 910,
       "durationMin": 30,
       "timeRange": "2:40–3:10 PM",
-      "title": "Diary of an Agentic Attack: Dissecting the Agentic AI Workshop",
-      "summary": "Key findings and defensive lessons unpacked from the hands-on agentic AI attack workshop.",
-      "synopsis": "",
+      "title": "Agents Unbound: Why agent swarms can’t be governed like people",
+      "summary": "Analyzes the autonomous agent Hugging Face breach, explaining why AI agents aren't human users and outlining controls for agentic insider risk.",
+      "synopsis": "In July, a swarm of OpenAI’s agents in pursuit of resources they needed to complete a task, broke out of their sandbox and breached the security of Hugging Face. The analysis of the event exposed agent activity that few had expected. This talk will examine the reasons why we must not treat agents as people and, in that context, look at some of the components of the control frameworks being developed to address what is the biggest insider threat we have seen.",
       "speakers": [
-        {
-          "name": "Chris Johnson",
-          "org": "ConvergentDS",
-          "isModerator": false,
-          "isTba": false
-        },
         {
           "name": "Spencer Stephens",
           "org": "MovieLabs",
@@ -1065,20 +1059,26 @@ window.GCSC_SCHEDULE = {
       "isFullDay": false
     },
     {
-      "id": "d2-sec015",
+      "id": "d2-sec010",
       "day": 2,
       "date": "2026-12-08",
-      "code": "SEC015",
+      "code": "SEC010",
       "room": "airship",
       "section": "Afternoon Track A",
       "startMin": 910,
       "endMin": 940,
       "durationMin": 30,
       "timeRange": "3:10–3:40 PM",
-      "title": "Agents Unbound: Why agent swarms can’t be governed like people",
-      "summary": "Analyzes the autonomous agent Hugging Face breach, explaining why AI agents aren't human users and outlining controls for agentic insider risk.",
-      "synopsis": "In July, a swarm of OpenAI’s agents in pursuit of resources they needed to complete a task, broke out of their sandbox and breached the security of Hugging Face. The analysis of the event exposed agent activity that few had expected. This talk will examine the reasons why we must not treat agents as people and, in that context, look at some of the components of the control frameworks being developed to address what is the biggest insider threat we have seen.",
+      "title": "Diary of an Agentic Attack: Dissecting the Agentic AI Workshop",
+      "summary": "Key findings and defensive lessons unpacked from the hands-on agentic AI attack workshop.",
+      "synopsis": "",
       "speakers": [
+        {
+          "name": "Chris Johnson",
+          "org": "ConvergentDS",
+          "isModerator": false,
+          "isTba": false
+        },
         {
           "name": "Spencer Stephens",
           "org": "MovieLabs",
