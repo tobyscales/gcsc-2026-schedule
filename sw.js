@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gcsc-2026-schedule-v27';
+const CACHE_NAME = 'gcsc-2026-schedule-v28';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -46,7 +46,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname === '/event.html' || url.pathname.startsWith('/assets/')) {
+  if (url.pathname === '/event.html' || url.pathname.startsWith('/assets/') || url.pathname.endsWith('.pdf')) {
     event.respondWith(
       fetch(req).catch(() => caches.match(req, { ignoreSearch: true }))
     );

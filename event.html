@@ -198,6 +198,45 @@ code {
   line-height: 1.3;
 }
 .btn-gold:hover { background: #FDE3A7; color: var(--gcsc-navy-deep); text-decoration: none; }
+.btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.68rem 1.12rem;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.3;
+}
+.btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); border-color: #FFFFFF; color: #FFFFFF; text-decoration: none; }
+.btn-outline-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: #FFFFFF;
+  color: var(--gcsc-navy);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.6rem 1.02rem;
+  border-radius: 5px;
+  border: 1.5px solid var(--gcsc-navy);
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.3;
+}
+.btn-outline-navy:hover { background: var(--gcsc-surface-tint); border-color: var(--gcsc-teal); color: var(--gcsc-teal); text-decoration: none; }
+.sched-foot-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
 
 /* Planner Callout */
 .planner-band {
@@ -544,7 +583,10 @@ code {
   .rsvp-btns,
   .rsvp-btns .btn-navy,
   .planner-actions .btn-gold,
-  .sched-foot .btn-navy { width: 100%; }
+  .planner-actions .btn-ghost-light,
+  .sched-foot-btns,
+  .sched-foot .btn-navy,
+  .sched-foot .btn-outline-navy { width: 100%; }
   .planner-band { padding: 1.2rem 1rem; border-radius: 8px; margin-bottom: 1.65rem; }
   .qr-box { display: none; }
   .note-desktop { display: none; }
@@ -601,6 +643,7 @@ code {
       </p>
       <div class="planner-actions">
         <a class="btn-gold" href="https://planner.gc-sc.org/" target="_blank" rel="noopener noreferrer">Open Interactive Day Planner &#8599;</a>
+        <a class="btn-ghost-light" href="https://planner.gc-sc.org/assets/schedule.pdf" target="_blank" rel="noopener noreferrer">Download Full Schedule PDF &#8599;</a>
         <span class="planner-hint">No login or account required &bull; Add to Home Screen on iOS &amp; Android</span>
       </div>
       <p class="planner-mobile-note">
@@ -644,8 +687,11 @@ code {
     </noscript>
 
     <div class="sched-foot">
-      <span>Want search, room filters, full session synopses, conflict detection, private notes, or <code>.ics</code> calendar export?</span>
-      <a class="btn-navy" href="https://planner.gc-sc.org/" target="_blank" rel="noopener noreferrer">Customize Your Day in the Planner &#8599;</a>
+      <span>Want search, room filters, full session synopses, conflict detection, private notes, or a printable PDF copy?</span>
+      <div class="sched-foot-btns">
+        <a class="btn-outline-navy" href="https://planner.gc-sc.org/assets/schedule.pdf" target="_blank" rel="noopener noreferrer">Download Schedule PDF &#8599;</a>
+        <a class="btn-navy" href="https://planner.gc-sc.org/" target="_blank" rel="noopener noreferrer">Customize Your Day in the Planner &#8599;</a>
+      </div>
     </div>
   </section>
 </main>
