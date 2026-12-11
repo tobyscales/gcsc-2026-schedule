@@ -261,37 +261,280 @@
       .verdict-lbl { font-size: 13.5px; }
     }
 
-    /* Q2 Session Dropdown */
-    .select-wrap {
-      position: relative;
-    }
-    .session-select {
-      width: 100%;
+    /* Q2 Mobile-First Session Picker Trigger */
+    .picker-trigger {
       appearance: none;
-      -webkit-appearance: none;
+      width: 100%;
+      text-align: left;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .picker-trigger:hover {
+      border-color: var(--cyan);
+      background: var(--tint);
+    }
+    .picker-trigger.has-value {
+      background: #E8F4FA;
+      border-color: var(--navy);
+    }
+    .picker-trigger-sub {
+      display: block;
+      font-size: 0.78rem;
       font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .picker-trigger-badge {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--navy);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Full-Screen Mobile / Centered Desktop Picker Sheet */
+    .picker-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 44, 66, 0.58);
+      backdrop-filter: blur(3px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .picker-backdrop.open { display: flex; }
+    @media (min-width: 640px) {
+      .picker-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+    .picker-sheet {
+      width: 100%;
+      max-width: 640px;
+      height: 88dvh;
+      max-height: 760px;
+      background: #FFFFFF;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(2, 44, 66, 0.32);
+    }
+    @media (min-width: 640px) {
+      .picker-sheet {
+        height: 82vh;
+        border-radius: 14px;
+      }
+    }
+    .picker-head {
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .picker-head-title {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .picker-close-x {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .picker-controls {
+      padding: 12px 16px;
+      background: var(--tint);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .picker-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .picker-tab {
+      appearance: none;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: center;
+    }
+    .picker-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .picker-search {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
       color: var(--text);
-      background-color: #FFFFFF;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23034C6F' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
+      background: #FFFFFF;
       border: 1.5px solid var(--border-strong);
       border-radius: 9px;
-      padding: 12px 42px 12px 14px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      padding: 10px 13px;
     }
-    .session-select:focus {
+    .picker-search:focus {
       outline: none;
       border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(0, 164, 189, 0.15);
     }
-    .session-select.has-value {
-      background-color: #E8F4FA;
+    .picker-list {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .picker-day-hdr {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      padding: 8px 2px 2px;
+    }
+    .picker-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .picker-item.selected {
+      background: #E8F4FA;
       border-color: var(--navy);
+    }
+    .picker-check {
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      background: #FFFFFF;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .picker-item.selected .picker-check {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+    .picker-item.selected .picker-check::after {
+      content: "";
+      display: block;
+      width: 10px;
+      height: 5.5px;
+      border-left: 2.5px solid var(--gold);
+      border-bottom: 2.5px solid var(--gold);
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+    .picker-item-body {
+      min-width: 0;
+      flex: 1;
+    }
+    .picker-item-title {
+      font-size: 0.94rem;
+      font-weight: 700;
       color: var(--navy-deep);
+      line-height: 1.35;
+    }
+    .picker-item-meta {
+      margin-top: 3px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .picker-empty {
+      text-align: center;
+      padding: 28px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .picker-foot {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .picker-foot-count {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #006B84;
+    }
+    .picker-done-btn {
+      appearance: none;
+      background: var(--gold);
+      color: var(--navy-deep);
+      border: 1px solid var(--gold-dark);
+      border-radius: 9px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      .note-input, .text-area { font-size: 16px; }
     }
     .selected-sessions-box {
       display: none;
@@ -695,50 +938,13 @@
           <span class="q-tag">Required · Pick 1 or more</span>
         </div>
         <div class="q-title">Which sessions made you immediately open your notes?</div>
-        <div class="select-wrap">
-          <select id="q2Select" class="session-select" aria-label="Add a summit session">
-            <option value="">Select a session to add (Day 1 &amp; Day 2)...</option>
-            <optgroup label="Day 1 — Workshops &amp; Labs (Mon, Dec 7)">
-              <option value="Greybox Lab">Greybox Lab</option>
-              <option value="GenMedia gHack: Mastering the Art of the Prompt">GenMedia gHack: Mastering the Art of the Prompt</option>
-              <option value="Build the Rubric: A Shared Approach to the Hottest Topics for Studios &amp; Vendors">Build the Rubric: A Shared Approach to the Hottest Topics for Studios &amp; Vendors</option>
-              <option value="Production Identity: Show Me the Money...">Production Identity: Show Me the Money...</option>
-              <option value="Beyond the Tabletop: Turning Incident Response Lessons into Action">Beyond the Tabletop: Turning Incident Response Lessons into Action</option>
-              <option value="Same Scene, Three Tracks: What Makes a Line Land">Same Scene, Three Tracks: What Makes a Line Land</option>
-              <option value="Fraud: Customer Identity and Automated Response to New Threats">Fraud: Customer Identity and Automated Response to New Threats</option>
-              <option value="Building a Creative Team in the AI Age">Building a Creative Team in the AI Age</option>
-              <option value="Live Sports WG Best Practice">Live Sports WG Best Practice</option>
-              <option value="Animatix Hands-On Demo: Securing and Governing AI Production in the Studio">Animatix Hands-On Demo: Securing and Governing AI Production in the Studio</option>
-              <option value="TechAlign - Real-Time Security Posture for Vendors">TechAlign - Real-Time Security Posture for Vendors</option>
-              <option value="Google Flow, Hands-On">Google Flow, Hands-On</option>
-              <option value="AI Supercharged Vulnerability Management for Small to Medium Businesses">AI Supercharged Vulnerability Management for Small to Medium Businesses</option>
-              <option value="Scrpted - Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem">Scrpted - Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem</option>
-              <option value="Through the Eyes of a Hacker: Finding and Exploiting Weaknesses">Through the Eyes of a Hacker: Finding and Exploiting Weaknesses</option>
-            </optgroup>
-            <optgroup label="Day 2 — Strategy, Panels &amp; Keynotes (Tue, Dec 8)">
-              <option value="Welcome Remarks">Welcome Remarks</option>
-              <option value="Fireside Chat: Modernizing Content Security in an era of change">Fireside Chat: Modernizing Content Security in an era of change</option>
-              <option value="The New Localization Playbook: How Studios Are Rethinking Global Content Distribution">The New Localization Playbook: How Studios Are Rethinking Global Content Distribution</option>
-              <option value="Token Optimization: How to Plan and Track Your AI Costs">Token Optimization: How to Plan and Track Your AI Costs</option>
-              <option value="Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen">Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen</option>
-              <option value="Women in Technology Hollywood: The Human Side of AI Disruption">Women in Technology Hollywood: The Human Side of AI Disruption</option>
-              <option value="Localization State of the Nation: An Industry at a Crossroads">Localization State of the Nation: An Industry at a Crossroads</option>
-              <option value="Making AI Visible: Icons, Transparency and Trust in Dubbing">Making AI Visible: Icons, Transparency and Trust in Dubbing</option>
-              <option value="Exploited in Hours: Is Content Security Ready?">Exploited in Hours: Is Content Security Ready?</option>
-              <option value="Making AI Disclosure Accessible Using Audio Indicators">Making AI Disclosure Accessible Using Audio Indicators</option>
-              <option value="Agents Unbound: Why agent swarms can't be governed like people">Agents Unbound: Why agent swarms can't be governed like people</option>
-              <option value="Voice Rights 101: Legal Foundations for AI-Voiced Dubbing">Voice Rights 101: Legal Foundations for AI-Voiced Dubbing</option>
-              <option value="Diary of an Agentic Attack: Dissecting the Agentic AI Workshop">Diary of an Agentic Attack: Dissecting the Agentic AI Workshop</option>
-              <option value="The AI Localisation Reality Check: From Prediction to Practice">The AI Localisation Reality Check: From Prediction to Practice</option>
-              <option value="Collective Defense: View from the Trenches">Collective Defense: View from the Trenches</option>
-              <option value="C2PA/Provenance Working Group: Charter Announcement and Next Steps">C2PA/Provenance Working Group: Charter Announcement and Next Steps</option>
-              <option value="Live Sports: Real-Time Response to Global Challenges">Live Sports: Real-Time Response to Global Challenges</option>
-              <option value="Faster, Cheaper, Wrong: The Hidden Risk of AI in Media Localization">Faster, Cheaper, Wrong: The Hidden Risk of AI in Media Localization</option>
-              <option value="Rebels with a cause: on the frontier of Creative AI">Rebels with a cause: on the frontier of Creative AI</option>
-              <option value="Closing Keynote: Where Security Lives in the AI-Era Media Stack">Closing Keynote: Where Security Lives in the AI-Era Media Stack</option>
-            </optgroup>
-          </select>
-        </div>
+        <button type="button" id="openSessionPickerBtn" class="picker-trigger" aria-haspopup="dialog" aria-controls="sessionPickerBackdrop">
+          <span>
+            <span id="pickerTriggerLabel">Tap to choose sessions...</span>
+            <span class="picker-trigger-sub">Browse or search all 35 Day 1 &amp; Day 2 sessions</span>
+          </span>
+          <span class="picker-trigger-badge" id="pickerTriggerBadge">Browse ▾</span>
+        </button>
         <div class="selected-sessions-box" id="selectedSessionsBox" aria-live="polite">
           <div class="selected-tally-header">
             <span id="selectedTallyLabel">0 sessions selected</span>
@@ -840,6 +1046,29 @@
     GC-SC · Create. Secure. Global. · <a href="https://www.gc-sc.org/" target="_blank" rel="noopener">www.gc-sc.org</a>
   </footer>
 
+  <!-- Mobile-First Multi-Select Session Picker Sheet -->
+  <div class="picker-backdrop" id="sessionPickerBackdrop" role="dialog" aria-modal="true" aria-labelledby="pickerDialogTitle">
+    <div class="picker-sheet">
+      <div class="picker-head">
+        <span class="picker-head-title" id="pickerDialogTitle">Choose Sessions (Tap all that apply)</span>
+        <button type="button" class="picker-close-x" id="pickerCloseX" aria-label="Close session picker">&times;</button>
+      </div>
+      <div class="picker-controls">
+        <div class="picker-tabs" role="tablist">
+          <button type="button" class="picker-tab active" data-day-tab="all">All (35)</button>
+          <button type="button" class="picker-tab" data-day-tab="1">Day 1 (15)</button>
+          <button type="button" class="picker-tab" data-day-tab="2">Day 2 (20)</button>
+        </div>
+        <input type="search" id="pickerSearch" class="picker-search" placeholder="Filter by title, topic, or room..." autocomplete="off" />
+      </div>
+      <div class="picker-list" id="pickerList"></div>
+      <div class="picker-foot">
+        <span class="picker-foot-count" id="pickerFootCount">0 selected</span>
+        <button type="button" class="picker-done-btn" id="pickerDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
   <script src="../config.js"></script>
   <script>
     (function () {
@@ -879,6 +1108,46 @@
         return Q3_GROUP_ORDER.map(g => state.q3Picks[g]).filter(Boolean);
       }
 
+      const SESSIONS = [
+        { day: 1, room: 'Airship', title: 'Greybox Lab' },
+        { day: 1, room: 'The Pitch', title: 'GenMedia gHack: Mastering the Art of the Prompt' },
+        { day: 1, room: 'Andromeda', title: 'Build the Rubric: A Shared Approach to the Hottest Topics for Studios & Vendors' },
+        { day: 1, room: 'Aspiration', title: 'Production Identity: Show Me the Money...' },
+        { day: 1, room: 'Apollo', title: 'Beyond the Tabletop: Turning Incident Response Lessons into Action' },
+        { day: 1, room: 'Andromeda', title: 'Same Scene, Three Tracks: What Makes a Line Land' },
+        { day: 1, room: 'Aspiration', title: 'Fraud: Customer Identity and Automated Response to New Threats' },
+        { day: 1, room: 'Apollo', title: 'Building a Creative Team in the AI Age' },
+        { day: 1, room: 'Andromeda', title: 'Live Sports WG Best Practice' },
+        { day: 1, room: 'Aspiration', title: 'Animatix Hands-On Demo: Securing and Governing AI Production in the Studio' },
+        { day: 1, room: 'Apollo', title: 'TechAlign - Real-Time Security Posture for Vendors' },
+        { day: 1, room: 'Andromeda', title: 'Google Flow, Hands-On' },
+        { day: 1, room: 'Aspiration', title: 'AI Supercharged Vulnerability Management for Small to Medium Businesses' },
+        { day: 1, room: 'Apollo', title: 'Scrpted - Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem' },
+        { day: 1, room: 'Aspiration', title: 'Through the Eyes of a Hacker: Finding and Exploiting Weaknesses' },
+        { day: 2, room: 'Airship', title: 'Welcome Remarks' },
+        { day: 2, room: 'Airship', title: 'Fireside Chat: Modernizing Content Security in an era of change' },
+        { day: 2, room: 'Airship', title: 'The New Localization Playbook: How Studios Are Rethinking Global Content Distribution' },
+        { day: 2, room: 'Airship', title: 'Token Optimization: How to Plan and Track Your AI Costs' },
+        { day: 2, room: 'Airship', title: 'Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen' },
+        { day: 2, room: 'Airship', title: 'Women in Technology Hollywood: The Human Side of AI Disruption' },
+        { day: 2, room: 'The Pitch', title: 'Localization State of the Nation: An Industry at a Crossroads' },
+        { day: 2, room: 'The Pitch', title: 'Making AI Visible: Icons, Transparency and Trust in Dubbing' },
+        { day: 2, room: 'Airship', title: 'Exploited in Hours: Is Content Security Ready?' },
+        { day: 2, room: 'The Pitch', title: 'Making AI Disclosure Accessible Using Audio Indicators' },
+        { day: 2, room: 'Airship', title: "Agents Unbound: Why agent swarms can't be governed like people" },
+        { day: 2, room: 'The Pitch', title: 'Voice Rights 101: Legal Foundations for AI-Voiced Dubbing' },
+        { day: 2, room: 'Airship', title: 'Diary of an Agentic Attack: Dissecting the Agentic AI Workshop' },
+        { day: 2, room: 'The Pitch', title: 'The AI Localisation Reality Check: From Prediction to Practice' },
+        { day: 2, room: 'Airship', title: 'Collective Defense: View from the Trenches' },
+        { day: 2, room: 'The Pitch', title: 'C2PA/Provenance Working Group: Charter Announcement and Next Steps' },
+        { day: 2, room: 'Airship', title: 'Live Sports: Real-Time Response to Global Challenges' },
+        { day: 2, room: 'The Pitch', title: 'Faster, Cheaper, Wrong: The Hidden Risk of AI in Media Localization' },
+        { day: 2, room: 'Airship', title: 'Rebels with a cause: on the frontier of Creative AI' },
+        { day: 2, room: 'Airship', title: 'Closing Keynote: Where Security Lives in the AI-Era Media Stack' },
+      ];
+
+      let pickerDayFilter = 'all';
+
       const $form = document.getElementById('surveyForm');
       const $thanks = document.getElementById('thanksCard');
       const $err = document.getElementById('errBanner');
@@ -888,7 +1157,15 @@
       const $progressLabel = document.getElementById('progressLabel');
       const $wgContact = document.getElementById('wgContact');
       const $submitBtn = document.getElementById('submitBtn');
-      const $q2Select = document.getElementById('q2Select');
+      const $openPickerBtn = document.getElementById('openSessionPickerBtn');
+      const $pickerTriggerLabel = document.getElementById('pickerTriggerLabel');
+      const $pickerTriggerBadge = document.getElementById('pickerTriggerBadge');
+      const $pickerBackdrop = document.getElementById('sessionPickerBackdrop');
+      const $pickerCloseX = document.getElementById('pickerCloseX');
+      const $pickerDoneBtn = document.getElementById('pickerDoneBtn');
+      const $pickerSearch = document.getElementById('pickerSearch');
+      const $pickerList = document.getElementById('pickerList');
+      const $pickerFootCount = document.getElementById('pickerFootCount');
       const $selectedSessionsBox = document.getElementById('selectedSessionsBox');
       const $selectedTallyLabel = document.getElementById('selectedTallyLabel');
       const $selectedChips = document.getElementById('selectedChips');
@@ -898,11 +1175,6 @@
       const $contactName = document.getElementById('contactName');
       const $contactEmail = document.getElementById('contactEmail');
       const $q5Text = document.getElementById('q5Text');
-
-      // Store original labels on session options so we can mark/unmark chosen ones cleanly.
-      Array.from($q2Select.options).forEach(opt => {
-        if (opt.value) opt.dataset.origLabel = opt.textContent;
-      });
 
       function showError(msg) {
         $err.textContent = msg;
@@ -915,24 +1187,86 @@
         document.querySelectorAll('.q-card.has-error').forEach(c => c.classList.remove('has-error'));
       }
 
+      function renderPickerList() {
+        const q = ($pickerSearch.value || '').trim().toLowerCase();
+        const chosenSet = new Set(state.q2Sessions);
+        const filtered = SESSIONS.filter(s => {
+          if (pickerDayFilter !== 'all' && String(s.day) !== pickerDayFilter) return false;
+          if (q && !s.title.toLowerCase().includes(q) && !s.room.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        $pickerList.innerHTML = '';
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'picker-empty';
+          empty.textContent = 'No sessions match "' + $pickerSearch.value.trim() + '".';
+          $pickerList.appendChild(empty);
+        } else {
+          let lastDay = null;
+          filtered.forEach(s => {
+            if (pickerDayFilter === 'all' && s.day !== lastDay) {
+              const hdr = document.createElement('div');
+              hdr.className = 'picker-day-hdr';
+              hdr.textContent = s.day === 1
+                ? 'Day 1 — Workshops & Labs (Mon, Dec 7)'
+                : 'Day 2 — Strategy, Panels & Keynotes (Tue, Dec 8)';
+              $pickerList.appendChild(hdr);
+              lastDay = s.day;
+            }
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'picker-item' + (chosenSet.has(s.title) ? ' selected' : '');
+            const chk = document.createElement('span');
+            chk.className = 'picker-check';
+            const body = document.createElement('span');
+            body.className = 'picker-item-body';
+            const t = document.createElement('div');
+            t.className = 'picker-item-title';
+            t.textContent = s.title;
+            const m = document.createElement('div');
+            m.className = 'picker-item-meta';
+            m.textContent = 'Day ' + s.day + ' · ' + s.room;
+            body.appendChild(t);
+            body.appendChild(m);
+            btn.appendChild(chk);
+            btn.appendChild(body);
+            btn.addEventListener('click', () => {
+              if (state.q2Sessions.includes(s.title)) {
+                state.q2Sessions = state.q2Sessions.filter(x => x !== s.title);
+              } else {
+                state.q2Sessions.push(s.title);
+              }
+              clearError();
+              syncUI();
+              renderPickerList();
+            });
+            $pickerList.appendChild(btn);
+          });
+        }
+
+        const n = state.q2Sessions.length;
+        $pickerFootCount.textContent = n + (n === 1 ? ' session selected' : ' sessions selected');
+        $pickerDoneBtn.textContent = n > 0 ? 'Done (' + n + ')' : 'Done';
+      }
+
+      function openPicker() {
+        renderPickerList();
+        $pickerBackdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closePicker() {
+        $pickerBackdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
       function renderSessionChips() {
         const count = state.q2Sessions.length;
-        const placeholderOpt = $q2Select.options[0];
-        if (placeholderOpt) {
-          placeholderOpt.textContent = count > 0
-            ? '+ Add another session (optional)...'
-            : 'Select a session to add (Day 1 & Day 2)...';
-        }
-        $q2Select.value = '';
-        $q2Select.classList.toggle('has-value', count > 0);
-
-        const chosenSet = new Set(state.q2Sessions);
-        Array.from($q2Select.options).forEach(opt => {
-          if (!opt.value) return;
-          const picked = chosenSet.has(opt.value);
-          opt.disabled = picked;
-          opt.textContent = (picked ? '✓ ' : '') + (opt.dataset.origLabel || opt.value);
-        });
+        $openPickerBtn.classList.toggle('has-value', count > 0);
+        $pickerTriggerLabel.textContent = count > 0
+          ? '+ Add or edit selected sessions'
+          : 'Tap to choose sessions...';
+        $pickerTriggerBadge.textContent = count > 0 ? (count + ' picked ▾') : 'Browse ▾';
 
         $selectedSessionsBox.classList.toggle('visible', count > 0);
         $selectedTallyLabel.textContent = count + (count === 1 ? ' session selected' : ' sessions selected');
@@ -1029,14 +1363,23 @@
         });
       });
 
-      $q2Select.addEventListener('change', () => {
-        const chosen = $q2Select.value;
-        if (chosen && !state.q2Sessions.includes(chosen)) {
-          state.q2Sessions.push(chosen);
-          clearError();
-          syncUI();
-        }
+      $openPickerBtn.addEventListener('click', openPicker);
+      $pickerCloseX.addEventListener('click', closePicker);
+      $pickerDoneBtn.addEventListener('click', closePicker);
+      $pickerBackdrop.addEventListener('click', (ev) => {
+        if (ev.target === $pickerBackdrop) closePicker();
       });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && $pickerBackdrop.classList.contains('open')) closePicker();
+      });
+      document.querySelectorAll('[data-day-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          pickerDayFilter = tab.dataset.dayTab;
+          document.querySelectorAll('[data-day-tab]').forEach(t => t.classList.toggle('active', t === tab));
+          renderPickerList();
+        });
+      });
+      $pickerSearch.addEventListener('input', renderPickerList);
 
       $clearSessionsBtn.addEventListener('click', () => {
         state.q2Sessions = [];
