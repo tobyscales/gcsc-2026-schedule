@@ -20,9 +20,11 @@
 const SUMMARY_SHEET_NAME = 'Summary';
 const PLANS_SHEET_NAME = 'RawPlans';
 const VOTES_SHEET_NAME = 'RawVotes';
+const SURVEY_SHEET_NAME = 'PostEventSurvey';
+const SURVEY_SUMMARY_SHEET_NAME = 'SurveySummary';
 const COUNTS_CACHE_KEY = 'gcsc_counts_v2';
 const COUNTS_CACHE_TTL_SEC = 60;
-const MAX_PAYLOAD_BYTES = 4096;
+const MAX_PAYLOAD_BYTES = 8192;
 
 const VALID_VOTES = { up: true, down: true, clear: true };
 const TOKEN_RE = /^[a-z0-9-]{8,64}$/i;
@@ -335,6 +337,9 @@ function doPost(e) {
     if (type === 'vote') {
       return handleVote_(ss, clientToken, payload.sessionId, payload.vote, nowPt);
     }
+    if (type === 'survey') {
+      return handleSurvey_(ss, clientToken, payload, nowPt);
+    }
     return jsonOut_({ ok: false, error: 'invalid_type' });
   } catch (err) {
     return jsonOut_({ ok: false, error: String(err && err.message ? err.message : err) });
@@ -442,6 +447,162 @@ function handleVote_(ss, clientToken, rawSessionId, rawVote, nowPt) {
   }
 
   return jsonOut_({ ok: true, type: 'vote', sessionId: sessionId, vote: vote });
+}
+
+function cleanText_(val, maxLen) {
+  let s = String(val || '').replace(/\r\n/g, '\n').trim();
+  if (s.length > maxLen) s = s.slice(0, maxLen);
+  // Defuse spreadsheet formula injection on user-supplied free text.
+  if (s && /^[=+\-@\t\r]/.test(s)) {
+    s = "'" + s;
+  }
+  return s;
+}
+
+function handleSurvey_(ss, clientToken, payload, nowPt) {
+  const verdict = Math.round(Number(payload.verdict));
+  if (!isFinite(verdict) || verdict < 1 || verdict > 5) {
+    return jsonOut_({ ok: false, error: 'invalid_verdict' });
+  }
+  const stoleIdea = cleanText_(payload.stoleIdea, 160);
+  const mulligan = cleanText_(payload.mulligan, 160);
+  if (!stoleIdea || !mulligan) {
+    return jsonOut_({ ok: false, error: 'missing_required_fields' });
+  }
+  const stoleIdeaNote = cleanText_(payload.stoleIdeaNote, 300);
+  const mulliganNote = cleanText_(payload.mulliganNote, 300);
+  const rawWgs = Array.isArray(payload.workingGroups) ? payload.workingGroups : [];
+  const cleanWgs = [];
+  for (let i = 0; i < rawWgs.length && cleanWgs.length < 8; i++) {
+    const w = cleanText_(rawWgs[i], 80);
+    if (w && cleanWgs.indexOf(w) === -1) cleanWgs.push(w);
+  }
+  const wgJoined = cleanWgs.join(', ');
+  const contactName = cleanText_(payload.contactName, 120);
+  const contactEmail = cleanText_(payload.contactEmail, 160);
+  const wildcard2027 = cleanText_(payload.wildcard2027, 650);
+
+  const sh = ensureSurveySheet_(ss);
+  ensureSurveySummarySheet_(ss);
+
+  const rowValues = [
+    clientToken,
+    nowPt,
+    verdict,
+    stoleIdea,
+    stoleIdeaNote,
+    mulligan,
+    mulliganNote,
+    wgJoined,
+    contactName,
+    contactEmail,
+    wildcard2027,
+  ];
+
+  const lastRow = sh.getLastRow();
+  let matchRow = -1;
+  if (lastRow >= 2) {
+    const tokens = sh.getRange(2, 1, lastRow - 1, 1).getValues();
+    for (let i = 0; i < tokens.length; i++) {
+      if (String(tokens[i][0]) === clientToken) {
+        matchRow = i + 2;
+        break;
+      }
+    }
+  }
+
+  if (matchRow !== -1) {
+    sh.getRange(matchRow, 1, 1, rowValues.length).setValues([rowValues]);
+  } else {
+    sh.appendRow(rowValues);
+  }
+
+  return jsonOut_({ ok: true, type: 'survey', updated: matchRow !== -1, updatedAt: nowPt });
+}
+
+function ensureSurveySheet_(ss) {
+  let sh = ss.getSheetByName(SURVEY_SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(SURVEY_SHEET_NAME);
+    const headers = [
+      'ClientToken (Anon)',
+      'Updated (PT)',
+      'Q1 Verdict (1-5)',
+      'Q2 Stole an Idea',
+      'Q2 Shout-out Note',
+      'Q3 One Mulligan',
+      'Q3 Mulligan Note',
+      'Q4 Working Groups',
+      'Q4 Opt-in Name',
+      'Q4 Opt-in Email',
+      'Q5 2027 Wildcard Topic',
+    ];
+    sh.getRange(1, 1, 1, headers.length).setValues([headers])
+      .setFontWeight('bold')
+      .setBackground('#00577D')
+      .setFontColor('#FFFFFF');
+    sh.setFrozenRows(1);
+    const widths = [120, 150, 115, 250, 260, 250, 260, 260, 160, 210, 340];
+    for (let c = 0; c < widths.length; c++) {
+      sh.setColumnWidth(c + 1, widths[c]);
+    }
+    sh.hideColumns(1);
+  }
+  return sh;
+}
+
+function ensureSurveySummarySheet_(ss) {
+  let sh = ss.getSheetByName(SURVEY_SUMMARY_SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(SURVEY_SUMMARY_SHEET_NAME);
+    const rows = [
+      ['GC-SC 2026 LA Summit — Post-Event Survey Summary', 'Value'],
+      ['Total Responses', `=COUNTA(${SURVEY_SHEET_NAME}!A2:A)`],
+      ['Average Q1 Verdict (1-5)', `=IFERROR(AVERAGE(${SURVEY_SHEET_NAME}!C2:C), "")`],
+      ['Working Group Opt-ins (with email)', `=COUNTIF(${SURVEY_SHEET_NAME}!J2:J, "<>")`],
+      ['', ''],
+      ['Q1 Verdict Breakdown', 'Count'],
+      ['5 — Blocking my calendar for 2027', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 5)`],
+      ['4 — Seriously valuable', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 4)`],
+      ['3 — Solid, glad I went', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 3)`],
+      ['2 — Good moments, rough edges', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 2)`],
+      ['1 — Send me the slides next time', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 1)`],
+      ['', ''],
+      ['Q2 Stole an Idea', 'Count'],
+      ['Day 1 hands-on workshops & labs', `=COUNTIF(${SURVEY_SHEET_NAME}!D2:D, A14)`],
+      ['Day 2 keynotes & Fireside Chat', `=COUNTIF(${SURVEY_SHEET_NAME}!D2:D, A15)`],
+      ['AI security & agentic risk sessions', `=COUNTIF(${SURVEY_SHEET_NAME}!D2:D, A16)`],
+      ['Localization, provenance & creative AI sessions', `=COUNTIF(${SURVEY_SHEET_NAME}!D2:D, A17)`],
+      ['Hallway & dinner conversations', `=COUNTIF(${SURVEY_SHEET_NAME}!D2:D, A18)`],
+      ['', ''],
+      ['Q3 One Mulligan (Fix Next Year)', 'Count'],
+      ['Room sizes / seating', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A21)`],
+      ['Schedule overlap (too many good sessions at once)', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A22)`],
+      ['Session depth (too high-level or too deep)', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A23)`],
+      ['Logistics / check-in / food', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A24)`],
+      ['Nothing major -- just keep it rolling', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A25)`],
+      ['', ''],
+      ['Q4 Working Group Demand', 'Count'],
+      ['Collective Defense / ISAC', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A28 & "*")`],
+      ['C2PA & Content Provenance', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A29 & "*")`],
+      ['AI Security & Agentic Governance', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A30 & "*")`],
+      ['Localization & Dubbing Standards', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A31 & "*")`],
+      ['Live Sports Security', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A32 & "*")`],
+      ['Just lurking for now', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A33 & "*")`],
+    ];
+    sh.getRange(1, 1, rows.length, 2).setValues(rows);
+    sh.setColumnWidth(1, 380);
+    sh.setColumnWidth(2, 110);
+    const hdrRows = [1, 6, 13, 20, 27];
+    for (let i = 0; i < hdrRows.length; i++) {
+      sh.getRange(hdrRows[i], 1, 1, 2)
+        .setFontWeight('bold')
+        .setBackground('#00577D')
+        .setFontColor('#FFFFFF');
+    }
+    sh.getRange('B3').setNumberFormat('0.00');
+  }
+  return sh;
 }
 
 function buildCountsSnapshot_(ss) {
@@ -660,6 +821,8 @@ function initializeSheets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   ensurePlansSheet_(ss);
   ensureVotesSheet_(ss);
+  ensureSurveySheet_(ss);
+  ensureSurveySummarySheet_(ss);
   const summary = ensureSummarySheet_(ss);
   seedSummaryRows_(summary);
   applyCapacityFormatting_(summary);

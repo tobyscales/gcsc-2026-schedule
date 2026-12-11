@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GC-SC LA Summit 2026 — 60-Second Survey</title>
+  <meta name="description" content="5 quick post-event questions for attendees of the GC-SC 2026 Annual Summit in Los Angeles (Dec 7-8, 2026)." />
+  <meta name="theme-color" content="#022C42" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #022C42;
+      --navy: #034C6F;
+      --navy-brand: #00577D;
+      --teal: #18789B;
+      --cyan: #00A4BD;
+      --cyan-light: #7DD3FC;
+      --gold: #FCD37D;
+      --gold-dark: #EAB949;
+      --bg: #EEF3F7;
+      --surface: #FFFFFF;
+      --tint: #F2F7FA;
+      --text: #1C1C1C;
+      --text-2: #3C4043;
+      --muted: #5F6368;
+      --border: #D5E0E8;
+      --border-strong: #B8C7D0;
+      --success: #15803D;
+      --success-bg: #ECFDF5;
+      --error: #B91C1C;
+      --error-bg: #FEF2F2;
+      --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Source Code Pro', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* Top Accent + Hero */
+    .top-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--cyan) 55%, var(--gold) 100%);
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-brand) 60%, #0B5E80 100%);
+      color: #FFFFFF;
+      padding: 22px 20px 26px;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.22);
+    }
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hero-logo {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+    .hero-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(252, 211, 125, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hero h1 {
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 58ch;
+    }
+
+    /* Sticky Progress Bar */
+    .progress-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .progress-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: #E2EBF1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--cyan) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .progress-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 680px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .prefill-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--success-bg);
+      border: 1px solid #A7F3D0;
+      border-left: 4px solid var(--success);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .prefill-banner.visible { display: flex; }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(3, 76, 111, 0.05);
+      transition: border-color 0.2s ease;
+    }
+    .q-card.has-error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.12);
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .q-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+    .q-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      line-height: 1.38;
+      margin-bottom: 14px;
+    }
+
+    /* Q1 5-Step Verdict Scale */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .verdict-btn {
+      appearance: none;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 12px 6px 10px;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      color: var(--navy-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .verdict-btn:hover {
+      border-color: var(--cyan);
+      background: var(--tint);
+    }
+    .verdict-btn.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(3, 76, 111, 0.22);
+    }
+    .verdict-num {
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .verdict-btn.selected .verdict-num {
+      color: var(--gold);
+    }
+    .verdict-lbl {
+      font-size: 11px;
+      line-height: 1.25;
+      color: var(--muted);
+    }
+    .verdict-btn.selected .verdict-lbl {
+      color: rgba(255, 255, 255, 0.92);
+    }
+    @media (max-width: 560px) {
+      .verdict-grid {
+        grid-template-columns: 1fr;
+      }
+      .verdict-btn {
+        flex-direction: row;
+        text-align: left;
+        padding: 11px 14px;
+        gap: 12px;
+      }
+      .verdict-num {
+        width: 24px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .verdict-lbl {
+        font-size: 13.5px;
+      }
+    }
+
+    /* Choice Options (Single / Multi) */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--cyan);
+      background: var(--tint);
+    }
+    .opt-btn.selected {
+      background: #E8F4FA;
+      border-color: var(--navy);
+      color: var(--navy-deep);
+    }
+    .opt-indicator {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+    .opt-btn.multi .opt-indicator {
+      border-radius: 5px;
+    }
+    .opt-btn.selected .opt-indicator {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+    .opt-btn.selected .opt-indicator::after {
+      content: "";
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .opt-btn.multi.selected .opt-indicator::after {
+      width: 9px;
+      height: 5px;
+      border-radius: 0;
+      background: transparent;
+      border-left: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    /* Optional Text Inputs */
+    .note-wrap {
+      margin-top: 12px;
+    }
+    .note-input, .text-area {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #FAFCFE;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .note-input:focus, .text-area:focus {
+      outline: none;
+      border-color: var(--cyan);
+      background: #FFFFFF;
+    }
+    .text-area {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Working Group Opt-in Drawer */
+    .wg-contact {
+      display: none;
+      margin-top: 14px;
+      background: var(--tint);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--cyan);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .wg-contact.visible { display: block; }
+    .wg-contact-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 4px;
+    }
+    .wg-contact-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .wg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .wg-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Error & Submit */
+    .err-banner {
+      display: none;
+      background: var(--error-bg);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--error);
+      color: var(--error);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .err-banner.visible { display: block; }
+
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .anon-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 36ch;
+    }
+    .btn-submit {
+      appearance: none;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      padding: 13px 28px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-dark);
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(3, 76, 111, 0.14);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .btn-submit:hover:not(:disabled) { background: #FDE3A7; }
+    .btn-submit:active:not(:disabled) { transform: translateY(1px); }
+    .btn-submit:disabled { opacity: 0.65; cursor: wait; }
+
+    /* Thank You State */
+    .thanks-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(3, 76, 111, 0.08);
+    }
+    .thanks-card.visible { display: block; }
+    .thanks-check {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 2px solid #A7F3D0;
+      font-size: 26px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .thanks-card h2 {
+      font-size: 1.4rem;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+    .thanks-card p {
+      font-size: 0.95rem;
+      color: var(--text-2);
+      max-width: 46ch;
+      margin: 0 auto 18px;
+    }
+    .thanks-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tint);
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 9px 15px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-secondary:hover { background: #E3EFF6; }
+
+    footer {
+      max-width: 680px;
+      margin: 26px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <a href="https://www.gc-sc.org/" target="_blank" rel="noopener">
+          <img src="../icons/gcsc-logo-white.png" alt="GC-SC" class="hero-logo" />
+        </a>
+        <span class="hero-pill">LA Summit 2026 · 60-Sec Pulse</span>
+      </div>
+      <h1>Securing the Content Revolution</h1>
+      <p>5 quick questions so we know what to double down on -- and what to fix -- for 2027.</p>
+    </div>
+  </header>
+
+  <div class="progress-bar-wrap" id="progressWrap">
+    <div class="progress-inner">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 5 answered</div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="prefill-banner" id="prefillBanner">
+      <span><strong>Got your rating from the email!</strong> Tap any option to adjust, or breeze through the last 4 below.</span>
+    </div>
+
+    <div class="err-banner" id="errBanner"></div>
+
+    <form id="surveyForm" novalidate>
+      <!-- Q1 -->
+      <section class="q-card" id="card-q1">
+        <div class="q-meta">
+          <span class="q-num">Question 1 of 5 · The Elevator Verdict</span>
+          <span class="q-tag">Required</span>
+        </div>
+        <div class="q-title">If a peer asks whether the GC-SC LA Summit was worth two days out of the office, what's your honest verdict?</div>
+        <div class="verdict-grid" role="radiogroup" aria-label="Overall verdict">
+          <button type="button" class="verdict-btn" data-q1="1">
+            <span class="verdict-num">1</span>
+            <span class="verdict-lbl">Send me the slides next time</span>
+          </button>
+          <button type="button" class="verdict-btn" data-q1="2">
+            <span class="verdict-num">2</span>
+            <span class="verdict-lbl">Good moments, rough edges</span>
+          </button>
+          <button type="button" class="verdict-btn" data-q1="3">
+            <span class="verdict-num">3</span>
+            <span class="verdict-lbl">Solid, glad I went</span>
+          </button>
+          <button type="button" class="verdict-btn" data-q1="4">
+            <span class="verdict-num">4</span>
+            <span class="verdict-lbl">Seriously valuable</span>
+          </button>
+          <button type="button" class="verdict-btn" data-q1="5">
+            <span class="verdict-num">5</span>
+            <span class="verdict-lbl">Blocking my calendar for 2027</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Q2 -->
+      <section class="q-card" id="card-q2">
+        <div class="q-meta">
+          <span class="q-num">Question 2 of 5 · Stole an Idea</span>
+          <span class="q-tag">Required</span>
+        </div>
+        <div class="q-title">Which part made you immediately open your notes (or ping your team back at the office)?</div>
+        <div class="options-list" role="radiogroup" aria-label="Most actionable part">
+          <button type="button" class="opt-btn" data-q2="Day 1 hands-on workshops & labs"><span class="opt-indicator"></span><span>Day 1 hands-on workshops &amp; labs</span></button>
+          <button type="button" class="opt-btn" data-q2="Day 2 keynotes & Fireside Chat"><span class="opt-indicator"></span><span>Day 2 keynotes &amp; Fireside Chat</span></button>
+          <button type="button" class="opt-btn" data-q2="AI security & agentic risk sessions"><span class="opt-indicator"></span><span>AI security &amp; agentic risk sessions</span></button>
+          <button type="button" class="opt-btn" data-q2="Localization, provenance & creative AI sessions"><span class="opt-indicator"></span><span>Localization, provenance &amp; creative AI sessions</span></button>
+          <button type="button" class="opt-btn" data-q2="Hallway & dinner conversations"><span class="opt-indicator"></span><span>Hallway &amp; dinner conversations</span></button>
+        </div>
+        <div class="note-wrap">
+          <input type="text" id="q2Note" class="note-input" maxlength="280" placeholder="Optional: shout out a specific session, demo, or speaker" />
+        </div>
+      </section>
+
+      <!-- Q3 (was #6) -->
+      <section class="q-card" id="card-q3">
+        <div class="q-meta">
+          <span class="q-num">Question 3 of 5 · The One Mulligan</span>
+          <span class="q-tag">Required</span>
+        </div>
+        <div class="q-title">Every good event has at least one rough edge. What's the one thing we should fix before next year?</div>
+        <div class="options-list" role="radiogroup" aria-label="One thing to fix">
+          <button type="button" class="opt-btn" data-q3="Room sizes / seating"><span class="opt-indicator"></span><span>Room sizes / seating</span></button>
+          <button type="button" class="opt-btn" data-q3="Schedule overlap (too many good sessions at once)"><span class="opt-indicator"></span><span>Schedule overlap (too many good sessions at once)</span></button>
+          <button type="button" class="opt-btn" data-q3="Session depth (too high-level or too deep)"><span class="opt-indicator"></span><span>Session depth (too high-level or too deep)</span></button>
+          <button type="button" class="opt-btn" data-q3="Logistics / check-in / food"><span class="opt-indicator"></span><span>Logistics / check-in / food</span></button>
+          <button type="button" class="opt-btn" data-q3="Nothing major -- just keep it rolling"><span class="opt-indicator"></span><span>Nothing major -- just keep it rolling</span></button>
+        </div>
+        <div class="note-wrap">
+          <input type="text" id="q3Note" class="note-input" maxlength="280" placeholder="Optional: quick detail so we actually fix it" />
+        </div>
+      </section>
+
+      <!-- Q4 (was #7) -->
+      <section class="q-card" id="card-q4">
+        <div class="q-meta">
+          <span class="q-num">Question 4 of 5 · Working Group Roll Call</span>
+          <span class="q-tag">Pick any</span>
+        </div>
+        <div class="q-title">GC-SC lives on its working groups between summits. Want in on any of these for 2027?</div>
+        <div class="options-list" role="group" aria-label="Working group interest">
+          <button type="button" class="opt-btn multi" data-wg="Collective Defense / ISAC"><span class="opt-indicator"></span><span>Collective Defense / ISAC</span></button>
+          <button type="button" class="opt-btn multi" data-wg="C2PA & Content Provenance"><span class="opt-indicator"></span><span>C2PA &amp; Content Provenance</span></button>
+          <button type="button" class="opt-btn multi" data-wg="AI Security & Agentic Governance"><span class="opt-indicator"></span><span>AI Security &amp; Agentic Governance</span></button>
+          <button type="button" class="opt-btn multi" data-wg="Localization & Dubbing Standards"><span class="opt-indicator"></span><span>Localization &amp; Dubbing Standards</span></button>
+          <button type="button" class="opt-btn multi" data-wg="Live Sports Security"><span class="opt-indicator"></span><span>Live Sports Security</span></button>
+          <button type="button" class="opt-btn multi" data-wg="Just lurking for now"><span class="opt-indicator"></span><span>Just lurking for now</span></button>
+        </div>
+        <div class="wg-contact" id="wgContact">
+          <div class="wg-contact-title">Want an intro to the working group lead?</div>
+          <div class="wg-contact-sub">Totally optional -- leave blank to keep your survey 100% anonymous.</div>
+          <div class="wg-grid">
+            <input type="text" id="contactName" class="note-input" maxlength="120" placeholder="Your name (optional)" autocomplete="name" />
+            <input type="email" id="contactEmail" class="note-input" maxlength="160" placeholder="Work email (optional)" autocomplete="email" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Q5 (was #10) -->
+      <section class="q-card" id="card-q5">
+        <div class="q-meta">
+          <span class="q-num">Question 5 of 5 · The 2027 Wildcard</span>
+          <span class="q-tag">Optional</span>
+        </div>
+        <div class="q-title">What's the one topic nobody in Media &amp; Entertainment is talking honestly enough about yet -- that we should put on stage next year?</div>
+        <textarea id="q5Text" class="text-area" maxlength="600" placeholder="Drop an unfiltered idea, hot take, or dream panel topic..."></textarea>
+      </section>
+
+      <div class="submit-row">
+        <div class="anon-note">Anonymous by default. Your answers go straight to the GC-SC organizing team to shape 2027.</div>
+        <button type="submit" class="btn-submit" id="submitBtn">Submit 5-Question Pulse &rarr;</button>
+      </div>
+    </form>
+
+    <!-- Thank You Screen -->
+    <section class="thanks-card" id="thanksCard" aria-live="polite">
+      <div class="thanks-check">&#10003;</div>
+      <h2>Thanks -- you're all set!</h2>
+      <p>Your feedback is logged and going straight into our 2027 planning notes. Appreciate you taking a minute to help make GC-SC even sharper next year.</p>
+      <div class="thanks-links">
+        <a class="btn-secondary" href="../index.html">Summit Schedule App</a>
+        <a class="btn-secondary" href="./schedule.pdf" target="_blank" rel="noopener">Full PDF Program</a>
+        <a class="btn-secondary" href="https://www.gc-sc.org/" target="_blank" rel="noopener">www.gc-sc.org</a>
+        <button type="button" class="btn-secondary" id="editAgainBtn">Edit my answers</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    GC-SC · Create. Secure. Global. · <a href="https://www.gc-sc.org/" target="_blank" rel="noopener">www.gc-sc.org</a>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script>
+    (function () {
+      const STORAGE_TOKEN_KEY = 'gcsc_2026_survey_token_v1';
+      const STORAGE_DRAFT_KEY = 'gcsc_2026_survey_saved_v1';
+
+      function getClientToken() {
+        try {
+          let tok = localStorage.getItem(STORAGE_TOKEN_KEY);
+          if (tok && /^[a-z0-9-]{8,64}$/i.test(tok)) return tok;
+          if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+            tok = window.crypto.randomUUID();
+          } else {
+            tok = 's-' + Math.random().toString(36).slice(2) + '-' + Date.now().toString(36);
+          }
+          localStorage.setItem(STORAGE_TOKEN_KEY, tok);
+          return tok;
+        } catch (_) {
+          return 's-' + Math.random().toString(36).slice(2) + '-' + Date.now().toString(36);
+        }
+      }
+
+      const state = {
+        q1: '',
+        q2: '',
+        q2Note: '',
+        q3: '',
+        q3Note: '',
+        wgs: new Set(),
+        contactName: '',
+        contactEmail: '',
+        q5: '',
+      };
+
+      const $form = document.getElementById('surveyForm');
+      const $thanks = document.getElementById('thanksCard');
+      const $err = document.getElementById('errBanner');
+      const $prefill = document.getElementById('prefillBanner');
+      const $progressWrap = document.getElementById('progressWrap');
+      const $progressFill = document.getElementById('progressFill');
+      const $progressLabel = document.getElementById('progressLabel');
+      const $wgContact = document.getElementById('wgContact');
+      const $submitBtn = document.getElementById('submitBtn');
+      const $q2Note = document.getElementById('q2Note');
+      const $q3Note = document.getElementById('q3Note');
+      const $contactName = document.getElementById('contactName');
+      const $contactEmail = document.getElementById('contactEmail');
+      const $q5Text = document.getElementById('q5Text');
+
+      function showError(msg) {
+        $err.textContent = msg;
+        $err.classList.add('visible');
+        $err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      function clearError() {
+        $err.classList.remove('visible');
+        $err.textContent = '';
+        document.querySelectorAll('.q-card.has-error').forEach(c => c.classList.remove('has-error'));
+      }
+
+      function syncUI() {
+        document.querySelectorAll('[data-q1]').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.q1 === state.q1);
+        });
+        document.querySelectorAll('[data-q2]').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.q2 === state.q2);
+        });
+        document.querySelectorAll('[data-q3]').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.q3 === state.q3);
+        });
+        document.querySelectorAll('[data-wg]').forEach(btn => {
+          btn.classList.toggle('selected', state.wgs.has(btn.dataset.wg));
+        });
+
+        const hasRealWg = Array.from(state.wgs).some(w => w !== 'Just lurking for now');
+        $wgContact.classList.toggle('visible', hasRealWg);
+
+        let answered = 0;
+        if (state.q1) answered++;
+        if (state.q2) answered++;
+        if (state.q3) answered++;
+        if (state.wgs.size > 0) answered++;
+        if (state.q5.trim().length > 0) answered++;
+        $progressFill.style.width = Math.round((answered / 5) * 100) + '%';
+        $progressLabel.textContent = answered + ' / 5 answered';
+      }
+
+      // Restore previous local response if editing
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_DRAFT_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          if (saved.q1) state.q1 = String(saved.q1);
+          if (saved.q2) state.q2 = String(saved.q2);
+          if (saved.q2Note) { state.q2Note = String(saved.q2Note); $q2Note.value = state.q2Note; }
+          if (saved.q3) state.q3 = String(saved.q3);
+          if (saved.q3Note) { state.q3Note = String(saved.q3Note); $q3Note.value = state.q3Note; }
+          if (Array.isArray(saved.wgs)) saved.wgs.forEach(w => state.wgs.add(String(w)));
+          if (saved.contactName) { state.contactName = String(saved.contactName); $contactName.value = state.contactName; }
+          if (saved.contactEmail) { state.contactEmail = String(saved.contactEmail); $contactEmail.value = state.contactEmail; }
+          if (saved.q5) { state.q5 = String(saved.q5); $q5Text.value = state.q5; }
+        }
+      } catch (_) {}
+
+      // Apply 1-click email pre-fill (?q1=1..5)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const q1Param = (params.get('q1') || '').trim();
+        if (/^[1-5]$/.test(q1Param)) {
+          state.q1 = q1Param;
+          $prefill.classList.add('visible');
+        }
+      } catch (_) {}
+
+      document.querySelectorAll('[data-q1]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.q1 = btn.dataset.q1;
+          clearError();
+          syncUI();
+        });
+      });
+
+      document.querySelectorAll('[data-q2]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.q2 = btn.dataset.q2;
+          clearError();
+          syncUI();
+        });
+      });
+
+      document.querySelectorAll('[data-q3]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.q3 = btn.dataset.q3;
+          clearError();
+          syncUI();
+        });
+      });
+
+      document.querySelectorAll('[data-wg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.wg;
+          if (val === 'Just lurking for now') {
+            if (state.wgs.has(val)) {
+              state.wgs.delete(val);
+            } else {
+              state.wgs.clear();
+              state.wgs.add(val);
+            }
+          } else {
+            state.wgs.delete('Just lurking for now');
+            if (state.wgs.has(val)) state.wgs.delete(val);
+            else state.wgs.add(val);
+          }
+          syncUI();
+        });
+      });
+
+      $q2Note.addEventListener('input', () => { state.q2Note = $q2Note.value; });
+      $q3Note.addEventListener('input', () => { state.q3Note = $q3Note.value; });
+      $contactName.addEventListener('input', () => { state.contactName = $contactName.value; });
+      $contactEmail.addEventListener('input', () => { state.contactEmail = $contactEmail.value; });
+      $q5Text.addEventListener('input', () => { state.q5 = $q5Text.value; syncUI(); });
+
+      $form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        clearError();
+
+        const missing = [];
+        if (!state.q1) { missing.push('Question 1'); document.getElementById('card-q1').classList.add('has-error'); }
+        if (!state.q2) { missing.push('Question 2'); document.getElementById('card-q2').classList.add('has-error'); }
+        if (!state.q3) { missing.push('Question 3'); document.getElementById('card-q3').classList.add('has-error'); }
+        if (missing.length > 0) {
+          showError('Quick check: please tap an answer for ' + missing.join(', ') + ' before submitting.');
+          return;
+        }
+
+        const endpointUrl = (window.GCSC_CONFIG && window.GCSC_CONFIG.endpointUrl) || '';
+        const hasRealWg = Array.from(state.wgs).some(w => w !== 'Just lurking for now');
+        const payload = {
+          type: 'survey',
+          clientToken: getClientToken(),
+          verdict: Number(state.q1),
+          stoleIdea: state.q2,
+          stoleIdeaNote: state.q2Note.trim(),
+          mulligan: state.q3,
+          mulliganNote: state.q3Note.trim(),
+          workingGroups: Array.from(state.wgs),
+          contactName: hasRealWg ? state.contactName.trim() : '',
+          contactEmail: hasRealWg ? state.contactEmail.trim() : '',
+          wildcard2027: state.q5.trim(),
+        };
+
+        $submitBtn.disabled = true;
+        $submitBtn.textContent = 'Saving...';
+
+        try {
+          if (!endpointUrl) {
+            throw new Error('Survey endpoint not configured.');
+          }
+          const resp = await fetch(endpointUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          });
+          const data = await resp.json().catch(() => null);
+          if (!resp.ok || !data || !data.ok) {
+            throw new Error((data && data.error) || 'Could not save response.');
+          }
+          try {
+            localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify({
+              q1: state.q1,
+              q2: state.q2,
+              q2Note: state.q2Note,
+              q3: state.q3,
+              q3Note: state.q3Note,
+              wgs: Array.from(state.wgs),
+              contactName: payload.contactName,
+              contactEmail: payload.contactEmail,
+              q5: state.q5,
+            }));
+          } catch (_) {}
+
+          $form.style.display = 'none';
+          $prefill.classList.remove('visible');
+          $progressWrap.style.display = 'none';
+          $thanks.classList.add('visible');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          showError('Could not save your response right now (' + (err && err.message ? err.message : 'network error') + '). Please try again in a moment.');
+        } finally {
+          $submitBtn.disabled = false;
+          $submitBtn.innerHTML = 'Submit 5-Question Pulse &rarr;';
+        }
+      });
+
+      document.getElementById('editAgainBtn').addEventListener('click', () => {
+        $thanks.classList.remove('visible');
+        $form.style.display = 'block';
+        $progressWrap.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
