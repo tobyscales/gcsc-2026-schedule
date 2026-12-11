@@ -562,7 +562,7 @@ function ensureSurveySummarySheet_(ss) {
       ['Working Group Opt-ins (with email)', `=COUNTIF(${SURVEY_SHEET_NAME}!J2:J, "<>")`],
       ['', ''],
       ['Q1 Verdict Breakdown', 'Count'],
-      ['5 — Blocking my calendar for 2027', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 5)`],
+      ['5 — Already have it on my calendar for 2027', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 5)`],
       ['4 — Seriously valuable', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 4)`],
       ['3 — Solid, glad I went', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 3)`],
       ['2 — Good moments, rough edges', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 2)`],
