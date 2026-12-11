@@ -293,18 +293,80 @@
       border-color: var(--navy);
       color: var(--navy-deep);
     }
-    .selected-session-preview {
+    .selected-sessions-box {
       display: none;
-      margin-top: 8px;
-      padding: 8px 12px;
-      background: var(--tint);
-      border-left: 3px solid var(--navy);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      color: var(--navy-deep);
-      font-weight: 600;
+      margin-top: 10px;
+      padding: 11px 13px;
+      background: #EBF7FA;
+      border: 1px solid #99D5E6;
+      border-left: 4px solid var(--cyan);
+      border-radius: 8px;
     }
-    .selected-session-preview.visible { display: block; }
+    .selected-sessions-box.visible { display: block; }
+    .selected-tally-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #006B84;
+      margin-bottom: 8px;
+    }
+    .clear-sessions-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: #006B84;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .selected-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .session-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid #B7DFE9;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #00577D;
+      line-height: 1.35;
+    }
+    .chip-remove {
+      appearance: none;
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid #C5DCE4;
+      background: #F2F7FA;
+      color: #034C6F;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chip-remove:hover {
+      background: #FEE2E2;
+      border-color: #FCA5A5;
+      color: #B91C1C;
+    }
 
     /* Q3 Opposing Pairs Grid */
     .pairs-grid {
@@ -630,54 +692,60 @@
       <section class="q-card" id="card-q2">
         <div class="q-meta">
           <span class="q-num">Question 2 of 5</span>
-          <span class="q-tag">Required</span>
+          <span class="q-tag">Required · Pick 1 or more</span>
         </div>
-        <div class="q-title">Which session made you immediately open your notes?</div>
+        <div class="q-title">Which sessions made you immediately open your notes?</div>
         <div class="select-wrap">
-          <select id="q2Select" class="session-select" aria-label="Select a summit session">
-            <option value="">Select a session (Day 1 &amp; Day 2)...</option>
+          <select id="q2Select" class="session-select" aria-label="Add a summit session">
+            <option value="">Select a session to add (Day 1 &amp; Day 2)...</option>
             <optgroup label="Day 1 — Workshops &amp; Labs (Mon, Dec 7)">
-              <option value="Day 1: Greybox Lab">Greybox Lab</option>
-              <option value="Day 1: GenMedia gHack: Mastering the Art of the Prompt">GenMedia gHack: Mastering the Art of the Prompt</option>
-              <option value="Day 1: Build the Rubric: A Shared Approach to the Hottest Topics for Studios &amp; Vendors">Build the Rubric: A Shared Approach to the Hottest Topics for Studios &amp; Vendors</option>
-              <option value="Day 1: Production Identity: Show Me the Money...">Production Identity: Show Me the Money...</option>
-              <option value="Day 1: Beyond the Tabletop: Turning Incident Response Lessons into Action">Beyond the Tabletop: Turning Incident Response Lessons into Action</option>
-              <option value="Day 1: Same Scene, Three Tracks: What Makes a Line Land">Same Scene, Three Tracks: What Makes a Line Land</option>
-              <option value="Day 1: Fraud: Customer Identity and Automated Response to New Threats">Fraud: Customer Identity and Automated Response to New Threats</option>
-              <option value="Day 1: Building a Creative Team in the AI Age">Building a Creative Team in the AI Age</option>
-              <option value="Day 1: Live Sports WG Best Practice">Live Sports WG Best Practice</option>
-              <option value="Day 1: Animatix Hands-On Demo: Securing and Governing AI Production in the Studio">Animatix Hands-On Demo: Securing and Governing AI Production in the Studio</option>
-              <option value="Day 1: TechAlign - Real-Time Security Posture for Vendors">TechAlign - Real-Time Security Posture for Vendors</option>
-              <option value="Day 1: Google Flow, Hands-On">Google Flow, Hands-On</option>
-              <option value="Day 1: AI Supercharged Vulnerability Management for Small to Medium Businesses">AI Supercharged Vulnerability Management for Small to Medium Businesses</option>
-              <option value="Day 1: Scrpted - Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem">Scrpted - Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem</option>
-              <option value="Day 1: Through the Eyes of a Hacker: Finding and Exploiting Weaknesses">Through the Eyes of a Hacker: Finding and Exploiting Weaknesses</option>
+              <option value="Greybox Lab">Greybox Lab</option>
+              <option value="GenMedia gHack: Mastering the Art of the Prompt">GenMedia gHack: Mastering the Art of the Prompt</option>
+              <option value="Build the Rubric: A Shared Approach to the Hottest Topics for Studios &amp; Vendors">Build the Rubric: A Shared Approach to the Hottest Topics for Studios &amp; Vendors</option>
+              <option value="Production Identity: Show Me the Money...">Production Identity: Show Me the Money...</option>
+              <option value="Beyond the Tabletop: Turning Incident Response Lessons into Action">Beyond the Tabletop: Turning Incident Response Lessons into Action</option>
+              <option value="Same Scene, Three Tracks: What Makes a Line Land">Same Scene, Three Tracks: What Makes a Line Land</option>
+              <option value="Fraud: Customer Identity and Automated Response to New Threats">Fraud: Customer Identity and Automated Response to New Threats</option>
+              <option value="Building a Creative Team in the AI Age">Building a Creative Team in the AI Age</option>
+              <option value="Live Sports WG Best Practice">Live Sports WG Best Practice</option>
+              <option value="Animatix Hands-On Demo: Securing and Governing AI Production in the Studio">Animatix Hands-On Demo: Securing and Governing AI Production in the Studio</option>
+              <option value="TechAlign - Real-Time Security Posture for Vendors">TechAlign - Real-Time Security Posture for Vendors</option>
+              <option value="Google Flow, Hands-On">Google Flow, Hands-On</option>
+              <option value="AI Supercharged Vulnerability Management for Small to Medium Businesses">AI Supercharged Vulnerability Management for Small to Medium Businesses</option>
+              <option value="Scrpted - Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem">Scrpted - Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem</option>
+              <option value="Through the Eyes of a Hacker: Finding and Exploiting Weaknesses">Through the Eyes of a Hacker: Finding and Exploiting Weaknesses</option>
             </optgroup>
             <optgroup label="Day 2 — Strategy, Panels &amp; Keynotes (Tue, Dec 8)">
-              <option value="Day 2: Welcome Remarks">Welcome Remarks</option>
-              <option value="Day 2: Fireside Chat: Modernizing Content Security in an era of change">Fireside Chat: Modernizing Content Security in an era of change</option>
-              <option value="Day 2: The New Localization Playbook: How Studios Are Rethinking Global Content Distribution">The New Localization Playbook: How Studios Are Rethinking Global Content Distribution</option>
-              <option value="Day 2: Token Optimization: How to Plan and Track Your AI Costs">Token Optimization: How to Plan and Track Your AI Costs</option>
-              <option value="Day 2: Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen">Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen</option>
-              <option value="Day 2: Women in Technology Hollywood: The Human Side of AI Disruption">Women in Technology Hollywood: The Human Side of AI Disruption</option>
-              <option value="Day 2: Localization State of the Nation: An Industry at a Crossroads">Localization State of the Nation: An Industry at a Crossroads</option>
-              <option value="Day 2: Making AI Visible: Icons, Transparency and Trust in Dubbing">Making AI Visible: Icons, Transparency and Trust in Dubbing</option>
-              <option value="Day 2: Exploited in Hours: Is Content Security Ready?">Exploited in Hours: Is Content Security Ready?</option>
-              <option value="Day 2: Making AI Disclosure Accessible Using Audio Indicators">Making AI Disclosure Accessible Using Audio Indicators</option>
-              <option value="Day 2: Agents Unbound: Why agent swarms can't be governed like people">Agents Unbound: Why agent swarms can't be governed like people</option>
-              <option value="Day 2: Voice Rights 101: Legal Foundations for AI-Voiced Dubbing">Voice Rights 101: Legal Foundations for AI-Voiced Dubbing</option>
-              <option value="Day 2: Diary of an Agentic Attack: Dissecting the Agentic AI Workshop">Diary of an Agentic Attack: Dissecting the Agentic AI Workshop</option>
-              <option value="Day 2: The AI Localisation Reality Check: From Prediction to Practice">The AI Localisation Reality Check: From Prediction to Practice</option>
-              <option value="Day 2: Collective Defense: View from the Trenches">Collective Defense: View from the Trenches</option>
-              <option value="Day 2: C2PA/Provenance Working Group: Charter Announcement and Next Steps">C2PA/Provenance Working Group: Charter Announcement and Next Steps</option>
-              <option value="Day 2: Live Sports: Real-Time Response to Global Challenges">Live Sports: Real-Time Response to Global Challenges</option>
-              <option value="Day 2: Faster, Cheaper, Wrong: The Hidden Risk of AI in Media Localization">Faster, Cheaper, Wrong: The Hidden Risk of AI in Media Localization</option>
-              <option value="Day 2: Rebels with a cause: on the frontier of Creative AI">Rebels with a cause: on the frontier of Creative AI</option>
-              <option value="Day 2: Closing Keynote: Where Security Lives in the AI-Era Media Stack">Closing Keynote: Where Security Lives in the AI-Era Media Stack</option>
+              <option value="Welcome Remarks">Welcome Remarks</option>
+              <option value="Fireside Chat: Modernizing Content Security in an era of change">Fireside Chat: Modernizing Content Security in an era of change</option>
+              <option value="The New Localization Playbook: How Studios Are Rethinking Global Content Distribution">The New Localization Playbook: How Studios Are Rethinking Global Content Distribution</option>
+              <option value="Token Optimization: How to Plan and Track Your AI Costs">Token Optimization: How to Plan and Track Your AI Costs</option>
+              <option value="Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen">Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen</option>
+              <option value="Women in Technology Hollywood: The Human Side of AI Disruption">Women in Technology Hollywood: The Human Side of AI Disruption</option>
+              <option value="Localization State of the Nation: An Industry at a Crossroads">Localization State of the Nation: An Industry at a Crossroads</option>
+              <option value="Making AI Visible: Icons, Transparency and Trust in Dubbing">Making AI Visible: Icons, Transparency and Trust in Dubbing</option>
+              <option value="Exploited in Hours: Is Content Security Ready?">Exploited in Hours: Is Content Security Ready?</option>
+              <option value="Making AI Disclosure Accessible Using Audio Indicators">Making AI Disclosure Accessible Using Audio Indicators</option>
+              <option value="Agents Unbound: Why agent swarms can't be governed like people">Agents Unbound: Why agent swarms can't be governed like people</option>
+              <option value="Voice Rights 101: Legal Foundations for AI-Voiced Dubbing">Voice Rights 101: Legal Foundations for AI-Voiced Dubbing</option>
+              <option value="Diary of an Agentic Attack: Dissecting the Agentic AI Workshop">Diary of an Agentic Attack: Dissecting the Agentic AI Workshop</option>
+              <option value="The AI Localisation Reality Check: From Prediction to Practice">The AI Localisation Reality Check: From Prediction to Practice</option>
+              <option value="Collective Defense: View from the Trenches">Collective Defense: View from the Trenches</option>
+              <option value="C2PA/Provenance Working Group: Charter Announcement and Next Steps">C2PA/Provenance Working Group: Charter Announcement and Next Steps</option>
+              <option value="Live Sports: Real-Time Response to Global Challenges">Live Sports: Real-Time Response to Global Challenges</option>
+              <option value="Faster, Cheaper, Wrong: The Hidden Risk of AI in Media Localization">Faster, Cheaper, Wrong: The Hidden Risk of AI in Media Localization</option>
+              <option value="Rebels with a cause: on the frontier of Creative AI">Rebels with a cause: on the frontier of Creative AI</option>
+              <option value="Closing Keynote: Where Security Lives in the AI-Era Media Stack">Closing Keynote: Where Security Lives in the AI-Era Media Stack</option>
             </optgroup>
           </select>
         </div>
-        <div class="selected-session-preview" id="selectedSessionPreview"></div>
+        <div class="selected-sessions-box" id="selectedSessionsBox" aria-live="polite">
+          <div class="selected-tally-header">
+            <span id="selectedTallyLabel">0 sessions selected</span>
+            <button type="button" class="clear-sessions-btn" id="clearSessionsBtn">Clear all</button>
+          </div>
+          <div class="selected-chips" id="selectedChips"></div>
+        </div>
         <div class="note-wrap">
           <input type="text" id="q2Note" class="note-input" maxlength="280" placeholder="Optional: shout out a specific takeaway, demo, or speaker" />
         </div>
@@ -796,7 +864,7 @@
 
       const state = {
         q1: '',
-        q2: '',
+        q2Sessions: [],
         q2Note: '',
         q3: '',
         q3Note: '',
@@ -816,12 +884,20 @@
       const $wgContact = document.getElementById('wgContact');
       const $submitBtn = document.getElementById('submitBtn');
       const $q2Select = document.getElementById('q2Select');
-      const $selectedSessionPreview = document.getElementById('selectedSessionPreview');
+      const $selectedSessionsBox = document.getElementById('selectedSessionsBox');
+      const $selectedTallyLabel = document.getElementById('selectedTallyLabel');
+      const $selectedChips = document.getElementById('selectedChips');
+      const $clearSessionsBtn = document.getElementById('clearSessionsBtn');
       const $q2Note = document.getElementById('q2Note');
       const $q3Note = document.getElementById('q3Note');
       const $contactName = document.getElementById('contactName');
       const $contactEmail = document.getElementById('contactEmail');
       const $q5Text = document.getElementById('q5Text');
+
+      // Store original labels on session options so we can mark/unmark chosen ones cleanly.
+      Array.from($q2Select.options).forEach(opt => {
+        if (opt.value) opt.dataset.origLabel = opt.textContent;
+      });
 
       function showError(msg) {
         $err.textContent = msg;
@@ -834,18 +910,54 @@
         document.querySelectorAll('.q-card.has-error').forEach(c => c.classList.remove('has-error'));
       }
 
+      function renderSessionChips() {
+        const count = state.q2Sessions.length;
+        const placeholderOpt = $q2Select.options[0];
+        if (placeholderOpt) {
+          placeholderOpt.textContent = count > 0
+            ? '+ Add another session (optional)...'
+            : 'Select a session to add (Day 1 & Day 2)...';
+        }
+        $q2Select.value = '';
+        $q2Select.classList.toggle('has-value', count > 0);
+
+        const chosenSet = new Set(state.q2Sessions);
+        Array.from($q2Select.options).forEach(opt => {
+          if (!opt.value) return;
+          const picked = chosenSet.has(opt.value);
+          opt.disabled = picked;
+          opt.textContent = (picked ? '✓ ' : '') + (opt.dataset.origLabel || opt.value);
+        });
+
+        $selectedSessionsBox.classList.toggle('visible', count > 0);
+        $selectedTallyLabel.textContent = count + (count === 1 ? ' session selected' : ' sessions selected');
+
+        $selectedChips.innerHTML = '';
+        state.q2Sessions.forEach((title, idx) => {
+          const row = document.createElement('div');
+          row.className = 'session-chip';
+          const span = document.createElement('span');
+          span.textContent = (idx + 1) + '. ' + title;
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'chip-remove';
+          rm.setAttribute('aria-label', 'Remove ' + title);
+          rm.textContent = '×';
+          rm.addEventListener('click', () => {
+            state.q2Sessions = state.q2Sessions.filter(s => s !== title);
+            syncUI();
+          });
+          row.appendChild(span);
+          row.appendChild(rm);
+          $selectedChips.appendChild(row);
+        });
+      }
+
       function syncUI() {
         document.querySelectorAll('[data-q1]').forEach(btn => {
           btn.classList.toggle('selected', btn.dataset.q1 === state.q1);
         });
-        $q2Select.value = state.q2;
-        $q2Select.classList.toggle('has-value', Boolean(state.q2));
-        if (state.q2) {
-          $selectedSessionPreview.textContent = 'Selected: ' + state.q2;
-          $selectedSessionPreview.classList.add('visible');
-        } else {
-          $selectedSessionPreview.classList.remove('visible');
-        }
+        renderSessionChips();
         document.querySelectorAll('[data-q3]').forEach(btn => {
           btn.classList.toggle('selected', btn.dataset.q3 === state.q3);
         });
@@ -858,7 +970,7 @@
 
         let answered = 0;
         if (state.q1) answered++;
-        if (state.q2) answered++;
+        if (state.q2Sessions.length > 0) answered++;
         if (state.q3) answered++;
         if (state.wgs.size > 0) answered++;
         if (state.q5.trim().length > 0) answered++;
@@ -871,7 +983,11 @@
         const saved = JSON.parse(localStorage.getItem(STORAGE_DRAFT_KEY) || 'null');
         if (saved && typeof saved === 'object') {
           if (saved.q1) state.q1 = String(saved.q1);
-          if (saved.q2) state.q2 = String(saved.q2);
+          if (Array.isArray(saved.q2Sessions)) {
+            state.q2Sessions = saved.q2Sessions.map(String).filter(Boolean);
+          } else if (saved.q2) {
+            state.q2Sessions = String(saved.q2).split(' | ').map(s => s.replace(/^Day [12]:\s*/, '').trim()).filter(Boolean);
+          }
           if (saved.q2Note) { state.q2Note = String(saved.q2Note); $q2Note.value = state.q2Note; }
           if (saved.q3) state.q3 = String(saved.q3);
           if (saved.q3Note) { state.q3Note = String(saved.q3Note); $q3Note.value = state.q3Note; }
@@ -901,8 +1017,16 @@
       });
 
       $q2Select.addEventListener('change', () => {
-        state.q2 = $q2Select.value;
-        clearError();
+        const chosen = $q2Select.value;
+        if (chosen && !state.q2Sessions.includes(chosen)) {
+          state.q2Sessions.push(chosen);
+          clearError();
+          syncUI();
+        }
+      });
+
+      $clearSessionsBtn.addEventListener('click', () => {
+        state.q2Sessions = [];
         syncUI();
       });
 
@@ -945,7 +1069,7 @@
 
         const missing = [];
         if (!state.q1) { missing.push('Question 1'); document.getElementById('card-q1').classList.add('has-error'); }
-        if (!state.q2) { missing.push('Question 2'); document.getElementById('card-q2').classList.add('has-error'); }
+        if (state.q2Sessions.length === 0) { missing.push('Question 2'); document.getElementById('card-q2').classList.add('has-error'); }
         if (!state.q3) { missing.push('Question 3'); document.getElementById('card-q3').classList.add('has-error'); }
         if (missing.length > 0) {
           showError('Quick check: please select an answer for ' + missing.join(', ') + ' before submitting.');
@@ -958,7 +1082,7 @@
           type: 'survey',
           clientToken: getClientToken(),
           verdict: Number(state.q1),
-          stoleIdea: state.q2,
+          stoleIdea: state.q2Sessions.join(' | '),
           stoleIdeaNote: state.q2Note.trim(),
           mulligan: state.q3,
           mulliganNote: state.q3Note.trim(),
@@ -987,7 +1111,7 @@
           try {
             localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify({
               q1: state.q1,
-              q2: state.q2,
+              q2Sessions: state.q2Sessions,
               q2Note: state.q2Note,
               q3: state.q3,
               q3Note: state.q3Note,

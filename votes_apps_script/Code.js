@@ -464,7 +464,7 @@ function handleSurvey_(ss, clientToken, payload, nowPt) {
   if (!isFinite(verdict) || verdict < 1 || verdict > 5) {
     return jsonOut_({ ok: false, error: 'invalid_verdict' });
   }
-  const stoleIdea = cleanText_(payload.stoleIdea, 160);
+  const stoleIdea = cleanText_(payload.stoleIdea, 1500);
   const mulligan = cleanText_(payload.mulligan, 160);
   if (!stoleIdea || !mulligan) {
     return jsonOut_({ ok: false, error: 'missing_required_fields' });
@@ -587,7 +587,7 @@ function ensureSurveySummarySheet_(ss) {
       ['Just lurking for now', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A29 & "*")`],
       ['', ''],
       ['Q2 Standout Sessions (Top Voted)', 'Count'],
-      [`=IFERROR(QUERY(${SURVEY_SHEET_NAME}!D2:D, "select D, count(D) where D <> '' group by D order by count(D) desc label D '', count(D) ''", 0), "")`, ''],
+      [`=IFERROR(QUERY(ARRAYFORMULA(TRIM(TOCOL(SPLIT(FILTER(${SURVEY_SHEET_NAME}!D2:D, ${SURVEY_SHEET_NAME}!D2:D<>""), " | ", FALSE), 1))), "select Col1, count(Col1) where Col1 <> '' group by Col1 order by count(Col1) desc label Col1 '', count(Col1) ''", 0), "")`, ''],
     ];
     sh.getRange(1, 1, rows.length, 2).setValues(rows);
     sh.setColumnWidth(1, 460);
