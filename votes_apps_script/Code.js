@@ -528,14 +528,14 @@ function ensureSurveySheet_(ss) {
       'ClientToken (Anon)',
       'Updated (PT)',
       'Q1 Verdict (1-5)',
-      'Q2 Stole an Idea',
+      'Q2 Standout Session',
       'Q2 Shout-out Note',
-      'Q3 One Mulligan',
-      'Q3 Mulligan Note',
+      'Q3 Adjust Next Year',
+      'Q3 Detail Note',
       'Q4 Working Groups',
       'Q4 Opt-in Name',
       'Q4 Opt-in Email',
-      'Q5 2027 Wildcard Topic',
+      'Q5 2027 Advice / Wildcard',
     ];
     sh.getRange(1, 1, 1, headers.length).setValues([headers])
       .setFontWeight('bold')
@@ -568,32 +568,31 @@ function ensureSurveySummarySheet_(ss) {
       ['2 — Good moments, rough edges', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 2)`],
       ['1 — Send me the slides next time', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 1)`],
       ['', ''],
-      ['Q2 Stole an Idea', 'Count'],
-      ['Day 1 hands-on workshops & labs', `=COUNTIF(${SURVEY_SHEET_NAME}!D2:D, A14)`],
-      ['Day 2 keynotes & Fireside Chat', `=COUNTIF(${SURVEY_SHEET_NAME}!D2:D, A15)`],
-      ['AI security & agentic risk sessions', `=COUNTIF(${SURVEY_SHEET_NAME}!D2:D, A16)`],
-      ['Localization, provenance & creative AI sessions', `=COUNTIF(${SURVEY_SHEET_NAME}!D2:D, A17)`],
-      ['Hallway & dinner conversations', `=COUNTIF(${SURVEY_SHEET_NAME}!D2:D, A18)`],
-      ['', ''],
-      ['Q3 One Mulligan (Fix Next Year)', 'Count'],
-      ['Room sizes / seating', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A21)`],
-      ['Schedule overlap (too many good sessions at once)', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A22)`],
-      ['Session depth (too high-level or too deep)', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A23)`],
-      ['Logistics / check-in / food', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A24)`],
-      ['Nothing major -- just keep it rolling', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A25)`],
+      ['Q3 What to Adjust Next Year', 'Count'],
+      ['Fewer workshops', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A14)`],
+      ['More workshops', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A15)`],
+      ['Longer days', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A16)`],
+      ['Shorter days', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A17)`],
+      ['Content: More technical', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A18)`],
+      ['Content: Less technical', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A19)`],
+      ['Participation: More interactive', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A20)`],
+      ['Participation: Less interactive', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A21)`],
       ['', ''],
       ['Q4 Working Group Demand', 'Count'],
-      ['Collective Defense / ISAC', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A28 & "*")`],
-      ['C2PA & Content Provenance', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A29 & "*")`],
-      ['AI Security & Agentic Governance', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A30 & "*")`],
-      ['Localization & Dubbing Standards', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A31 & "*")`],
-      ['Live Sports Security', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A32 & "*")`],
-      ['Just lurking for now', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A33 & "*")`],
+      ['Collective Defense / ISAC', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A24 & "*")`],
+      ['C2PA & Content Provenance', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A25 & "*")`],
+      ['AI Security & Agentic Governance', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A26 & "*")`],
+      ['Localization & Dubbing Standards', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A27 & "*")`],
+      ['Live Sports Security', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A28 & "*")`],
+      ['Just lurking for now', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A29 & "*")`],
+      ['', ''],
+      ['Q2 Standout Sessions (Top Voted)', 'Count'],
+      [`=IFERROR(QUERY(${SURVEY_SHEET_NAME}!D2:D, "select D, count(D) where D <> '' group by D order by count(D) desc label D '', count(D) ''", 0), "")`, ''],
     ];
     sh.getRange(1, 1, rows.length, 2).setValues(rows);
-    sh.setColumnWidth(1, 380);
+    sh.setColumnWidth(1, 460);
     sh.setColumnWidth(2, 110);
-    const hdrRows = [1, 6, 13, 20, 27];
+    const hdrRows = [1, 6, 13, 23, 31];
     for (let i = 0; i < hdrRows.length; i++) {
       sh.getRange(hdrRows[i], 1, 1, 2)
         .setFontWeight('bold')

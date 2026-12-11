@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GC-SC LA Summit 2026 — 60-Second Survey</title>
-  <meta name="description" content="5 quick post-event questions for attendees of the GC-SC 2026 Annual Summit in Los Angeles (Dec 7-8, 2026)." />
+  <meta name="description" content="Post-event survey for attendees of the GC-SC 2026 Annual Summit in Los Angeles (Dec 7-8, 2026)." />
   <meta name="theme-color" content="#022C42" />
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,7 +55,7 @@
     .hero {
       background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-brand) 60%, #0B5E80 100%);
       color: #FFFFFF;
-      padding: 22px 20px 26px;
+      padding: 22px 20px 24px;
       border-bottom: 1px solid rgba(125, 211, 252, 0.22);
     }
     .hero-inner {
@@ -67,7 +67,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .hero-logo {
       height: 30px;
@@ -92,12 +92,6 @@
       font-weight: 900;
       letter-spacing: -0.015em;
       line-height: 1.2;
-      margin-bottom: 6px;
-    }
-    .hero p {
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.86);
-      max-width: 58ch;
     }
 
     /* Sticky Progress Bar */
@@ -256,23 +250,75 @@
       color: rgba(255, 255, 255, 0.92);
     }
     @media (max-width: 560px) {
-      .verdict-grid {
-        grid-template-columns: 1fr;
-      }
+      .verdict-grid { grid-template-columns: 1fr; }
       .verdict-btn {
         flex-direction: row;
         text-align: left;
         padding: 11px 14px;
         gap: 12px;
       }
-      .verdict-num {
-        width: 24px;
-        text-align: center;
-        flex-shrink: 0;
-      }
-      .verdict-lbl {
-        font-size: 13.5px;
-      }
+      .verdict-num { width: 24px; text-align: center; flex-shrink: 0; }
+      .verdict-lbl { font-size: 13.5px; }
+    }
+
+    /* Q2 Session Dropdown */
+    .select-wrap {
+      position: relative;
+    }
+    .session-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      background-color: #FFFFFF;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23034C6F' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 12px 42px 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .session-select:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 164, 189, 0.15);
+    }
+    .session-select.has-value {
+      background-color: #E8F4FA;
+      border-color: var(--navy);
+      color: var(--navy-deep);
+    }
+    .selected-session-preview {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--tint);
+      border-left: 3px solid var(--navy);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--navy-deep);
+      font-weight: 600;
+    }
+    .selected-session-preview.visible { display: block; }
+
+    /* Q3 Opposing Pairs Grid */
+    .pairs-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pair-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .pair-row { grid-template-columns: 1fr; }
     }
 
     /* Choice Options (Single / Multi) */
@@ -286,17 +332,17 @@
       width: 100%;
       text-align: left;
       font-family: inherit;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--text);
       background: #FFFFFF;
       border: 1.5px solid var(--border);
       border-radius: 9px;
-      padding: 11px 14px;
+      padding: 11px 13px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       transition: all 0.15s ease;
     }
     .opt-btn:hover {
@@ -366,7 +412,7 @@
       background: #FFFFFF;
     }
     .text-area {
-      min-height: 84px;
+      min-height: 90px;
       resize: vertical;
       line-height: 1.5;
     }
@@ -531,7 +577,6 @@
         <span class="hero-pill">LA Summit 2026 · 60-Sec Pulse</span>
       </div>
       <h1>Securing the Content Revolution</h1>
-      <p>5 quick questions so we know what to double down on -- and what to fix -- for 2027.</p>
     </div>
   </header>
 
@@ -553,7 +598,7 @@
       <!-- Q1 -->
       <section class="q-card" id="card-q1">
         <div class="q-meta">
-          <span class="q-num">Question 1 of 5 · The Elevator Verdict</span>
+          <span class="q-num">Question 1 of 5</span>
           <span class="q-tag">Required</span>
         </div>
         <div class="q-title">If a peer asks whether the GC-SC LA Summit was worth two days out of the office, what's your honest verdict?</div>
@@ -584,48 +629,97 @@
       <!-- Q2 -->
       <section class="q-card" id="card-q2">
         <div class="q-meta">
-          <span class="q-num">Question 2 of 5 · Stole an Idea</span>
+          <span class="q-num">Question 2 of 5</span>
           <span class="q-tag">Required</span>
         </div>
-        <div class="q-title">Which part made you immediately open your notes (or ping your team back at the office)?</div>
-        <div class="options-list" role="radiogroup" aria-label="Most actionable part">
-          <button type="button" class="opt-btn" data-q2="Day 1 hands-on workshops & labs"><span class="opt-indicator"></span><span>Day 1 hands-on workshops &amp; labs</span></button>
-          <button type="button" class="opt-btn" data-q2="Day 2 keynotes & Fireside Chat"><span class="opt-indicator"></span><span>Day 2 keynotes &amp; Fireside Chat</span></button>
-          <button type="button" class="opt-btn" data-q2="AI security & agentic risk sessions"><span class="opt-indicator"></span><span>AI security &amp; agentic risk sessions</span></button>
-          <button type="button" class="opt-btn" data-q2="Localization, provenance & creative AI sessions"><span class="opt-indicator"></span><span>Localization, provenance &amp; creative AI sessions</span></button>
-          <button type="button" class="opt-btn" data-q2="Hallway & dinner conversations"><span class="opt-indicator"></span><span>Hallway &amp; dinner conversations</span></button>
+        <div class="q-title">Which session made you immediately open your notes?</div>
+        <div class="select-wrap">
+          <select id="q2Select" class="session-select" aria-label="Select a summit session">
+            <option value="">Select a session (Day 1 &amp; Day 2)...</option>
+            <optgroup label="Day 1 — Workshops &amp; Labs (Mon, Dec 7)">
+              <option value="Day 1: Greybox Lab">Greybox Lab</option>
+              <option value="Day 1: GenMedia gHack: Mastering the Art of the Prompt">GenMedia gHack: Mastering the Art of the Prompt</option>
+              <option value="Day 1: Build the Rubric: A Shared Approach to the Hottest Topics for Studios &amp; Vendors">Build the Rubric: A Shared Approach to the Hottest Topics for Studios &amp; Vendors</option>
+              <option value="Day 1: Production Identity: Show Me the Money...">Production Identity: Show Me the Money...</option>
+              <option value="Day 1: Beyond the Tabletop: Turning Incident Response Lessons into Action">Beyond the Tabletop: Turning Incident Response Lessons into Action</option>
+              <option value="Day 1: Same Scene, Three Tracks: What Makes a Line Land">Same Scene, Three Tracks: What Makes a Line Land</option>
+              <option value="Day 1: Fraud: Customer Identity and Automated Response to New Threats">Fraud: Customer Identity and Automated Response to New Threats</option>
+              <option value="Day 1: Building a Creative Team in the AI Age">Building a Creative Team in the AI Age</option>
+              <option value="Day 1: Live Sports WG Best Practice">Live Sports WG Best Practice</option>
+              <option value="Day 1: Animatix Hands-On Demo: Securing and Governing AI Production in the Studio">Animatix Hands-On Demo: Securing and Governing AI Production in the Studio</option>
+              <option value="Day 1: TechAlign - Real-Time Security Posture for Vendors">TechAlign - Real-Time Security Posture for Vendors</option>
+              <option value="Day 1: Google Flow, Hands-On">Google Flow, Hands-On</option>
+              <option value="Day 1: AI Supercharged Vulnerability Management for Small to Medium Businesses">AI Supercharged Vulnerability Management for Small to Medium Businesses</option>
+              <option value="Day 1: Scrpted - Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem">Scrpted - Beyond the Studio: Rethinking Creative Collaboration in the Evolving Production Ecosystem</option>
+              <option value="Day 1: Through the Eyes of a Hacker: Finding and Exploiting Weaknesses">Through the Eyes of a Hacker: Finding and Exploiting Weaknesses</option>
+            </optgroup>
+            <optgroup label="Day 2 — Strategy, Panels &amp; Keynotes (Tue, Dec 8)">
+              <option value="Day 2: Welcome Remarks">Welcome Remarks</option>
+              <option value="Day 2: Fireside Chat: Modernizing Content Security in an era of change">Fireside Chat: Modernizing Content Security in an era of change</option>
+              <option value="Day 2: The New Localization Playbook: How Studios Are Rethinking Global Content Distribution">The New Localization Playbook: How Studios Are Rethinking Global Content Distribution</option>
+              <option value="Day 2: Token Optimization: How to Plan and Track Your AI Costs">Token Optimization: How to Plan and Track Your AI Costs</option>
+              <option value="Day 2: Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen">Greybox Shooting Workshop Read-Out: The Evolution of Green-Screen</option>
+              <option value="Day 2: Women in Technology Hollywood: The Human Side of AI Disruption">Women in Technology Hollywood: The Human Side of AI Disruption</option>
+              <option value="Day 2: Localization State of the Nation: An Industry at a Crossroads">Localization State of the Nation: An Industry at a Crossroads</option>
+              <option value="Day 2: Making AI Visible: Icons, Transparency and Trust in Dubbing">Making AI Visible: Icons, Transparency and Trust in Dubbing</option>
+              <option value="Day 2: Exploited in Hours: Is Content Security Ready?">Exploited in Hours: Is Content Security Ready?</option>
+              <option value="Day 2: Making AI Disclosure Accessible Using Audio Indicators">Making AI Disclosure Accessible Using Audio Indicators</option>
+              <option value="Day 2: Agents Unbound: Why agent swarms can't be governed like people">Agents Unbound: Why agent swarms can't be governed like people</option>
+              <option value="Day 2: Voice Rights 101: Legal Foundations for AI-Voiced Dubbing">Voice Rights 101: Legal Foundations for AI-Voiced Dubbing</option>
+              <option value="Day 2: Diary of an Agentic Attack: Dissecting the Agentic AI Workshop">Diary of an Agentic Attack: Dissecting the Agentic AI Workshop</option>
+              <option value="Day 2: The AI Localisation Reality Check: From Prediction to Practice">The AI Localisation Reality Check: From Prediction to Practice</option>
+              <option value="Day 2: Collective Defense: View from the Trenches">Collective Defense: View from the Trenches</option>
+              <option value="Day 2: C2PA/Provenance Working Group: Charter Announcement and Next Steps">C2PA/Provenance Working Group: Charter Announcement and Next Steps</option>
+              <option value="Day 2: Live Sports: Real-Time Response to Global Challenges">Live Sports: Real-Time Response to Global Challenges</option>
+              <option value="Day 2: Faster, Cheaper, Wrong: The Hidden Risk of AI in Media Localization">Faster, Cheaper, Wrong: The Hidden Risk of AI in Media Localization</option>
+              <option value="Day 2: Rebels with a cause: on the frontier of Creative AI">Rebels with a cause: on the frontier of Creative AI</option>
+              <option value="Day 2: Closing Keynote: Where Security Lives in the AI-Era Media Stack">Closing Keynote: Where Security Lives in the AI-Era Media Stack</option>
+            </optgroup>
+          </select>
         </div>
+        <div class="selected-session-preview" id="selectedSessionPreview"></div>
         <div class="note-wrap">
-          <input type="text" id="q2Note" class="note-input" maxlength="280" placeholder="Optional: shout out a specific session, demo, or speaker" />
+          <input type="text" id="q2Note" class="note-input" maxlength="280" placeholder="Optional: shout out a specific takeaway, demo, or speaker" />
         </div>
       </section>
 
-      <!-- Q3 (was #6) -->
+      <!-- Q3 -->
       <section class="q-card" id="card-q3">
         <div class="q-meta">
-          <span class="q-num">Question 3 of 5 · The One Mulligan</span>
+          <span class="q-num">Question 3 of 5</span>
           <span class="q-tag">Required</span>
         </div>
-        <div class="q-title">Every good event has at least one rough edge. What's the one thing we should fix before next year?</div>
-        <div class="options-list" role="radiogroup" aria-label="One thing to fix">
-          <button type="button" class="opt-btn" data-q3="Room sizes / seating"><span class="opt-indicator"></span><span>Room sizes / seating</span></button>
-          <button type="button" class="opt-btn" data-q3="Schedule overlap (too many good sessions at once)"><span class="opt-indicator"></span><span>Schedule overlap (too many good sessions at once)</span></button>
-          <button type="button" class="opt-btn" data-q3="Session depth (too high-level or too deep)"><span class="opt-indicator"></span><span>Session depth (too high-level or too deep)</span></button>
-          <button type="button" class="opt-btn" data-q3="Logistics / check-in / food"><span class="opt-indicator"></span><span>Logistics / check-in / food</span></button>
-          <button type="button" class="opt-btn" data-q3="Nothing major -- just keep it rolling"><span class="opt-indicator"></span><span>Nothing major -- just keep it rolling</span></button>
+        <div class="q-title">Our goal is to make every event better than our last one. What's the one thing we should adjust for next year?</div>
+        <div class="pairs-grid" role="radiogroup" aria-label="One thing to adjust">
+          <div class="pair-row">
+            <button type="button" class="opt-btn" data-q3="Fewer workshops"><span class="opt-indicator"></span><span>Fewer workshops</span></button>
+            <button type="button" class="opt-btn" data-q3="More workshops"><span class="opt-indicator"></span><span>More workshops</span></button>
+          </div>
+          <div class="pair-row">
+            <button type="button" class="opt-btn" data-q3="Longer days"><span class="opt-indicator"></span><span>Longer days</span></button>
+            <button type="button" class="opt-btn" data-q3="Shorter days"><span class="opt-indicator"></span><span>Shorter days</span></button>
+          </div>
+          <div class="pair-row">
+            <button type="button" class="opt-btn" data-q3="Content: More technical"><span class="opt-indicator"></span><span>Content: More technical</span></button>
+            <button type="button" class="opt-btn" data-q3="Content: Less technical"><span class="opt-indicator"></span><span>Content: Less technical</span></button>
+          </div>
+          <div class="pair-row">
+            <button type="button" class="opt-btn" data-q3="Participation: More interactive"><span class="opt-indicator"></span><span>Participation: More interactive</span></button>
+            <button type="button" class="opt-btn" data-q3="Participation: Less interactive"><span class="opt-indicator"></span><span>Participation: Less interactive</span></button>
+          </div>
         </div>
         <div class="note-wrap">
           <input type="text" id="q3Note" class="note-input" maxlength="280" placeholder="Optional: quick detail so we actually fix it" />
         </div>
       </section>
 
-      <!-- Q4 (was #7) -->
+      <!-- Q4 -->
       <section class="q-card" id="card-q4">
         <div class="q-meta">
-          <span class="q-num">Question 4 of 5 · Working Group Roll Call</span>
+          <span class="q-num">Question 4 of 5</span>
           <span class="q-tag">Pick any</span>
         </div>
-        <div class="q-title">GC-SC lives on its working groups between summits. Want in on any of these for 2027?</div>
+        <div class="q-title">GC-SC offers many opportunities to get involved, but the primary way is through our working groups. Any of these sound interesting to you?</div>
         <div class="options-list" role="group" aria-label="Working group interest">
           <button type="button" class="opt-btn multi" data-wg="Collective Defense / ISAC"><span class="opt-indicator"></span><span>Collective Defense / ISAC</span></button>
           <button type="button" class="opt-btn multi" data-wg="C2PA & Content Provenance"><span class="opt-indicator"></span><span>C2PA &amp; Content Provenance</span></button>
@@ -644,14 +738,14 @@
         </div>
       </section>
 
-      <!-- Q5 (was #10) -->
+      <!-- Q5 -->
       <section class="q-card" id="card-q5">
         <div class="q-meta">
-          <span class="q-num">Question 5 of 5 · The 2027 Wildcard</span>
+          <span class="q-num">Question 5 of 5</span>
           <span class="q-tag">Optional</span>
         </div>
         <div class="q-title">What's the one topic nobody in Media &amp; Entertainment is talking honestly enough about yet -- that we should put on stage next year?</div>
-        <textarea id="q5Text" class="text-area" maxlength="600" placeholder="Drop an unfiltered idea, hot take, or dream panel topic..."></textarea>
+        <textarea id="q5Text" class="text-area" maxlength="600" placeholder="Drop a half-baked idea, hot take, dream panel or just give us some unfiltered advice on how to do better next year!"></textarea>
       </section>
 
       <div class="submit-row">
@@ -682,7 +776,7 @@
   <script>
     (function () {
       const STORAGE_TOKEN_KEY = 'gcsc_2026_survey_token_v1';
-      const STORAGE_DRAFT_KEY = 'gcsc_2026_survey_saved_v1';
+      const STORAGE_DRAFT_KEY = 'gcsc_2026_survey_saved_v2';
 
       function getClientToken() {
         try {
@@ -721,6 +815,8 @@
       const $progressLabel = document.getElementById('progressLabel');
       const $wgContact = document.getElementById('wgContact');
       const $submitBtn = document.getElementById('submitBtn');
+      const $q2Select = document.getElementById('q2Select');
+      const $selectedSessionPreview = document.getElementById('selectedSessionPreview');
       const $q2Note = document.getElementById('q2Note');
       const $q3Note = document.getElementById('q3Note');
       const $contactName = document.getElementById('contactName');
@@ -742,9 +838,14 @@
         document.querySelectorAll('[data-q1]').forEach(btn => {
           btn.classList.toggle('selected', btn.dataset.q1 === state.q1);
         });
-        document.querySelectorAll('[data-q2]').forEach(btn => {
-          btn.classList.toggle('selected', btn.dataset.q2 === state.q2);
-        });
+        $q2Select.value = state.q2;
+        $q2Select.classList.toggle('has-value', Boolean(state.q2));
+        if (state.q2) {
+          $selectedSessionPreview.textContent = 'Selected: ' + state.q2;
+          $selectedSessionPreview.classList.add('visible');
+        } else {
+          $selectedSessionPreview.classList.remove('visible');
+        }
         document.querySelectorAll('[data-q3]').forEach(btn => {
           btn.classList.toggle('selected', btn.dataset.q3 === state.q3);
         });
@@ -799,12 +900,10 @@
         });
       });
 
-      document.querySelectorAll('[data-q2]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.q2 = btn.dataset.q2;
-          clearError();
-          syncUI();
-        });
+      $q2Select.addEventListener('change', () => {
+        state.q2 = $q2Select.value;
+        clearError();
+        syncUI();
       });
 
       document.querySelectorAll('[data-q3]').forEach(btn => {
@@ -849,7 +948,7 @@
         if (!state.q2) { missing.push('Question 2'); document.getElementById('card-q2').classList.add('has-error'); }
         if (!state.q3) { missing.push('Question 3'); document.getElementById('card-q3').classList.add('has-error'); }
         if (missing.length > 0) {
-          showError('Quick check: please tap an answer for ' + missing.join(', ') + ' before submitting.');
+          showError('Quick check: please select an answer for ' + missing.join(', ') + ' before submitting.');
           return;
         }
 
