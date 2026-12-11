@@ -755,25 +755,25 @@
       <section class="q-card" id="card-q3">
         <div class="q-meta">
           <span class="q-num">Question 3 of 5</span>
-          <span class="q-tag">Required</span>
+          <span class="q-tag">Pick up to 1 per row</span>
         </div>
-        <div class="q-title">Our goal is to make every event better than our last one. What's the one thing we should adjust for next year?</div>
-        <div class="pairs-grid" role="radiogroup" aria-label="One thing to adjust">
+        <div class="q-title">Our goal is to make every event better than our last one. What should we adjust for next year?</div>
+        <div class="pairs-grid" role="group" aria-label="What to adjust next year">
           <div class="pair-row">
-            <button type="button" class="opt-btn" data-q3="Fewer workshops"><span class="opt-indicator"></span><span>Fewer workshops</span></button>
-            <button type="button" class="opt-btn" data-q3="More workshops"><span class="opt-indicator"></span><span>More workshops</span></button>
+            <button type="button" class="opt-btn multi" data-q3-group="workshops" data-q3="Fewer workshops"><span class="opt-indicator"></span><span>Fewer workshops</span></button>
+            <button type="button" class="opt-btn multi" data-q3-group="workshops" data-q3="More workshops"><span class="opt-indicator"></span><span>More workshops</span></button>
           </div>
           <div class="pair-row">
-            <button type="button" class="opt-btn" data-q3="Longer days"><span class="opt-indicator"></span><span>Longer days</span></button>
-            <button type="button" class="opt-btn" data-q3="Shorter days"><span class="opt-indicator"></span><span>Shorter days</span></button>
+            <button type="button" class="opt-btn multi" data-q3-group="days" data-q3="Longer days"><span class="opt-indicator"></span><span>Longer days</span></button>
+            <button type="button" class="opt-btn multi" data-q3-group="days" data-q3="Shorter days"><span class="opt-indicator"></span><span>Shorter days</span></button>
           </div>
           <div class="pair-row">
-            <button type="button" class="opt-btn" data-q3="Content: More technical"><span class="opt-indicator"></span><span>Content: More technical</span></button>
-            <button type="button" class="opt-btn" data-q3="Content: Less technical"><span class="opt-indicator"></span><span>Content: Less technical</span></button>
+            <button type="button" class="opt-btn multi" data-q3-group="content" data-q3="Content: More technical"><span class="opt-indicator"></span><span>Content: More technical</span></button>
+            <button type="button" class="opt-btn multi" data-q3-group="content" data-q3="Content: Less technical"><span class="opt-indicator"></span><span>Content: Less technical</span></button>
           </div>
           <div class="pair-row">
-            <button type="button" class="opt-btn" data-q3="Participation: More interactive"><span class="opt-indicator"></span><span>Participation: More interactive</span></button>
-            <button type="button" class="opt-btn" data-q3="Participation: Less interactive"><span class="opt-indicator"></span><span>Participation: Less interactive</span></button>
+            <button type="button" class="opt-btn multi" data-q3-group="participation" data-q3="Participation: More interactive"><span class="opt-indicator"></span><span>Participation: More interactive</span></button>
+            <button type="button" class="opt-btn multi" data-q3-group="participation" data-q3="Participation: Less interactive"><span class="opt-indicator"></span><span>Participation: Less interactive</span></button>
           </div>
         </div>
         <div class="note-wrap">
@@ -862,17 +862,22 @@
         }
       }
 
+      const Q3_GROUP_ORDER = ['workshops', 'days', 'content', 'participation'];
       const state = {
         q1: '',
         q2Sessions: [],
         q2Note: '',
-        q3: '',
+        q3Picks: {},
         q3Note: '',
         wgs: new Set(),
         contactName: '',
         contactEmail: '',
         q5: '',
       };
+
+      function getQ3List() {
+        return Q3_GROUP_ORDER.map(g => state.q3Picks[g]).filter(Boolean);
+      }
 
       const $form = document.getElementById('surveyForm');
       const $thanks = document.getElementById('thanksCard');
@@ -959,7 +964,8 @@
         });
         renderSessionChips();
         document.querySelectorAll('[data-q3]').forEach(btn => {
-          btn.classList.toggle('selected', btn.dataset.q3 === state.q3);
+          const grp = btn.dataset.q3Group;
+          btn.classList.toggle('selected', state.q3Picks[grp] === btn.dataset.q3);
         });
         document.querySelectorAll('[data-wg]').forEach(btn => {
           btn.classList.toggle('selected', state.wgs.has(btn.dataset.wg));
@@ -971,7 +977,7 @@
         let answered = 0;
         if (state.q1) answered++;
         if (state.q2Sessions.length > 0) answered++;
-        if (state.q3) answered++;
+        if (getQ3List().length > 0) answered++;
         if (state.wgs.size > 0) answered++;
         if (state.q5.trim().length > 0) answered++;
         $progressFill.style.width = Math.round((answered / 5) * 100) + '%';
@@ -989,7 +995,14 @@
             state.q2Sessions = String(saved.q2).split(' | ').map(s => s.replace(/^Day [12]:\s*/, '').trim()).filter(Boolean);
           }
           if (saved.q2Note) { state.q2Note = String(saved.q2Note); $q2Note.value = state.q2Note; }
-          if (saved.q3) state.q3 = String(saved.q3);
+          if (saved.q3Picks && typeof saved.q3Picks === 'object') {
+            Q3_GROUP_ORDER.forEach(g => {
+              if (saved.q3Picks[g]) state.q3Picks[g] = String(saved.q3Picks[g]);
+            });
+          } else if (saved.q3) {
+            const matchBtn = document.querySelector('[data-q3="' + CSS.escape(String(saved.q3)) + '"]');
+            if (matchBtn) state.q3Picks[matchBtn.dataset.q3Group] = String(saved.q3);
+          }
           if (saved.q3Note) { state.q3Note = String(saved.q3Note); $q3Note.value = state.q3Note; }
           if (Array.isArray(saved.wgs)) saved.wgs.forEach(w => state.wgs.add(String(w)));
           if (saved.contactName) { state.contactName = String(saved.contactName); $contactName.value = state.contactName; }
@@ -1032,7 +1045,13 @@
 
       document.querySelectorAll('[data-q3]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.q3 = btn.dataset.q3;
+          const grp = btn.dataset.q3Group;
+          const val = btn.dataset.q3;
+          if (state.q3Picks[grp] === val) {
+            delete state.q3Picks[grp];
+          } else {
+            state.q3Picks[grp] = val;
+          }
           clearError();
           syncUI();
         });
@@ -1067,10 +1086,11 @@
         ev.preventDefault();
         clearError();
 
+        const q3List = getQ3List();
         const missing = [];
         if (!state.q1) { missing.push('Question 1'); document.getElementById('card-q1').classList.add('has-error'); }
         if (state.q2Sessions.length === 0) { missing.push('Question 2'); document.getElementById('card-q2').classList.add('has-error'); }
-        if (!state.q3) { missing.push('Question 3'); document.getElementById('card-q3').classList.add('has-error'); }
+        if (q3List.length === 0) { missing.push('Question 3'); document.getElementById('card-q3').classList.add('has-error'); }
         if (missing.length > 0) {
           showError('Quick check: please select an answer for ' + missing.join(', ') + ' before submitting.');
           return;
@@ -1084,7 +1104,7 @@
           verdict: Number(state.q1),
           stoleIdea: state.q2Sessions.join(' | '),
           stoleIdeaNote: state.q2Note.trim(),
-          mulligan: state.q3,
+          mulligan: q3List.join(' | '),
           mulliganNote: state.q3Note.trim(),
           workingGroups: Array.from(state.wgs),
           contactName: hasRealWg ? state.contactName.trim() : '',
@@ -1113,7 +1133,7 @@
               q1: state.q1,
               q2Sessions: state.q2Sessions,
               q2Note: state.q2Note,
-              q3: state.q3,
+              q3Picks: state.q3Picks,
               q3Note: state.q3Note,
               wgs: Array.from(state.wgs),
               contactName: payload.contactName,

@@ -465,7 +465,7 @@ function handleSurvey_(ss, clientToken, payload, nowPt) {
     return jsonOut_({ ok: false, error: 'invalid_verdict' });
   }
   const stoleIdea = cleanText_(payload.stoleIdea, 1500);
-  const mulligan = cleanText_(payload.mulligan, 160);
+  const mulligan = cleanText_(payload.mulligan, 400);
   if (!stoleIdea || !mulligan) {
     return jsonOut_({ ok: false, error: 'missing_required_fields' });
   }
@@ -569,14 +569,14 @@ function ensureSurveySummarySheet_(ss) {
       ['1 — Send me the slides next time', `=COUNTIF(${SURVEY_SHEET_NAME}!C2:C, 1)`],
       ['', ''],
       ['Q3 What to Adjust Next Year', 'Count'],
-      ['Fewer workshops', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A14)`],
-      ['More workshops', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A15)`],
-      ['Longer days', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A16)`],
-      ['Shorter days', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A17)`],
-      ['Content: More technical', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A18)`],
-      ['Content: Less technical', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A19)`],
-      ['Participation: More interactive', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A20)`],
-      ['Participation: Less interactive', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, A21)`],
+      ['Fewer workshops', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, "*" & A14 & "*")`],
+      ['More workshops', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, "*" & A15 & "*")`],
+      ['Longer days', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, "*" & A16 & "*")`],
+      ['Shorter days', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, "*" & A17 & "*")`],
+      ['Content: More technical', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, "*" & A18 & "*")`],
+      ['Content: Less technical', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, "*" & A19 & "*")`],
+      ['Participation: More interactive', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, "*" & A20 & "*")`],
+      ['Participation: Less interactive', `=COUNTIF(${SURVEY_SHEET_NAME}!F2:F, "*" & A21 & "*")`],
       ['', ''],
       ['Q4 Working Group Demand', 'Count'],
       ['Collective Defense / ISAC', `=COUNTIF(${SURVEY_SHEET_NAME}!H2:H, "*" & A24 & "*")`],
